@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100707">
+  <title>Địa Ngục Phán Quan — Sổ Luân Hồi</title>
+  <style>
+    :root {
+      --bg:#080606; --panel:rgba(25,12,12,.88); --red:#e43b2f;
+      --gold:#f4c56b; --muted:#c6aaa0; --line:rgba(244,197,107,.23);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; color:#fff3e8;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 0%,rgba(160,30,15,.30),transparent 42%),
+        radial-gradient(ellipse at 50% 100%,rgba(113,13,8,.24),transparent 45%),
+        linear-gradient(145deg,#090606 0%,#1b0908 48%,#050404 100%);
+      overflow-x:hidden;
+    }
+    body:before{
+      content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;
+      background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+      background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 85%);
+    }
+    .embers{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+    .embers i{position:absolute;bottom:-20px;width:3px;height:3px;border-radius:50%;
+      background:#ff7a38;box-shadow:0 0 12px 3px #d52d16;animation:rise linear infinite;opacity:.65}
+    @keyframes rise{to{transform:translateY(-110vh) translateX(35px);opacity:0}}
+    .wrap{position:relative;z-index:1;width:min(1120px,calc(100% - 32px));margin:auto;padding:34px 0 60px}
+    header{text-align:center;padding:26px 12px 32px}
+    .sigil{width:76px;height:76px;margin:0 auto 16px;border:1px solid var(--gold);border-radius:50%;
+      display:grid;place-items:center;color:var(--gold);font-size:38px;
+      box-shadow:0 0 35px rgba(228,59,47,.25),inset 0 0 22px rgba(228,59,47,.18)}
+    .eyebrow{color:var(--gold);letter-spacing:.34em;text-transform:uppercase;font-size:11px;font-weight:800}
+    h1{font-family:Georgia,serif;font-size:clamp(34px,6vw,66px);line-height:1.04;
+      margin:13px 0 12px;letter-spacing:.035em;text-shadow:0 4px 30px rgba(235,54,29,.45)}
+    h1 span{color:var(--gold)}
+    .sub{max-width:650px;margin:auto;color:var(--muted);line-height:1.7;font-size:14px}
+    .notice{margin:22px auto 0;max-width:760px;padding:11px 15px;border:1px solid rgba(244,197,107,.2);
+      border-radius:12px;color:#e8cda9;background:rgba(10,5,5,.55);font-size:12px;line-height:1.6}
+    .layout{display:grid;grid-template-columns: .92fr 1.08fr;gap:20px;align-items:start}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;
+      box-shadow:0 18px 60px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.04);backdrop-filter:blur(12px)}
+    .panel h2{font-family:Georgia,serif;color:var(--gold);font-size:23px;margin:0 0 6px}
+    .hint{color:var(--muted);font-size:12px;margin:0 0 22px;line-height:1.6}
+    label{display:block;font-size:12px;color:#e9cdb4;margin:14px 0 7px;font-weight:700;letter-spacing:.03em}
+    input,select{width:100%;padding:13px 14px;border-radius:10px;border:1px solid rgba(244,197,107,.2);
+      background:#100a09;color:#fff4e9;outline:none;font:inherit;font-size:14px;transition:.2s}
+    input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(244,197,107,.1)}
+    input::placeholder{color:#806e66}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .btn{width:100%;border:0;border-radius:11px;padding:14px 16px;margin-top:20px;
+      color:#1a0906;font-weight:900;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;
+      background:linear-gradient(110deg,#f8d58b,#c98b3d);box-shadow:0 8px 24px rgba(190,105,36,.2);transition:.2s}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+    .btn.secondary{background:transparent;color:var(--gold);border:1px solid var(--line);box-shadow:none;margin-top:10px}
+    .result-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+    .count{font-size:11px;color:var(--gold);border:1px solid var(--line);padding:6px 10px;border-radius:30px;white-space:nowrap}
+    .empty{border:1px dashed rgba(244,197,107,.25);border-radius:14px;padding:38px 18px;text-align:center;color:#a78d81}
+    .empty .icon{font-size:42px;margin-bottom:10px}
+    .record{border:1px solid rgba(244,197,107,.18);border-radius:14px;padding:16px;margin:12px 0;
+      background:linear-gradient(120deg,rgba(90,19,13,.28),rgba(12,7,7,.6));animation:appear .35s ease}
+    @keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .record-top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+    .person{font-weight:800;font-size:16px;color:#fff1df}
+    .hell{color:var(--gold);font-family:Georgia,serif;font-size:19px;margin:10px 0 5px}
+    .meta{font-size:12px;color:#b99f92;line-height:1.7}
+    .tag{font-size:10px;color:#ff9a77;border:1px solid rgba(228,59,47,.35);padding:4px 7px;border-radius:20px;white-space:nowrap}
+    .remove{background:none;border:0;color:#a78d81;cursor:pointer;font-size:18px;padding:0 2px}
+    .remove:hover{color:#ff806e}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .actions button{background:#160c0a;border:1px solid var(--line);color:#e9cda9;padding:9px 12px;border-radius:9px;cursor:pointer;font-size:12px}
+    footer{text-align:center;color:#79645c;font-size:11px;margin-top:26px;line-height:1.7}
+
+    .feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+    .feature-panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 60px rgba(0,0,0,.3)}
+    .feature-panel h2{font:23px Georgia,serif;color:var(--gold);margin:0 0 7px}
+    .searchbar{margin:12px 0 16px}
+    .searchbar input{background:#100a09}
+    .level-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+    .level{border:1px solid rgba(244,197,107,.16);border-radius:10px;padding:10px;background:rgba(10,6,6,.55);font-size:11px;color:#e8cdb4}
+    .level b{display:block;color:var(--gold);font-size:12px;margin-bottom:4px}
+    .rank-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(244,197,107,.12)}
+    .rank-num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#32130f;color:var(--gold);font-weight:900}
+    .rank-info{flex:1;min-width:0}.rank-info strong{display:block;overflow-wrap:anywhere}.rank-info small{color:var(--muted)}
+    .score{color:var(--gold);font-weight:900;font-size:13px;white-space:nowrap}
+    .map-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+    .map-node{min-height:76px;border:1px solid rgba(244,197,107,.2);border-radius:12px;padding:11px;text-align:center;background:linear-gradient(145deg,rgba(107,25,16,.35),rgba(10,7,7,.8));display:flex;flex-direction:column;justify-content:center;gap:5px}
+    .map-node span{font-size:21px}.map-node b{font-size:11px;color:#f2d19a}
+    .auto-row{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:10px;color:#e9cdb4;font-size:12px}
+    .auto-row input{width:17px;height:17px;accent-color:#d79b4c}
+    .record-details{margin-top:12px;padding:12px;border-radius:10px;background:rgba(0,0,0,.22);border:1px solid rgba(244,197,107,.13);font-size:12px;line-height:1.7;color:#d9bca7}
+    .detail-btn{margin-top:12px;background:#160c0a;border:1px solid var(--line);color:var(--gold);padding:8px 11px;border-radius:9px;cursor:pointer;font-size:12px}
+    .pill{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:4px 8px;color:var(--gold);font-size:10px}
+    @media(max-width:800px){.feature-grid{grid-template-columns:1fr}}
+    @media(max-width:500px){.level-list{grid-template-columns:repeat(2,1fr)}.map-grid{grid-template-columns:repeat(2,1fr)}}
+
+    .extra-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+    .extra-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 14px 45px rgba(0,0,0,.28)}
+    .extra-card h2{font:22px Georgia,serif;color:var(--gold);margin:0 0 8px}
+    .gate-banner{margin-top:20px;padding:24px;border:1px solid rgba(244,197,107,.32);border-radius:20px;text-align:center;background:radial-gradient(ellipse at 50% 100%,rgba(187,48,22,.32),transparent 65%),linear-gradient(120deg,rgba(32,12,10,.95),rgba(9,6,6,.94));box-shadow:inset 0 0 35px rgba(230,78,34,.12)}
+    .gate-mark{font-size:42px;filter:drop-shadow(0 0 15px #d84b24)}
+    .gate-banner h2{font:26px Georgia,serif;color:var(--gold);margin:7px 0}
+    .gate-banner p{font-size:12px;color:var(--muted);margin:0 auto 12px;max-width:600px;line-height:1.7}
+    .gold-btn{border:1px solid rgba(244,197,107,.55);background:linear-gradient(110deg,#f8d58b,#c98b3d);color:#1a0906;font-weight:900;padding:11px 16px;border-radius:10px;cursor:pointer}
+    .river-path{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+    .river-stop{padding:12px 8px;text-align:center;border:1px solid var(--line);border-radius:12px;background:rgba(10,6,6,.5);font-size:11px;color:#e9cdb4}
+    .river-stop b{display:block;color:var(--gold);margin-bottom:5px}
+    .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}
+    .stat-box{padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.2)}
+    .stat-box strong{display:block;font-size:22px;color:var(--gold)}
+    .stat-box small{font-size:10px;color:var(--muted)}
+    .bar-line{display:grid;grid-template-columns:105px 1fr 28px;gap:8px;align-items:center;margin:10px 0;font-size:11px;color:#e9cdb4}
+    .bar-track{height:8px;border-radius:10px;background:#120b0a;overflow:hidden}
+    .bar-fill{height:100%;background:linear-gradient(90deg,#a92e1f,#f4c56b);border-radius:10px}
+    .admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .admin-actions button,.tool-btn{border:1px solid var(--line);background:#160c0a;color:#e9cda9;padding:9px 11px;border-radius:9px;cursor:pointer;font-size:12px}
+    .admin-row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(244,197,107,.12);font-size:12px}
+    .admin-row strong{color:#fff0dc}
+    .status-chip{font-size:10px;color:var(--gold);border:1px solid var(--line);padding:4px 7px;border-radius:20px}
+    .summon-paper{padding:18px;border:1px solid rgba(244,197,107,.35);border-radius:12px;background:linear-gradient(135deg,rgba(70,20,13,.45),rgba(10,7,6,.7));color:#f5dfbd;line-height:1.8;font-family:Georgia,serif}
+    .summon-paper h3{text-align:center;color:var(--gold);letter-spacing:.12em}
+    .flash-overlay{position:fixed;inset:0;z-index:20;pointer-events:none;background:radial-gradient(circle,rgba(255,135,49,.65),rgba(170,20,10,.15),transparent 70%);animation:verdictFlash .8s ease-out forwards}
+    @keyframes verdictFlash{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+    .hidden{display:none!important}
+    @media(max-width:800px){.extra-grid{grid-template-columns:1fr}}
+    @media(max-width:500px){.river-path{grid-template-columns:1fr}.stat-grid{grid-template-columns:repeat(3,1fr)}.bar-line{grid-template-columns:88px 1fr 24px}}
+    @media(max-width:800px){.layout{grid-template-columns:1fr}.wrap{width:min(650px,calc(100% - 24px));padding-top:18px}.panel{padding:20px}}
+    @media(max-width:420px){.grid2{grid-template-columns:1fr;gap:0}.panel{padding:17px}header{padding-top:20px}}
+
+    /* Minh Giới Ultra HD — gói nâng cấp 15 tính năng */
+    .ultra-hero{position:relative;overflow:hidden;margin:20px 0;padding:28px 20px;border:1px solid rgba(244,197,107,.42);border-radius:22px;text-align:center;background:radial-gradient(circle at 50% 120%,rgba(255,72,20,.3),transparent 55%),linear-gradient(135deg,#210b09,#090606 70%);box-shadow:0 0 45px rgba(207,47,22,.13),inset 0 0 35px rgba(244,197,107,.06)}
+    .ultra-hero:after{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,rgba(244,197,107,.08),transparent 25%);animation:sealSpin 24s linear infinite;pointer-events:none}
+    @keyframes sealSpin{to{transform:rotate(360deg)}}
+    .ultra-hero>*{position:relative;z-index:1}
+    .ultra-hero h2{font:clamp(24px,4vw,36px) Georgia,serif;color:var(--gold);margin:4px 0 8px;text-shadow:0 0 22px #c33}
+    .ultra-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .tool-btn{border:1px solid var(--line);background:linear-gradient(145deg,#24100d,#100908);color:#f3d39d;padding:10px 13px;border-radius:10px;cursor:pointer;font-weight:750;font-size:12px;transition:.2s}
+    .tool-btn:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 5px 18px #000}
+    .ultra-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+    .ultra-card{background:linear-gradient(145deg,rgba(34,13,11,.96),rgba(10,7,7,.96));border:1px solid rgba(244,197,107,.25);border-radius:18px;padding:18px;box-shadow:0 15px 42px rgba(0,0,0,.28)}
+    .ultra-card h3{font:21px Georgia,serif;color:var(--gold);margin:0 0 8px}
+    .ultra-muted{font-size:12px;color:var(--muted);line-height:1.65}
+    .judge-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}
+    .judge{padding:13px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.24)}
+    .judge b{display:block;color:var(--gold);margin:5px 0;font-size:13px}
+    .judge span{font-size:23px}
+    .three-map{perspective:850px;padding:18px 6px 8px;overflow:hidden}
+    .three-map-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;transform:rotateX(13deg) rotateZ(-2deg);transform-style:preserve-3d}
+    .three-node{min-height:82px;display:grid;place-content:center;text-align:center;border:1px solid rgba(244,197,107,.45);border-radius:12px;background:linear-gradient(145deg,#541b12,#170b0a 70%);box-shadow:0 10px 0 #080505,0 14px 20px #0008;color:#f4d39a;font-size:11px;font-weight:800;transition:.25s}
+    .three-node:hover{transform:translateZ(18px);box-shadow:0 14px 0 #080505,0 22px 26px #000a}
+    .three-node span{font-size:22px;margin-bottom:5px}
+    .progress-track{height:9px;background:#100807;border-radius:20px;overflow:hidden;border:1px solid var(--line);margin:9px 0}
+    .progress-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8d2015,#f4c56b);box-shadow:0 0 12px #ed5b29;transition:width .5s}
+    .court-box{padding:15px;border:1px solid rgba(244,197,107,.3);border-radius:12px;background:radial-gradient(ellipse at top,rgba(153,36,19,.22),transparent 70%),#100807;line-height:1.7;font-size:13px}
+    .seal-stamp{display:inline-grid;place-items:center;width:68px;height:68px;border:3px double #f2bf63;border-radius:50%;color:#f2bf63;font: bold 12px Georgia,serif;transform:rotate(-13deg);box-shadow:0 0 20px #b83b1d66;text-align:center}
+    .rank-emblem{display:inline-block;color:#f5cf79;text-shadow:0 0 12px #e54b22;font-size:12px;font-weight:900;border:1px solid #a66b36;border-radius:20px;padding:4px 8px;margin-left:5px}
+    .ledger-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+    .ledger-controls input,.ledger-controls select{min-width:0}
+    .flash-overlay.seal-flash{background:radial-gradient(circle,rgba(255,194,92,.28),rgba(120,10,5,.2) 35%,transparent 70%);z-index:9998}
+    .thunder-flash{position:fixed;inset:0;z-index:9997;pointer-events:none;background:#fff;animation:thunder .55s ease-out forwards}
+    @keyframes thunder{0%{opacity:0}8%{opacity:.8}18%{opacity:.05}30%{opacity:.55}100%{opacity:0}}
+    .fire-score{color:#ff9b50;text-shadow:0 0 10px #f30,0 0 22px #a20}
+    .modal-backdrop{position:fixed;inset:0;z-index:10000;background:#000c;display:grid;place-items:center;padding:18px}
+    .modal-card{width:min(600px,100%);max-height:85vh;overflow:auto;background:#160a09;border:1px solid var(--gold);border-radius:18px;padding:22px;box-shadow:0 0 55px #d33a1c55}
+    .modal-card h2{font:26px Georgia,serif;color:var(--gold)}
+    .hidden{display:none!important}
+    @media(max-width:650px){.ultra-grid{grid-template-columns:1fr}.judge-grid{grid-template-columns:1fr 1fr}.three-map-inner{grid-template-columns:repeat(2,1fr);transform:none}.ledger-controls{grid-template-columns:1fr}.ultra-hero{padding:22px 14px}}
+
+  
+/* Gói 20 tính năng: Vương Triều Minh Giới */
+.realm-kingdom{margin:22px 0;padding:20px;border:1px solid rgba(215,166,86,.35);border-radius:20px;background:radial-gradient(ellipse at 50% -20%,rgba(174,43,22,.24),transparent 55%),linear-gradient(145deg,#180a09,#080606);box-shadow:0 18px 50px #0008}
+.realm-kingdom h2,.realm-panel h3{font-family:Georgia,serif;color:#eac27b;text-shadow:0 0 15px #8d2418}
+.realm-kingdom h2{text-align:center;font-size:clamp(23px,4vw,34px);margin:5px 0 8px}
+.realm-sub{color:#bcae9b;font-size:12px;line-height:1.65;text-align:center}
+.realm-topbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.realm-chip{padding:8px 12px;border:1px solid #75502f;border-radius:30px;background:#160b09;color:#f1d39d;font-size:12px}
+.realm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.realm-panel{min-width:0;padding:16px;border:1px solid rgba(212,166,96,.24);border-radius:15px;background:linear-gradient(145deg,#1d0d0b,#0c0807);box-shadow:inset 0 0 25px #8e25100b}
+.realm-panel h3{font-size:19px;margin:0 0 7px}
+.realm-panel p{font-size:12px;color:#bcae9b;line-height:1.6}
+.realm-action{border:1px solid #8c6239;background:linear-gradient(135deg,#39130f,#160908);color:#f3d49a;border-radius:9px;padding:9px 11px;font-weight:700;font-size:12px;cursor:pointer;margin:4px 4px 4px 0}
+.realm-action:hover{border-color:#f0c77b;box-shadow:0 0 16px #d34a1e44;transform:translateY(-1px)}
+.realm-action:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.realm-list{display:grid;gap:7px;margin-top:10px}
+.realm-entry{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 10px;border:1px solid #4c3022;border-radius:9px;background:#0d0807;color:#e7d5b7;font-size:12px}
+.realm-entry small{color:#a99b89;display:block;margin-top:3px}
+.realm-bar{height:8px;border-radius:20px;background:#080606;border:1px solid #553522;overflow:hidden;margin:8px 0}
+.realm-bar i{display:block;height:100%;background:linear-gradient(90deg,#8e1d13,#e4b45f);box-shadow:0 0 12px #d34b22}
+.realm-statline{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.realm-stat{flex:1;min-width:90px;padding:10px;border:1px solid #513421;border-radius:10px;text-align:center;background:#100908}
+.realm-stat b{display:block;color:#f1c777;font-size:18px}
+.realm-stat span{font-size:10px;color:#b7a28a}
+.realm-field{width:100%;padding:9px 10px;border:1px solid #62432d;border-radius:8px;background:#090707;color:#f1dfc2;margin:5px 0}
+.realm-artifact{display:inline-flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid #6c492d;border-radius:9px;background:#170b09;color:#efce8e;font-size:11px;margin:3px}
+.realm-toast{position:fixed;z-index:10010;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 18px;background:#210c09;border:1px solid #d8a85e;border-radius:12px;color:#f5d79e;box-shadow:0 8px 30px #000b;font-size:13px;max-width:90vw;text-align:center}
+.realm-modal{position:fixed;inset:0;z-index:10005;background:#000c;display:grid;place-items:center;padding:16px}
+.realm-modal>div{max-width:520px;width:100%;background:#160a09;border:1px solid #d4a65e;border-radius:16px;padding:20px;color:#e8d5b5}
+@media(max-width:650px){.realm-grid{grid-template-columns:1fr}.realm-kingdom{padding:14px}.realm-panel{padding:13px}}
+
+</style>
+
+<style>
+/* Ngân Hàng Âm Phủ */
+.bank-vault{margin-top:16px;padding:16px;border:1px solid rgba(235,190,85,.38);border-radius:14px;background:linear-gradient(145deg,rgba(67,18,20,.72),rgba(13,10,14,.94));box-shadow:inset 0 0 24px rgba(194,35,35,.12)}
+.bank-vault h4{margin:8px 0 12px;color:#f1cc78}.bank-label{display:block;margin:12px 0 6px;color:#d8c7a0;font-size:.9rem}
+.bank-vault .realm-field{width:100%;box-sizing:border-box;margin-bottom:10px}.bank-actions{display:flex;flex-wrap:wrap;gap:8px}.bank-actions .realm-action{flex:1 1 140px}
+#bankStatus{margin:10px 0;color:#e7cb91}.bank-vault .realm-entry{border-bottom:1px solid rgba(235,190,85,.12);padding:7px 2px}
+</style>
+
+</head>
+<body>
+  <div class="embers" id="embers"></div>
+  <main class="wrap">
+    <header>
+      <div class="sigil">☯</div>
+      <div class="eyebrow">Minh giới • Sổ ghi chép</div>
+      <h1>ĐỊA NGỤC<br><span>PHÁN QUAN</span></h1>
+      <p class="sub">Một cõi tưởng tượng lấy cảm hứng từ truyền thuyết dân gian. Ghi danh nhân vật và khám phá “cảnh giới” tương ứng trong câu chuyện của bạn.</p>
+    </header>
+
+    <section class="layout">
+      <div class="panel">
+        <h2>✦ Lập hồ sơ dương gian</h2>
+        <p class="hint">Chọn 1 trong 50 lỗi hư cấu và 50 cảnh giới địa ngục.</p>
+        <form id="entryForm">
+          <label for="fullname">HỌ VÀ TÊN / TÊN NHÂN VẬT *</label>
+          <input id="fullname" maxlength="80" placeholder="Ví dụ: Nguyễn Văn A" required>
+          <div class="grid2">
+            <div><label for="hamlet">ẤP / KHU PHỐ</label><input id="hamlet" maxlength="80" placeholder="Ấp Bình An"></div>
+            <div><label for="commune">XÃ / PHƯỜNG</label><input id="commune" maxlength="80" placeholder="Xã An Bình"></div>
+          </div>
+          <label for="province">TỈNH / THÀNH PHỐ</label>
+          <input id="province" maxlength="80" placeholder="Tỉnh ...">
+          <label for="fault">LỖI TRONG CÂU CHUYỆN</label>
+          <select id="fault">
+            <option>Thất hứa với bằng hữu</option>
+            <option>Tham lam của cải</option>
+            <option>Nói dối trong chuyện nhỏ</option>
+            <option>Kiêu ngạo, xem thường người khác</option>
+            <option>Lười biếng, trốn tránh trách nhiệm</option>
+            <option>Hay gây gổ, thiếu kiên nhẫn</option>
+            <option>Nháy mắt đưa tình với người khác khi đang nói chuyện</option>
+            <option>Chen ngang khi người khác đang nói</option>
+            <option>Nói chuyện riêng khi người khác phát biểu</option>
+            <option>Không giữ lời hứa</option>
+            <option>Đổ lỗi cho người khác</option>
+            <option>Nói xấu sau lưng</option>
+            <option>Lan truyền tin đồn chưa kiểm chứng</option>
+            <option>Cố tình hiểu sai lời người khác</option>
+            <option>Ngắt lời người đối diện</option>
+            <option>Chế giễu ngoại hình người khác</option>
+            <option>Thiếu tôn trọng người lớn</option>
+            <option>Không biết cảm ơn</option>
+            <option>Không xin lỗi khi làm sai</option>
+            <option>Hứa suông nhiều lần</option>
+            <option>Khoe khoang quá mức</option>
+            <option>Ghen tị với thành công của người khác</option>
+            <option>Tranh công của người khác</option>
+            <option>Đùn đẩy việc chung</option>
+            <option>Làm việc qua loa</option>
+            <option>Đến muộn không báo trước</option>
+            <option>Không lắng nghe góp ý</option>
+            <option>Cố chấp không nhận sai</option>
+            <option>Nóng giận mất kiểm soát</option>
+            <option>Nói lời làm tổn thương người khác</option>
+            <option>Thiếu trung thực trong giao tiếp</option>
+            <option>Phá vỡ bí mật được tin tưởng</option>
+            <option>Vô tâm trước khó khăn của người khác</option>
+            <option>Chỉ nghĩ đến lợi ích bản thân</option>
+            <option>Cười cợt khi người khác gặp chuyện buồn</option>
+            <option>Thiếu kiên nhẫn khi chờ đợi</option>
+            <option>Tranh cãi vì chuyện nhỏ</option>
+            <option>Không tôn trọng ranh giới cá nhân</option>
+            <option>Tự ý sử dụng đồ của người khác</option>
+            <option>Quên nhiệm vụ đã nhận</option>
+            <option>Không hợp tác khi làm việc nhóm</option>
+            <option>Thường xuyên than phiền</option>
+            <option>Thể hiện thái độ khinh thường</option>
+            <option>Nịnh nọt để trục lợi</option>
+            <option>Cố tình gây hiểu lầm</option>
+            <option>Không công bằng khi đánh giá</option>
+            <option>Thiếu trách nhiệm với lời nói</option>
+            <option>Phán xét người khác khi chưa hiểu rõ</option>
+            <option>Không giữ phép lịch sự nơi công cộng</option>
+            <option>Tự chọn lỗi khác để sáng tác</option>
+          </select>
+          <label class="auto-row"><input id="autoJudge" type="checkbox" checked> ⚖ Tự động phân xử theo lỗi đã chọn</label>
+          <label for="hell">CẢNH GIỚI ĐỊA NGỤC (có thể chọn thủ công)</label>
+          <select id="hell">
+            <option>Địa Ngục Hỏa Diệm</option>
+            <option>Vực U Minh</option>
+            <option>Điện Gương Nghiệp</option>
+            <option>Rừng Gai Âm Giới</option>
+            <option>Sông Vong Xuyên</option>
+            <option>Tháp Băng Hàn</option>
+            <option>Ngục Vô Thanh</option>
+            <option>Điện Sám Hối</option>
+            <option>Đài Nghiệp Hỏa</option>
+            <option>Hang Quỷ Khốc</option>
+            <option>Thành Hắc Ám</option>
+            <option>Biển Máu Vô Biên</option>
+            <option>Núi Đao Kiếm</option>
+            <option>Rừng Xương Trắng</option>
+            <option>Cầu Nại Hà</option>
+            <option>Điện Diêm La</option>
+            <option>Ngục Thiết Sơn</option>
+            <option>Vực Tuyệt Vọng</option>
+            <option>Động Băng Tâm</option>
+            <option>Hỏa Sơn Vạn Kiếp</option>
+            <option>Thung Lũng Oán Linh</option>
+            <option>Mê Cung Nghiệp Báo</option>
+            <option>Tháp Trấn Hồn</option>
+            <option>Đầm Lầy Tội Nghiệp</option>
+            <option>Cánh Đồng Tro Tàn</option>
+            <option>Ngục Xiềng Xích</option>
+            <option>Điện Phán Xét</option>
+            <option>Vực Sâu Bất Tận</option>
+            <option>Rừng Lưỡi Dao</option>
+            <option>Sông Lửa Đỏ</option>
+            <option>Đài Gương Phản Chiếu</option>
+            <option>Thành Cô Hồn</option>
+            <option>Hang Bóng Tối</option>
+            <option>Núi Lửa Âm Ty</option>
+            <option>Ngục Bóng Đêm</option>
+            <option>Điện Quên Lãng</option>
+            <option>Vực Gió Than Khóc</option>
+            <option>Rừng Linh Hồn</option>
+            <option>Tháp Ngàn Cửa</option>
+            <option>Đồng Hoang Lạnh Giá</option>
+            <option>Ngục Huyễn Ảnh</option>
+            <option>Điện Chuông Tội</option>
+            <option>Hồ Sen Đen</option>
+            <option>Cổng Luân Hồi</option>
+            <option>Đường Mòn Nghiệp Chướng</option>
+            <option>Thành Tro Bụi</option>
+            <option>Vực Sấm Sét</option>
+            <option>Ngục Tĩnh Lặng</option>
+            <option>Điện Tẩy Nghiệp</option>
+            <option>Cung Địa Phủ</option>
+          </select>
+          <button class="btn" type="submit">⚖ Ghi vào sổ phán quan</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="result-head">
+          <div><h2>📜 Danh sách phán quyết</h2><p class="hint" style="margin:5px 0 0">50 lỗi hư cấu • 50 cảnh giới địa ngục • Hồ sơ lưu trên thiết bị này.</p></div>
+          <span class="count" id="count">0 HỒ SƠ</span>
+        </div>
+        <div id="records"><div class="empty"><div class="icon">🏮</div>Chưa có hồ sơ nào.<br>Hãy thêm một nhân vật để bắt đầu.</div></div>
+        <div class="actions">
+          <button type="button" id="exportBtn">⇩ Xuất danh sách TXT</button>
+          <button type="button" id="clearBtn">Xóa toàn bộ</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-grid">
+      <div class="feature-panel">
+        <h2>🔎 Tra cứu sổ phán quan</h2>
+        <p class="hint">Tìm hồ sơ theo tên, địa chỉ, lỗi hoặc cảnh giới.</p>
+        <div class="searchbar"><input id="searchRecords" placeholder="Nhập từ khóa để tìm hồ sơ..."></div>
+        <div id="searchSummary" class="hint">Đang hiển thị tất cả hồ sơ.</div>
+      </div>
+      <div class="feature-panel">
+        <h2>🏆 Bảng xếp hạng nghiệp</h2>
+        <p class="hint">Xếp hạng điểm nghiệp trong các hồ sơ hư cấu đã ghi.</p>
+        <div id="leaderboard"><div class="empty">Chưa có dữ liệu xếp hạng.</div></div>
+      </div>
+      <div class="feature-panel">
+        <h2>⛩️ 18 tầng địa ngục</h2>
+        <p class="hint">Danh sách 18 tầng trong thế giới Minh giới của website.</p>
+        <div id="levels" class="level-list"></div>
+      </div>
+      <div class="feature-panel">
+        <h2>🗺️ Bản đồ Minh giới</h2>
+        <p class="hint">Sơ đồ các khu vực chính trong cõi âm tưởng tượng.</p>
+        <div class="map-grid">
+          <div class="map-node"><span>🚪</span><b>Cổng Quỷ Môn</b></div>
+          <div class="map-node"><span>⚖️</span><b>Điện Phán Quan</b></div>
+          <div class="map-node"><span>👑</span><b>Điện Diêm La</b></div>
+          <div class="map-node"><span>🌫️</span><b>Vực U Minh</b></div>
+          <div class="map-node"><span>🌉</span><b>Cầu Nại Hà</b></div>
+          <div class="map-node"><span>🌊</span><b>Sông Vong Xuyên</b></div>
+          <div class="map-node"><span>🔥</span><b>Hỏa Ngục</b></div>
+          <div class="map-node"><span>❄️</span><b>Hàn Băng Ngục</b></div>
+          <div class="map-node"><span>♻️</span><b>Cửa Luân Hồi</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gate-banner">
+      <div class="gate-mark">⛩️</div>
+      <h2>CỔNG MINH GIỚI</h2>
+      <p>Trước cổng âm ty, sổ phán quan được mở. Bước vào hành trình huyền thoại qua Điện Diêm Vương và Cầu Nại Hà.</p>
+      <button class="gold-btn" id="enterUnderworld">BƯỚC VÀO MINH GIỚI</button>
+      <div id="gateMessage" class="hint" style="margin:12px 0 0" hidden>✨ Cổng đã mở — chào mừng đến Điện Diêm Vương.</div>
+    </section>
+
+    <section class="extra-grid">
+      <div class="extra-card">
+        <h2>👑 Điện Diêm Vương</h2>
+        <p class="hint">Phòng nghị án trung tâm của thế giới Minh giới.</p>
+        <div class="summon-paper">
+          <h3>⚖ ĐIỆN DIÊM VƯƠNG ⚖</h3>
+          <div style="text-align:center">SỔ PHÁN QUAN • MINH GIỚI</div>
+          <p>Hồ sơ được ghi nhận, lời khai được lưu lại và bản án trong câu chuyện sẽ được trình lên điện phán xét.</p>
+          <div style="text-align:center;color:#d9ad69">「 Xét chuyện – Soi tâm – Mở lối 」</div>
+        </div>
+        <button class="tool-btn" id="summonLatest" style="margin-top:12px">📜 Tạo giấy triệu hồi hồ sơ mới nhất</button>
+        <div id="summonPreview" style="margin-top:12px"></div>
+      </div>
+
+      <div class="extra-card">
+        <h2>🌉 Cầu Nại Hà</h2>
+        <p class="hint">Hành trình biểu tượng qua các chặng của câu chuyện.</p>
+        <div class="river-path">
+          <div class="river-stop"><b>① Bờ Dương Gian</b>Ghi lại câu chuyện</div>
+          <div class="river-stop"><b>② Cầu Nại Hà</b>Nhìn lại lựa chọn</div>
+          <div class="river-stop"><b>③ Bến Luân Hồi</b>Mở ra cơ hội mới</div>
+        </div>
+        <p class="hint" style="margin:14px 0 0">Mỗi hồ sơ có thể đi qua ba chặng biểu tượng. Đây là nội dung kể chuyện, không phải nghi thức hay phán xét ngoài đời.</p>
+      </div>
+
+      <div class="extra-card">
+        <h2>📊 Thống kê địa phủ</h2>
+        <p class="hint">Tổng quan dữ liệu đang lưu trên trình duyệt.</p>
+        <div class="stat-grid">
+          <div class="stat-box"><strong id="statTotal">0</strong><small>Hồ sơ</small></div>
+          <div class="stat-box"><strong id="statScore">0</strong><small>Điểm TB</small></div>
+          <div class="stat-box"><strong id="statRealms">0</strong><small>Cảnh giới</small></div>
+        </div>
+        <div id="realmStats"></div>
+      </div>
+
+      <div class="extra-card">
+        <h2>🏅 20 cấp danh hiệu nghiệp</h2>
+        <p class="hint">Danh hiệu trò chơi được xác định theo điểm nghiệp trong hồ sơ.</p>
+        <div id="rankTitles" class="level-list"></div>
+      </div>
+
+      <div class="extra-card">
+        <h2>💾 Sao lưu & phục hồi JSON</h2>
+        <p class="hint">Tải bản sao dữ liệu hoặc nhập tệp JSON đã xuất trước đó.</p>
+        <div class="admin-actions">
+          <button class="tool-btn" id="backupJson">⇩ Sao lưu JSON</button>
+          <button class="tool-btn" id="restoreJson">⇧ Phục hồi JSON</button>
+          <input id="jsonFile" type="file" accept=".json,application/json" class="hidden">
+        </div>
+        <p class="hint" style="margin:12px 0 0">Khi phục hồi, dữ liệu hiện tại sẽ được thay bằng dữ liệu trong tệp đã chọn.</p>
+      </div>
+
+      <div class="extra-card">
+        <h2>🔐 Phòng quản trị</h2>
+        <p class="hint">Bảng điều khiển cục bộ để chỉnh sửa hoặc xóa hồ sơ. Không có máy chủ hay tài khoản quản trị trực tuyến.</p>
+        <button class="tool-btn" id="adminToggle">Mở phòng quản trị</button>
+        <div id="adminPanel" class="hidden" style="margin-top:12px">
+          <div class="pill">CHẾ ĐỘ QUẢN TRỊ CỤC BỘ</div>
+          <div id="adminRecords" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ultra-hero">
+      <div class="seal-stamp">LONG ẤN<br>DIÊM VƯƠNG</div>
+      <h2>MINH GIỚI • CỬU U THIÊN ĐIỆN</h2>
+      <p class="ultra-muted">Mở rộng sổ Sinh Tử, phiên tòa, bản đồ tam giới và hệ thống nghiệp lực.</p>
+      <div class="ultra-tools" style="justify-content:center">
+        <button class="tool-btn" id="openCourt">⚖ Mở phiên tòa</button>
+        <button class="tool-btn" id="thunderBtn">🌩 Gọi thiên lôi</button>
+        <button class="tool-btn" id="bellBtn">🔔 Chuông triệu hồi: Tắt</button>
+        <button class="tool-btn" id="startRebirth">⏳ Đồng hồ luân hồi</button>
+      </div>
+      <div id="rebirthTimer" class="ultra-muted" style="margin-top:10px" aria-live="polite">Đồng hồ luân hồi đang chờ khai mở.</div>
+    </section>
+
+    <section class="ultra-grid">
+      <div class="ultra-card">
+        <h3>📖 SỔ SINH TỬ • TRA CỨU NÂNG CAO</h3>
+        <p class="ultra-muted">Lọc theo ngày, trạng thái, cảnh giới hoặc tra cứu trực tiếp bằng mã hồ sơ.</p>
+        <div class="ledger-controls">
+          <input id="caseLookup" placeholder="Tra mã hồ sơ MG-...">
+          <input id="dateLookup" type="date" aria-label="Lọc theo ngày">
+          <select id="statusLookup"><option value="">Mọi trạng thái</option><option>Đã ghi sổ</option><option>Đang xét xử</option><option>Đã phán quyết</option><option>Đã khép án</option></select>
+          <select id="realmLookup"><option value="">Mọi cảnh giới</option></select>
+        </div>
+        <div class="ultra-tools">
+          <button class="tool-btn" id="applyLedger">🔎 Áp dụng bộ lọc</button>
+          <button class="tool-btn" id="resetLedger">↺ Xóa bộ lọc</button>
+        </div>
+        <div id="ledgerSummary" class="ultra-muted" style="margin-top:10px">Chưa áp dụng bộ lọc nâng cao.</div>
+      </div>
+      <div class="ultra-card">
+        <h3>⚖️ TỨ ĐẠI PHÁN QUAN</h3>
+        <p class="ultra-muted">Bốn vị quan cai quản các điện trong thế giới kể chuyện.</p>
+        <div class="judge-grid">
+          <div class="judge"><span>👑</span><b>秦 Quỷ Vương</b><small>Điện Luân Hồi</small></div>
+          <div class="judge"><span>⚖️</span><b>Phán Quan Minh Kính</b><small>Điện Soi Nghiệp</small></div>
+          <div class="judge"><span>🔥</span><b>Hỏa Quan Xích Diệm</b><small>Hỏa Ngục</small></div>
+          <div class="judge"><span>❄️</span><b>Hàn Quan Băng Tâm</b><small>Hàn Băng Ngục</small></div>
+        </div>
+      </div>
+      <div class="ultra-card">
+        <h3>🏯 BẢN ĐỒ TAM GIỚI • 3D</h3>
+        <p class="ultra-muted">Sơ đồ phối cảnh có thể tương tác, chạm hoặc rê chuột lên từng điện.</p>
+        <div class="three-map"><div class="three-map-inner">
+          <div class="three-node"><span>🚪</span>CỔNG QUỶ MÔN</div><div class="three-node"><span>⚖️</span>ĐIỆN PHÁN QUAN</div><div class="three-node"><span>👑</span>ĐIỆN DIÊM LA</div>
+          <div class="three-node"><span>🔥</span>HỎA NGỤC</div><div class="three-node"><span>🌫️</span>VỰC U MINH</div><div class="three-node"><span>❄️</span>HÀN BĂNG</div>
+          <div class="three-node"><span>🌉</span>CẦU NẠI HÀ</div><div class="three-node"><span>🌊</span>VONG XUYÊN</div><div class="three-node"><span>♻️</span>CỬA LUÂN HỒI</div>
+        </div></div>
+      </div>
+      <div class="ultra-card">
+        <h3>📈 BIỂU ĐỒ NGHIỆP LỰC THEO THỜI GIAN</h3>
+        <p class="ultra-muted">Tổng hợp hồ sơ theo ngày và tháng được lưu trên thiết bị.</p>
+        <div id="timelineStats" class="ultra-muted">Chưa có dữ liệu thống kê.</div>
+      </div>
+      <div class="ultra-card">
+        <h3>💾 TỰ ĐỘNG SAO LƯU AN TOÀN</h3>
+        <p class="ultra-muted">Tạo bản sao dự phòng trong trình duyệt mỗi khi dữ liệu thay đổi; không tự tải tệp hay gửi dữ liệu ra ngoài.</p>
+        <div class="progress-track"><i id="backupProgress"></i></div>
+        <div id="backupStatus" class="ultra-muted">Đang chuẩn bị sao lưu dự phòng.</div>
+        <div class="ultra-tools"><button class="tool-btn" id="restoreLocalBackup">↩ Khôi phục bản sao gần nhất</button><button class="tool-btn" id="downloadLocalBackup">⇩ Tải bản sao dự phòng</button></div>
+      </div>
+      <div class="ultra-card">
+        <h3>🏅 HUY HIỆU DANH HIỆU</h3>
+        <p class="ultra-muted">Mỗi hồ sơ được gắn biểu trưng theo cấp danh hiệu nghiệp trong trò chơi.</p>
+        <div id="rankEmblemPreview" class="court-box">Thêm hồ sơ để khai mở huy hiệu danh hiệu.</div>
+      </div>
+    </section>
+    <div id="courtModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Phiên tòa địa phủ">
+      <div class="modal-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2>⚖ PHIÊN TÒA ĐỊA PHỦ</h2><button class="tool-btn" id="closeCourt">✕ Đóng</button></div>
+        <p class="ultra-muted">Nghi thức xét xử mô phỏng trong thế giới Minh Giới.</p>
+        <div id="courtContent" class="court-box">Chưa có hồ sơ để trình lên phiên tòa.</div>
+        <div class="ultra-tools"><button class="tool-btn" id="advanceCourt">📜 Trình hồ sơ mới nhất</button><button class="tool-btn" id="courtThunder">🌩 Tuyên án</button></div>
+      </div>
+    </div>
+
+    
+<section class="realm-kingdom" id="realmKingdom">
+  <h2>👑 VƯƠNG TRIỀU MINH GIỚI</h2>
+  <div class="realm-sub">Mở rộng lãnh địa, chiêu mộ quỷ binh, tu luyện thần thú và chinh phục các thử thách trong thế giới giả tưởng.</div>
+  <div class="realm-topbar">
+    <span class="realm-chip">🪙 Âm tệ: <b id="realmCoins">0</b></span>
+    <span class="realm-chip">✨ Linh lực: <b id="realmXP">0</b></span>
+    <span class="realm-chip">🎖️ Chức vụ: <b id="realmRole">Quỷ Sai</b></span>
+    <span class="realm-chip">🏯 Điện đã mở: <b id="realmBuildingsCount">1</b></span>
+  </div>
+  <div class="realm-grid">
+    <article class="realm-panel">
+      <h3>1. 👑 Ngai Vàng Diêm Vương</h3><p>Điện trung tâm của vương triều. Nâng cấp ngai vàng để tăng cấp bậc lãnh địa.</p>
+      <div class="realm-statline"><div class="realm-stat"><b id="throneLevel">1</b><span>Cấp ngai vàng</span></div><div class="realm-stat"><b id="realmPrestige">0</b><span>Uy danh</span></div></div>
+      <button class="realm-action" id="upgradeThrone">Nâng cấp ngai vàng · 100 âm tệ</button>
+    </article>
+    <article class="realm-panel">
+      <h3>2. ⚔️ Đội Quỷ Binh</h3><p>Chiêu mộ và huấn luyện đội quân canh giữ các cửa ngục.</p>
+      <div class="realm-statline"><div class="realm-stat"><b id="soldierCount">0</b><span>Quỷ binh</span></div><div class="realm-stat"><b id="soldierPower">0</b><span>Quân lực</span></div></div>
+      <button class="realm-action" id="recruitSoldier">Chiêu mộ · 50 âm tệ</button><button class="realm-action" id="trainSoldier">Huấn luyện · 30 âm tệ</button>
+    </article>
+    <article class="realm-panel">
+      <h3>3. 📜 Sắc Lệnh Thiên Đình</h3><p>Soạn sắc lệnh của vương triều và lưu vào nhật ký ban lệnh.</p>
+      <input class="realm-field" id="decreeTitle" maxlength="70" placeholder="Tên sắc lệnh">
+      <input class="realm-field" id="decreeBody" maxlength="220" placeholder="Nội dung sắc lệnh">
+      <button class="realm-action" id="issueDecree">Đóng ấn ban lệnh</button><div id="decreeLog" class="realm-list"></div>
+    </article>
+    <article class="realm-panel">
+      <h3>4. 🐉 Thần Thú Trấn Ngục</h3><p>Thu thập tứ linh và tăng cấp sức mạnh trấn giữ Minh Giới.</p>
+      <div id="beastList" class="realm-list"></div>
+    </article>
+    <article class="realm-panel">
+      <h3>5. 🌀 Cổng Dịch Chuyển</h3><p>Chọn điện muốn ghé thăm. Mỗi điểm đến mở ra một khu vực trong bản đồ.</p>
+      <select id="realmTeleport" class="realm-field"><option>Điện Diêm La</option><option>Điện Phán Quan</option><option>Hỏa Ngục</option><option>Hàn Băng Ngục</option><option>Kho Báu Minh Giới</option><option>Thư Viện Bí Thuật</option><option>Đấu Trường Phán Quan</option></select>
+      <button class="realm-action" id="teleportNow">Khai mở cổng</button><div id="teleportMessage" class="realm-sub"></div>
+    </article>
+    <article class="realm-panel">
+      <h3>6. 🏆 Đại Hội Phán Quan</h3><p>Thử thách mô phỏng, tích lũy uy danh và nhận phần thưởng theo thành tích.</p>
+      <div class="realm-statline"><div class="realm-stat"><b id="tournamentWins">0</b><span>Chiến thắng</span></div><div class="realm-stat"><b id="tournamentBest">0</b><span>Điểm cao nhất</span></div></div>
+      <button class="realm-action" id="joinTournament">Tham gia đại hội</button>
+    </article>
+    <article class="realm-panel">
+      <h3>7. 🎖️ Hệ Thống Chức Vụ</h3><p>Chức vụ thăng tiến dựa trên uy danh tích lũy trong trò chơi.</p><div id="roleProgress"></div>
+    </article>
+    <article class="realm-panel">
+      <h3>8. 💎 Kho Báu Minh Giới</h3><p>Rương báu chứa vật phẩm sưu tầm. Mở rương cần âm tệ.</p>
+      <div id="treasureInventory" class="realm-list"></div><button class="realm-action" id="openTreasure">Mở rương · 75 âm tệ</button>
+    </article>
+    <article class="realm-panel">
+      <h3>9. 🪙 Ngân Khố Âm Phủ</h3><p>Nhận thu nhập mô phỏng và xem lịch sử thu chi.</p>
+      <div class="realm-statline"><div class="realm-stat"><b id="treasuryCoins">0</b><span>Số dư</span></div><div class="realm-stat"><b id="treasuryEarned">0</b><span>Tổng đã nhận</span></div></div>
+      <button class="realm-action" id="collectIncome">Thu ngân khố · +25</button>
+      <div class="bank-vault">
+        <h4>🏦 Ngân Hàng Âm Phủ</h4>
+        <div class="realm-statline">
+          <div class="realm-stat"><b id="bankSavings">0</b><span>Tiền gửi tiết kiệm</span></div>
+          <div class="realm-stat"><b id="bankInterest">1%</b><span>Lãi suất mỗi ngày</span></div>
+        </div>
+        <label class="bank-label" for="bankAmount">Số âm tệ giao dịch</label>
+        <input id="bankAmount" class="realm-field" type="number" min="1" step="1" value="100" inputmode="numeric">
+        <div class="bank-actions">
+          <button class="realm-action" id="bankDeposit">Gửi tiết kiệm</button>
+          <button class="realm-action" id="bankWithdraw">Rút tiền gửi</button>
+          <button class="realm-action" id="bankClaimInterest">Nhận lãi hôm nay</button>
+        </div>
+        <div class="realm-sub" id="bankStatus">Ngân hàng Minh Giới sẵn sàng phục vụ.</div>
+        <h4>📜 Sổ giao dịch ngân hàng</h4>
+        <div id="bankLedger" class="realm-list"></div>
+      </div>
+      <div id="economyLog" class="realm-list"></div>
+    </article>
+    <article class="realm-panel">
+      <h3>10. 🧙 Hệ Thống Tu Luyện</h3><p>Tích lũy linh lực để tăng cấp tu vi.</p>
+      <div class="realm-statline"><div class="realm-stat"><b id="cultivationLevel">1</b><span>Cấp tu vi</span></div><div class="realm-stat"><b id="cultivationXP">0</b><span>Linh lực</span></div></div>
+      <div class="realm-bar"><i id="cultivationProgress" style="width:0%"></i></div><button class="realm-action" id="cultivate">Nhập định tu luyện</button>
+    </article>
+    <article class="realm-panel">
+      <h3>11. 📚 Thư Viện Bí Thuật</h3><p>Mở khóa bí thuật để nhận thêm linh lực trong các hoạt động.</p><div id="spellList" class="realm-list"></div>
+    </article>
+    <article class="realm-panel">
+      <h3>12. 🗡️ Kho Thần Binh</h3><p>Sưu tầm binh khí huyền thoại và tăng chỉ số quân lực.</p><div id="weaponList" class="realm-list"></div><button class="realm-action" id="forgeWeapon">Rèn thần binh · 90 âm tệ</button>
+    </article>
+    <article class="realm-panel">
+      <h3>13. 🏮 Lễ Hội Trung Nguyên</h3><p>Sự kiện theo mùa trong thế giới giả tưởng, có thể nhận quà một lần mỗi ngày.</p><div id="festivalStatus" class="realm-sub"></div><button class="realm-action" id="festivalGift">Nhận lễ vật hôm nay</button>
+    </article>
+    <article class="realm-panel">
+      <h3>14. 🌌 Bầu Trời Minh Giới</h3><p>Chuyển cảnh bầu trời và hiệu ứng thời tiết của địa phủ.</p><select id="realmWeather" class="realm-field"><option value="ember">Hoàng hôn Hỏa Diệm</option><option value="storm">Lôi vân U Minh</option><option value="frost">Băng nguyệt Vong Xuyên</option><option value="eclipse">Nhật thực Minh Giới</option></select><button class="realm-action" id="changeWeather">Đổi thiên tượng</button>
+    </article>
+    <article class="realm-panel">
+      <h3>15. 👻 Linh Hồn NPC</h3><p>Gặp các nhân vật hư cấu và trò chuyện để khám phá lời thoại ngẫu nhiên.</p><select id="npcSelect" class="realm-field"><option value="keeper">Quỷ Môn Quan</option><option value="scribe">Thư Lại Minh Điện</option><option value="ferryman">Người Đưa Đò</option><option value="beast">Thần Thú Trấn Ngục</option></select><button class="realm-action" id="talkNPC">Trò chuyện</button><div id="npcDialogue" class="court-box">“Minh Giới đã mở cửa, khách lữ hành hãy bước vào.”</div>
+    </article>
+    <article class="realm-panel">
+      <h3>16. 🎁 Vòng Quay May Mắn</h3><p>Thử vận may một lượt mỗi ngày, phần thưởng hoàn toàn ngẫu nhiên.</p><div id="wheelResult" class="realm-sub">Vòng quay đang chờ người khai vận.</div><button class="realm-action" id="spinWheel">Quay thưởng miễn phí</button>
+    </article>
+    <article class="realm-panel">
+      <h3>17. 🧩 Nhiệm Vụ Hằng Ngày</h3><p>Hoàn thành mục tiêu hoạt động để nhận âm tệ và linh lực.</p><div id="dailyQuestList" class="realm-list"></div>
+    </article>
+    <article class="realm-panel">
+      <h3>18. 🏰 Xây Dựng Lãnh Địa</h3><p>Mở rộng các điện, mỗi công trình tăng uy danh cho vương triều.</p><div id="buildingList" class="realm-list"></div>
+    </article>
+    <article class="realm-panel">
+      <h3>19. 📔 Nhật Ký Hành Trình</h3><p>Lưu lại những cột mốc đáng nhớ trong hành trình Minh Giới.</p><div id="journeyLog" class="realm-list"></div>
+    </article>
+    <article class="realm-panel">
+      <h3>20. 🎵 Nhạc Nền Minh Giới</h3><p>Tạo nhạc nền ambient bằng âm thanh tổng hợp ngay trong trình duyệt, không tải nhạc ngoài.</p><button class="realm-action" id="toggleRealmMusic">▶ Bật nhạc nền</button><label class="realm-sub">Âm lượng <input id="realmVolume" type="range" min="0" max="30" value="10"></label>
+    </article>
+  </div>
+  
+  <div class="realm-grid" id="expansionFeatures">
+    <article class="realm-panel"><h3>21. 🏯 Đại Điện Thiên Tử</h3><p>Nâng cấp điện chính và ban chức vị danh dự cho triều thần mô phỏng.</p>
+      <div class="realm-statline"><div class="realm-stat"><b id="expHallLevel">1</b><span>Cấp đại điện</span></div><div class="realm-stat"><b id="expHallRank">Điện chủ</b><span>Tước vị</span></div></div>
+      <button class="realm-action" id="expHallUpgrade">Trùng tu đại điện · 180 âm tệ</button><div id="expHallLog" class="realm-sub"></div>
+    </article>
+    <article class="realm-panel"><h3>22. 🗝️ Kho Báu Thần Bí</h3><p>Chọn rương với mức phí và phần thưởng khác nhau.</p>
+      <div class="realm-statline"><div class="realm-stat"><b id="expChestCount">0</b><span>Rương đã mở</span></div><div class="realm-stat"><b id="expChestRare">0</b><span>Bảo vật quý</span></div></div>
+      <button class="realm-action" data-exp-chest="common">Rương cổ · 60</button><button class="realm-action" data-exp-chest="rare">Rương quý · 150</button><button class="realm-action" data-exp-chest="mythic">Rương thần thoại · 300</button><div id="expChestLog" class="realm-list"></div>
+    </article>
+    <article class="realm-panel"><h3>23. 🐲 Boss Đại Náo Địa Ngục</h3><p>Thách đấu boss giả tưởng. Quân lực và tu vi quyết định sức mạnh chiến đấu.</p>
+      <div class="realm-statline"><div class="realm-stat"><b id="expBossWins">0</b><span>Boss đã hạ</span></div><div class="realm-stat"><b id="expBossPower">0</b><span>Lực chiến hiện tại</span></div></div>
+      <button class="realm-action" id="expBossFight">⚔️ Khiêu chiến boss</button><div id="expBossLog" class="realm-sub">Boss đang ẩn mình trong vực sâu.</div>
+    </article>
+    <article class="realm-panel"><h3>24. ⚡ Độ Kiếp Thăng Cấp</h3><p>Vượt thiên kiếp để tăng cảnh giới. Thất bại không xóa tiến trình đã có.</p>
+      <div class="realm-statline"><div class="realm-stat"><b id="expTribulation">0</b><span>Lần độ kiếp thành công</span></div><div class="realm-stat"><b id="expRealmStage">Phàm cảnh</b><span>Cảnh giới hiện tại</span></div></div>
+      <button class="realm-action" id="expTribulate">Bắt đầu độ kiếp · 100 âm tệ</button><div id="expTribulationLog" class="realm-sub"></div>
+    </article>
+    <article class="realm-panel"><h3>25. 🏴 Bang Hội Minh Giới</h3><p>Lập bang hội, chiêu mộ thành viên NPC và đóng góp xây dựng bang.</p>
+      <input class="realm-field" id="expGuildName" maxlength="32" placeholder="Tên bang hội">
+      <div class="realm-statline"><div class="realm-stat"><b id="expGuildMembers">0</b><span>Thành viên</span></div><div class="realm-stat"><b id="expGuildLevel">0</b><span>Cấp bang</span></div></div>
+      <button class="realm-action" id="expGuildCreate">Thành lập bang · 120</button><button class="realm-action" id="expGuildRecruit">Chiêu mộ · 40</button><button class="realm-action" id="expGuildDonate">Đóng góp · 80</button><div id="expGuildLog" class="realm-sub"></div>
+    </article>
+    <article class="realm-panel"><h3>26. 🔨 Cường Hóa Thần Binh</h3><p>Chọn thần binh đã sở hữu để tăng cấp và cộng quân lực.</p>
+      <select id="expWeaponSelect" class="realm-field"><option value="">Chưa có thần binh</option></select>
+      <div class="realm-statline"><div class="realm-stat"><b id="expWeaponLevel">0</b><span>Cấp cường hóa</span></div><div class="realm-stat"><b id="expWeaponBonus">0</b><span>Quân lực cộng thêm</span></div></div>
+      <button class="realm-action" id="expWeaponUpgrade">Cường hóa · 100 âm tệ</button><div id="expWeaponLog" class="realm-sub"></div>
+    </article>
+    <article class="realm-panel"><h3>27. 🏮 Chợ Đen Âm Phủ</h3><p>Hàng hóa luân phiên mỗi ngày. Mua vật phẩm để thêm vào kho sưu tầm.</p>
+      <div id="expMarketItems" class="realm-list"></div><div id="expMarketLog" class="realm-sub"></div>
+    </article>
+    <article class="realm-panel"><h3>28. 🌗 Chiến Tranh Tam Giới</h3><p>Thực hiện nhiệm vụ tại Minh Giới, Thiên Giới hoặc Nhân Giới để nhận thưởng.</p>
+      <select id="expRealmMission" class="realm-field"><option value="Minh Giới">Minh Giới · Trấn áp loạn hồn</option><option value="Thiên Giới">Thiên Giới · Thu hồi thiên thư</option><option value="Nhân Giới">Nhân Giới · Bảo hộ chúng sinh</option></select>
+      <div class="realm-statline"><div class="realm-stat"><b id="expRealmWins">0</b><span>Nhiệm vụ hoàn thành</span></div><div class="realm-stat"><b id="expRealmHonor">0</b><span>Chiến công tam giới</span></div></div>
+      <button class="realm-action" id="expRealmGo">Nhận nhiệm vụ</button><div id="expRealmLog" class="realm-sub"></div>
+    </article>
+    <article class="realm-panel"><h3>29. 🏅 Thành Tựu Huyền Thoại</h3><p>Mở khóa thành tựu theo tiến trình chơi và nhận thưởng một lần.</p><div id="expAchievements" class="realm-list"></div>
+    </article>
+    <article class="realm-panel"><h3>30. 🛡️ Trung Tâm Quản Trị Tối Cao</h3><p>Công cụ quản trị tiến trình cục bộ trên thiết bị này. Không có tài khoản máy chủ hoặc quyền điều khiển người chơi khác.</p>
+      <label class="bank-label" for="expAdminCoins">Điều chỉnh âm tệ</label><input class="realm-field" id="expAdminCoins" type="number" min="0" step="1" placeholder="Số âm tệ mới">
+      <label class="bank-label" for="expAdminXP">Điều chỉnh linh lực</label><input class="realm-field" id="expAdminXP" type="number" min="0" step="1" placeholder="Số linh lực mới">
+      <button class="realm-action" id="expAdminApply">Áp dụng thay đổi</button><button class="realm-action" id="expAdminExport">Xuất dữ liệu mở rộng</button><div id="expAdminLog" class="realm-sub">Chế độ quản trị cục bộ.</div>
+    </article>
+  </div>
+
+  <div class="realm-tools" style="text-align:center;margin-top:14px"><button class="realm-action" id="exportRealmSave">⇩ Sao lưu tiến trình vương triều</button><button class="realm-action" id="importRealmSave">⇧ Phục hồi tiến trình vương triều</button><input id="realmSaveFile" type="file" accept="application/json" hidden></div>
+</section>
+
+<footer>ĐỊA NGỤC PHÁN QUAN • BẢN GIAO DIỆN ULTRA HD<br>Dữ liệu không được gửi lên máy chủ. Xóa dữ liệu trình duyệt sẽ làm mất danh sách đã lưu.</footer>
+  </main>
+  <script>
+    const $ = id => document.getElementById(id);
+    const STORAGE_KEY = 'dia-nguc-phan-quan-demo-v1';
+
+    // 50 lỗi hư cấu trong câu chuyện
+    const faults = [
+      "Thất hứa với bằng hữu",
+      "Tham lam của cải",
+      "Nói dối để trốn tránh trách nhiệm",
+      "Kiêu ngạo, xem thường người khác",
+      "Lười biếng, bỏ bê công việc",
+      "Hay gây gổ, thiếu kiên nhẫn",
+      "Nhại lời người khác khi đang giao tiếp, người ta nói gì thì cố tình lặp lại hoặc bắt chước lời ấy",
+      "Ngắt lời người khác khi họ đang nói",
+      "Cố tình nói chen khi người khác đang trình bày",
+      "Chế giễu cách nói chuyện của người khác",
+      "Bắt chước giọng nói để trêu chọc người khác",
+      "Không lắng nghe khi người khác chia sẻ",
+      "Nói xấu sau lưng người khác",
+      "Đổ lỗi cho người vô can",
+      "Vu khống người khác",
+      "Bịa chuyện để gây hiểu lầm",
+      "Tiết lộ bí mật đã được tin tưởng giao phó",
+      "Phản bội lời hứa",
+      "Cướp công sức của người khác",
+      "Nhận công lao không phải của mình",
+      "Ghen ghét khi người khác thành công",
+      "Cười nhạo sai lầm của người khác",
+      "Cố tình làm người khác xấu hổ",
+      "Dùng lời nói làm tổn thương người khác",
+      "Thô lỗ, thiếu tôn trọng trong giao tiếp",
+      "Không xin lỗi khi làm sai",
+      "Không cảm ơn khi được giúp đỡ",
+      "Lợi dụng lòng tốt của người khác",
+      "Tham lợi, chiếm phần hơn",
+      "Keo kiệt khi cần giúp người",
+      "Phá hoại đồ đạc của người khác",
+      "Cố tình gây chia rẽ bạn bè",
+      "Kích động tranh cãi",
+      "Lan truyền tin đồn chưa kiểm chứng",
+      "Giả vờ thân thiết để trục lợi",
+      "Thay đổi thái độ để lợi dụng người khác",
+      "Hứa giúp đỡ rồi cố tình bỏ mặc",
+      "Thiếu trách nhiệm với việc mình nhận",
+      "Trốn tránh hậu quả do mình gây ra",
+      "Không giữ lời trong công việc",
+      "Cố tình hiểu sai lời người khác",
+      "Xuyên tạc ý kiến của người khác",
+      "Áp đặt suy nghĩ của mình lên người khác",
+      "Không tôn trọng lượt nói trong cuộc trò chuyện",
+      "Cố tình làm gián đoạn cuộc trò chuyện",
+      "Dùng lời mỉa mai để khiêu khích",
+      "Tỏ ra hơn thua trong mọi cuộc nói chuyện",
+      "Không giữ phép lịch sự nơi công cộng",
+      "Phán xét người khác khi chưa hiểu rõ sự việc",
+      "Không chịu nhận lỗi và sửa sai"
+    ];
+
+    // 50 cảnh giới tưởng tượng trong địa ngục
+    const hellRealms = [
+      "Địa Ngục Hỏa Diệm", "Vực U Minh", "Điện Gương Nghiệp", "Rừng Gai Âm Giới",
+      "Sông Vong Xuyên", "Tháp Băng Hàn", "Ngục Vô Thanh", "Điện Sám Hối",
+      "Hỏa Ngục Liệt Diễm", "Hàn Băng Vạn Trượng", "Vực Sâu Không Đáy",
+      "Đài Phán Xét", "Luyện Ngục Tro Tàn", "Cầu Nghiệp Báo", "Rừng Xương Trắng",
+      "Biển Lửa Đỏ", "Hang Động U Minh", "Thành Trì Bóng Tối", "Tháp Tiếng Vọng",
+      "Ngục Xiềng Xích", "Đồng Hoang Máu Lửa", "Suối Đau Thương", "Mê Cung Tội Lỗi",
+      "Điện Diêm Vương", "Đài Luân Hồi", "Vực Gió Than Khóc", "Núi Dao Hư Ảo",
+      "Rừng Linh Hồn Lạc Lối", "Hồ Nước Đen", "Cánh Đồng Lửa Âm",
+      "Ngục Gương Vỡ", "Thung Lũng Oán Than", "Cổng Quỷ Môn", "Tháp Sương Mù",
+      "Động Bóng Ma", "Sông Lãng Quên", "Đài Chuông Tội Nghiệp", "Ngục Câm Lặng",
+      "Vườn Hoa Tro Tàn", "Đường Hầm Vô Tận", "Điện Cân Công Tội",
+      "Vực Sấm Sét", "Núi Đá Đè Nghiệp", "Biển Sương Đen", "Rừng Lời Thì Thầm",
+      "Thành Phố Đổ Nát", "Ngục Bóng Đêm Vĩnh Cửu", "Đài Hối Cải",
+      "Cung Điện Phán Quan", "Cửa Ải Tái Sinh"
+    ];
+
+    function fillSelect(id, items) {
+      const select = document.getElementById(id);
+      select.innerHTML = items.map(item => `<option>${item}</option>`).join("");
+    }
+    fillSelect("fault", faults);
+    fillSelect("hell", hellRealms);
+
+    let records = [];
+    try { records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { records = []; }
+
+    function save(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }
+    function escapeHTML(value){
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+    const levels18 = [
+      ["Tầng 1","Cảnh Giới Khai Môn","Nơi tiếp nhận hồ sơ và nghe lời khai."],
+      ["Tầng 2","Điện Gương Nghiệp","Nhìn lại lựa chọn và hậu quả trong câu chuyện."],
+      ["Tầng 3","Vực U Minh","Thử thách sự thành thật và lòng can đảm."],
+      ["Tầng 4","Rừng Gai Âm Giới","Con đường học cách tôn trọng người khác."],
+      ["Tầng 5","Ngục Vô Thanh","Tĩnh lặng để lắng nghe điều từng bỏ qua."],
+      ["Tầng 6","Tháp Băng Hàn","Suy ngẫm về sự vô tâm và lạnh nhạt."],
+      ["Tầng 7","Hỏa Ngục Liệt Diễm","Đối diện cơn nóng giận trong truyền thuyết."],
+      ["Tầng 8","Mê Cung Nghiệp Báo","Tìm đường ra khỏi những hiểu lầm."],
+      ["Tầng 9","Ngục Xiềng Xích","Học về trách nhiệm và lời hứa."],
+      ["Tầng 10","Sông Vong Xuyên","Dòng sông của ký ức và sự thứ tha."],
+      ["Tầng 11","Thung Lũng Oán Than","Nhìn lại những lời nói gây tổn thương."],
+      ["Tầng 12","Núi Đao Hư Ảo","Thử thách lòng kiên nhẫn."],
+      ["Tầng 13","Biển Sương Đen","Vượt qua sự đố kỵ và nghi ngờ."],
+      ["Tầng 14","Điện Cân Công Tội","Cân nhắc hành động và động cơ."],
+      ["Tầng 15","Tháp Trấn Hồn","Học cách giữ bình tĩnh."],
+      ["Tầng 16","Đài Sám Hối","Nhận lỗi và tìm cách sửa sai."],
+      ["Tầng 17","Cung Điện Phán Quan","Tổng kết hành trình và lời khai."],
+      ["Tầng 18","Cửa Ải Tái Sinh","Khép lại câu chuyện, mở ra cơ hội làm lại."]
+    ];
+    $('levels').innerHTML = levels18.map(([n,t,d]) =>
+      `<div class="level"><b>${n} · ${t}</b>${d}</div>`).join('');
+
+    const rankTitles = [
+      "Linh Hồn Mới","Người Qua Cổng","Khách Bến Vong","Kẻ Lữ Hành","Người Ghi Sổ",
+      "Tiểu Quỷ Sai Nha","Tuần Sứ Minh Giới","Người Giữ Đèn","Sứ Giả Vong Xuyên","Phán Quan Tập Sự",
+      "Phán Quan Đồng","Phán Quan Bạc","Phán Quan Vàng","Hộ Vệ Điện Âm","Chấp Sự Địa Phủ",
+      "Thống Lĩnh U Minh","Đại Phán Quan","Minh Giới Tôn Giả","Vương Giả Nghiệp Cảnh","Đại Nghiệp Vương"
+    ];
+    $('rankTitles').innerHTML = rankTitles.map((t,i)=>`<div class="level"><b>Cấp ${i+1}</b>${t}<div style="color:#a98e7d;font-size:10px;margin-top:4px">${i*5}–${i===19?100:i*5+4} điểm</div></div>`).join('');
+    function titleFor(score){ return rankTitles[Math.min(19,Math.floor(score/5))]; }
+
+    function scoreFor(r){
+      if (Number.isFinite(Number(r.score))) return Number(r.score);
+      const text = (r.fault || '').toLocaleLowerCase('vi');
+      const high = ['vu khống','phá hoại','lợi dụng','phản bội','xuyên tạc','chia rẽ','cướp'];
+      const medium = ['nói dối','nói xấu','chế giễu','làm tổn thương','tranh cãi','đổ lỗi','nhại lời'];
+      return Math.min(100, 25 + (high.some(k=>text.includes(k))?55:medium.some(k=>text.includes(k))?35:15));
+    }
+    function makeVerdict(r){
+      const score = scoreFor(r);
+      const tier = Math.min(18, Math.max(1, Math.ceil(score/100*18)));
+      const duration = score >= 80 ? '9 chu kỳ thử thách' : score >= 60 ? '6 chu kỳ thử thách' : score >= 40 ? '3 chu kỳ suy ngẫm' : '1 chu kỳ tự kiểm điểm';
+      return {score,tier,duration,reason:`Hồ sơ được phân loại theo lựa chọn lỗi “${r.fault}”. Điểm nghiệp là thang đo trò chơi, không phải đánh giá con người thật.`};
+    }
+    function render(){
+      $('count').textContent = `${records.length} HỒ SƠ`;
+      const q = ($('searchRecords')?.value || '').trim().toLocaleLowerCase('vi');
+      const filtered = records.map((r,i)=>({...r,_index:i})).filter(r =>
+        [r.name,r.hamlet,r.commune,r.province,r.fault,r.hell].join(' ').toLocaleLowerCase('vi').includes(q)
+      );
+      $('searchSummary').textContent = q ? `Tìm thấy ${filtered.length}/${records.length} hồ sơ phù hợp.` : `Đang hiển thị tất cả ${records.length} hồ sơ.`;
+      if(!filtered.length){
+        $('records').innerHTML = `<div class="empty"><div class="icon">🏮</div>${records.length ? 'Không tìm thấy hồ sơ phù hợp.' : 'Chưa có hồ sơ nào.<br>Hãy thêm một nhân vật để bắt đầu.'}</div>`;
+      } else {
+        $('records').innerHTML = filtered.map(r=>{
+          const v=makeVerdict(r);
+          return `<article class="record">
+            <div class="record-top"><div class="person">${escapeHTML(r.name)}</div><button class="remove" data-remove="${r._index}" title="Xóa hồ sơ" aria-label="Xóa hồ sơ">×</button></div>
+            <div class="hell">⛓ ${escapeHTML(r.hell)}</div>
+            <div class="meta">🗂 Mã hồ sơ: ${escapeHTML(r.caseId || ('MG-'+String(r._index+1).padStart(5,'0')))}<br>📍 ${[r.hamlet,r.commune,r.province].filter(Boolean).map(escapeHTML).join(' · ') || 'Chưa khai báo địa chỉ'}<br>✦ Lỗi trong truyện: ${escapeHTML(r.fault)}<br>🏅 Danh hiệu: ${escapeHTML(titleFor(v.score))}<br><span style="opacity:.7">Ghi lúc: ${escapeHTML(r.date)}</span></div>
+            <div style="margin-top:10px;display:flex;gap:7px;flex-wrap:wrap"><span class="tag">HỒ SƠ HƯ CẤU</span><span class="pill fire-score">🔥 ${v.score} điểm nghiệp</span><span class="pill">Tầng ${v.tier}/18</span></div>
+            <button class="detail-btn" data-detail="${r._index}">📜 Xem chi tiết bản án</button><button class="detail-btn" data-print-record="${r._index}">🧾 In bản án PDF</button>
+            <div class="record-details" id="detail-${r._index}" hidden><b>Bản án trong câu chuyện</b><br>• Cảnh giới: ${escapeHTML(r.hell)}<br>• Tầng tham chiếu: ${v.tier}/18 — ${escapeHTML(levels18[v.tier-1][1])}<br>• Điểm nghiệp: ${v.score}/100<br>• Thời hạn hư cấu: ${v.duration}<br>• Lý do: ${escapeHTML(v.reason)}</div>
+          </article>`;
+        }).join('');
+      }
+      document.querySelectorAll('[data-remove]').forEach(btn=>btn.addEventListener('click',()=>{
+        records.splice(Number(btn.dataset.remove),1);save();render();
+      }));
+      document.querySelectorAll('[data-detail]').forEach(btn=>btn.addEventListener('click',()=>{
+        const panel=$(`detail-${btn.dataset.detail}`);
+        panel.hidden=!panel.hidden;
+        btn.textContent=panel.hidden?'📜 Xem chi tiết bản án':'Ẩn chi tiết bản án';
+      }));
+      const ranked = records.map(r=>({...r,rankScore:scoreFor(r)})).sort((a,b)=>b.rankScore-a.rankScore).slice(0,5);
+      $('leaderboard').innerHTML = ranked.length ? ranked.map((r,i)=>
+        `<div class="rank-row"><div class="rank-num">${i+1}</div><div class="rank-info"><strong>${escapeHTML(r.name)}</strong><small>${escapeHTML(r.hell)}</small></div><div class="score">${r.rankScore} điểm</div></div>`
+      ).join('') : '<div class="empty">Chưa có dữ liệu xếp hạng.</div>';
+
+      const avg = records.length ? Math.round(records.reduce((a,r)=>a+scoreFor(r),0)/records.length) : 0;
+      $('statTotal').textContent=records.length;
+      $('statScore').textContent=avg;
+      $('statRealms').textContent=new Set(records.map(r=>r.hell)).size;
+      const counts={};
+      records.forEach(r=>counts[r.hell]=(counts[r.hell]||0)+1);
+      const topRealms=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,5);
+      $('realmStats').innerHTML=topRealms.length?topRealms.map(([name,n])=>
+        `<div class="bar-line"><span>${escapeHTML(name)}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.max(5,n/records.length*100)}%"></div></div><b>${n}</b></div>`
+      ).join(''):'<div class="empty">Chưa có dữ liệu thống kê.</div>';
+      if(typeof updateTimeline==='function'){updateTimeline();updateRealmFilter();}
+      $('adminRecords').innerHTML=records.length?records.map((r,i)=>
+        `<div class="admin-row"><div><strong>${escapeHTML(r.name)}</strong><br><small>${escapeHTML(r.caseId||'Chưa có mã')} · ${escapeHTML(r.status||'Đã ghi sổ')}</small></div><div class="admin-actions"><button data-edit="${i}">Sửa</button><button data-admin-delete="${i}">Xóa</button></div></div>`
+      ).join(''):'<div class="empty">Chưa có hồ sơ.</div>';
+      document.querySelectorAll('[data-edit]').forEach(btn=>btn.addEventListener('click',()=>{
+        const i=Number(btn.dataset.edit),r=records[i];
+        const updated=prompt('Chỉnh sửa họ tên hồ sơ:',r.name);
+        if(updated===null)return;
+        if(updated.trim())r.name=updated.trim();
+        const newStatus=prompt('Trạng thái hồ sơ:',r.status||'Đã ghi sổ');
+        if(newStatus!==null)r.status=newStatus.trim()||'Đã ghi sổ';
+        save();render();
+      }));
+      document.querySelectorAll('[data-admin-delete]').forEach(btn=>btn.addEventListener('click',()=>{
+        const i=Number(btn.dataset.adminDelete);
+        if(confirm('Xóa hồ sơ này khỏi sổ?')){records.splice(i,1);save();render();}
+      }));
+      const latest=records[0];
+      $('rankEmblemPreview').innerHTML=latest?`<span class="seal-stamp">MINH<br>GIỚI</span> <b style="color:var(--gold)">${escapeHTML(latest.name)}</b><br><span class="rank-emblem">🏅 ${escapeHTML(titleFor(scoreFor(latest)))}</span><p class="ultra-muted">Mã hồ sơ: ${escapeHTML(latest.caseId||'')}</p>`:'Thêm hồ sơ để khai mở huy hiệu danh hiệu.';
+    }
+    $('entryForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      const name=$('fullname').value.trim();
+      if(!name) return;
+      const fault=$('fault').value;
+      const auto=$('autoJudge').checked;
+      const temp={fault};
+      const score=scoreFor(temp);
+      const realmIndex=(faults.indexOf(fault)*7 + score) % hellRealms.length;
+      const selectedHell=auto ? hellRealms[realmIndex] : $('hell').value;
+      records.unshift({
+        name,hamlet:$('hamlet').value.trim(),commune:$('commune').value.trim(),
+        province:$('province').value.trim(),fault,hell:selectedHell,
+        score,caseId:'MG-'+Date.now().toString(36).toUpperCase(),status:'Đã ghi sổ',
+        date:new Date().toLocaleString('vi-VN')
+      });
+      if(auto) $('hell').value=selectedHell;
+      save();
+      const flash=document.createElement('div');flash.className='flash-overlay seal-flash';document.body.appendChild(flash);setTimeout(()=>flash.remove(),850);
+      render();e.target.reset();$('autoJudge').checked=true;$('fullname').focus();
+    });
+    $('searchRecords').addEventListener('input',render);
+    $('clearBtn').addEventListener('click',()=>{
+      if(records.length && confirm('Bạn có chắc muốn xóa toàn bộ hồ sơ trên thiết bị này?')){
+        records=[];save();render();
+      }
+    });
+    $('exportBtn').addEventListener('click',()=>{
+      if(!records.length){alert('Chưa có hồ sơ để xuất.');return;}
+      const content=['DANH SÁCH HỒ SƠ HƯ CẤU — ĐỊA NGỤC PHÁN QUAN','='.repeat(48),'',
+        ...records.map((r,i)=>`${i+1}. ${r.name}\n   Địa chỉ: ${[r.hamlet,r.commune,r.province].filter(Boolean).join(', ') || 'Chưa khai báo'}\n   Lỗi hư cấu: ${r.fault}\n   Cảnh giới: ${r.hell}\n   Ngày ghi: ${r.date}\n`)].join('\n');
+      const blob=new Blob(['\ufeff'+content],{type:'text/plain;charset=utf-8'});
+      const url=URL.createObjectURL(blob);const a=document.createElement('a');
+      a.href=url;a.download='so-phat-quan-hu-cau.txt';a.click();URL.revokeObjectURL(url);
+    });
+
+    $('enterUnderworld').addEventListener('click',()=>{
+      $('gateMessage').hidden=false;
+      $('enterUnderworld').textContent='✨ ĐÃ MỞ CỔNG MINH GIỚI';
+      document.querySelector('.extra-grid').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+    $('summonLatest').addEventListener('click',()=>{
+      const r=records[0];
+      if(!r){alert('Chưa có hồ sơ để triệu hồi.');return;}
+      const v=makeVerdict(r);
+      $('summonPreview').innerHTML=`<div class="summon-paper" id="summonPaper"><h3>📜 GIẤY TRIỆU HỒI 📜</h3><div style="text-align:center">ĐIỆN DIÊM VƯƠNG • MINH GIỚI</div><hr style="border-color:rgba(244,197,107,.3)"><b>Mã hồ sơ:</b> ${escapeHTML(r.caseId||'MG-'+Date.now().toString(36).toUpperCase())}<br><b>Họ tên nhân vật:</b> ${escapeHTML(r.name)}<br><b>Địa chỉ ghi nhận:</b> ${[r.hamlet,r.commune,r.province].filter(Boolean).map(escapeHTML).join(', ')||'Chưa khai báo'}<br><b>Lỗi trong câu chuyện:</b> ${escapeHTML(r.fault)}<br><b>Cảnh giới:</b> ${escapeHTML(r.hell)}<br><b>Điểm nghiệp:</b> ${v.score}/100<br><b>Danh hiệu:</b> ${escapeHTML(titleFor(v.score))}<br><div style="text-align:center;margin-top:14px;color:var(--gold)">「 SỔ GHI CHÉP MINH GIỚI 」</div></div><button class="tool-btn" id="printSummon" style="margin-top:10px">🖨 In giấy triệu hồi</button>`;
+      $('printSummon').addEventListener('click',()=>{
+        const w=window.open('','_blank');
+        if(!w){alert('Trình duyệt đang chặn cửa sổ in. Hãy cho phép cửa sổ bật lên.');return;}
+        w.document.write('<html lang="vi"><meta charset="utf-8"><title>Giấy triệu hồi</title><body style="font:16px Georgia;padding:35px;color:#24130d">'+$('summonPaper').innerHTML+'\n</body></html>');
+        w.document.close();w.print();
+      });
+    });
+    $('backupJson').addEventListener('click',()=>{
+      const payload={app:'DiaNgucPhanQuan',version:2,exportedAt:new Date().toISOString(),records};
+      const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+      const url=URL.createObjectURL(blob),a=document.createElement('a');
+      a.href=url;a.download='minh-gioi-sao-luu.json';a.click();URL.revokeObjectURL(url);
+    });
+    $('restoreJson').addEventListener('click',()=>$('jsonFile').click());
+    $('jsonFile').addEventListener('change',async e=>{
+      const file=e.target.files[0];if(!file)return;
+      try{
+        const data=JSON.parse(await file.text());
+        const imported=Array.isArray(data)?data:data.records;
+        if(!Array.isArray(imported)||!imported.every(r=>r&&typeof r.name==='string'&&typeof r.fault==='string'&&typeof r.hell==='string'))throw new Error('Cấu trúc dữ liệu không hợp lệ');
+        if(confirm(`Phục hồi ${imported.length} hồ sơ? Dữ liệu hiện tại sẽ bị thay thế.`)){
+          records=imported.map((r,i)=>({...r,caseId:r.caseId||'MG-RESTORE-'+String(i+1).padStart(4,'0')}));
+          save();render();alert('Đã phục hồi dữ liệu thành công.');
+        }
+      }catch(err){alert('Không thể phục hồi: '+err.message);}
+      e.target.value='';
+    });
+    $('adminToggle').addEventListener('click',()=>{
+      const panel=$('adminPanel');panel.classList.toggle('hidden');
+      $('adminToggle').textContent=panel.classList.contains('hidden')?'Mở phòng quản trị':'Đóng phòng quản trị';
+    });
+
+    // === 15 nâng cấp Minh Giới ===
+    const LOCAL_BACKUP_KEY = STORAGE_KEY + '-autosnapshot';
+    let bellEnabled = false, bellContext = null, rebirthStarted = 0, rebirthInterval = null;
+    function makeBackup(){
+      try{
+        const snapshot={app:'DiaNgucPhanQuan',version:3,savedAt:new Date().toISOString(),records};
+        localStorage.setItem(LOCAL_BACKUP_KEY,JSON.stringify(snapshot));
+        $('backupStatus').textContent='✓ Bản sao gần nhất: '+new Date().toLocaleString('vi-VN')+' • '+records.length+' hồ sơ';
+        $('backupProgress').style.width='100%';
+      }catch(err){$('backupStatus').textContent='Không thể tạo bản sao: '+err.message;}
+    }
+    const originalSave=save;
+    save=function(){originalSave();makeBackup();};
+    function parseRecordDate(value){
+      if(!value)return new Date(NaN);
+      const direct=new Date(value);if(!isNaN(direct))return direct;
+      const m=String(value).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      return m?new Date(Number(m[3]),Number(m[2])-1,Number(m[1])):new Date(NaN);
+    }
+    function updateTimeline(){
+      if(!$('timelineStats'))return;
+      if(!records.length){$('timelineStats').textContent='Chưa có dữ liệu thống kê.';return;}
+      const dayMap={},monthMap={};
+      records.forEach(r=>{
+        const d=parseRecordDate(r.date);
+        const key=isNaN(d)?'Không rõ ngày':d.toLocaleDateString('vi-VN');
+        const month=isNaN(d)?'Không rõ tháng':`${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+        dayMap[key]=(dayMap[key]||0)+1;monthMap[month]=(monthMap[month]||0)+1;
+      });
+      const bars=(obj)=>Object.entries(obj).slice(-7).map(([k,v])=>`<div class="bar-line"><span>${escapeHTML(k)}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.max(5,v/Math.max(...Object.values(obj))*100)}%"></div></div><b>${v}</b></div>`).join('');
+      $('timelineStats').innerHTML='<b style="color:var(--gold)">Theo ngày</b>'+bars(dayMap)+'<b style="color:var(--gold)">Theo tháng</b>'+bars(monthMap);
+    }
+    function updateRealmFilter(){
+      const sel=$('realmLookup'),current=sel.value;
+      sel.innerHTML='<option value="">Mọi cảnh giới</option>'+[...new Set(records.map(r=>r.hell))].sort().map(v=>`<option>${escapeHTML(v)}</option>`).join('');
+      sel.value=current;
+    }
+    function applyLedger(){
+      const code=$('caseLookup').value.trim().toLowerCase(),day=$('dateLookup').value,status=$('statusLookup').value,realm=$('realmLookup').value;
+      const found=records.filter(r=>(!code||String(r.caseId||'').toLowerCase().includes(code))&&(!status||(r.status||'Đã ghi sổ')===status)&&(!realm||r.hell===realm)&&(!day||(()=>{const d=parseRecordDate(r.date);return !isNaN(d)&&d.toISOString().slice(0,10)===day;})()));
+      $('ledgerSummary').innerHTML=`Tìm thấy <b style="color:var(--gold)">${found.length}</b> / ${records.length} hồ sơ phù hợp.`+
+        (found.length?'<div style="margin-top:8px">'+found.slice(0,8).map(r=>`<div class="rank-row"><div class="rank-info"><strong>${escapeHTML(r.name)}</strong><small>${escapeHTML(r.caseId||'Chưa có mã')} · ${escapeHTML(r.hell)}</small></div><span class="score">${scoreFor(r)}đ</span></div>`).join('')+'</div>':'');
+    }
+    function playBell(){
+      try{
+        const AudioCtx=window.AudioContext||window.webkitAudioContext;
+        if(!AudioCtx)return;
+        bellContext=bellContext||new AudioCtx();
+        const now=bellContext.currentTime;
+        [880,1174,1568].forEach((freq,i)=>{
+          const osc=bellContext.createOscillator(),gain=bellContext.createGain();
+          osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,now+i*.16);
+          gain.gain.exponentialRampToValueAtTime(.12,now+i*.16+.025);
+          gain.gain.exponentialRampToValueAtTime(.0001,now+i*.16+.8);
+          osc.connect(gain);gain.connect(bellContext.destination);osc.start(now+i*.16);osc.stop(now+i*.16+.85);
+        });
+      }catch(e){console.warn('Audio không khả dụng',e);}
+    }
+    function thunder(){
+      const flash=document.createElement('div');flash.className='thunder-flash';document.body.appendChild(flash);setTimeout(()=>flash.remove(),600);
+      if(bellEnabled)playBell();
+    }
+    function printRecord(index){
+      const r=records[index];if(!r)return;
+      const v=makeVerdict(r),w=window.open('','_blank');
+      if(!w){alert('Trình duyệt đang chặn cửa sổ in. Hãy cho phép cửa sổ bật lên.');return;}
+      w.document.write(`<html lang="vi"><meta charset="utf-8"><title>Bản án ${escapeHTML(r.caseId||'')}</title><body style="font:16px Georgia;padding:38px;color:#24130d"><h1 style="text-align:center">⚖ BẢN ÁN MINH GIỚI</h1><hr><p><b>Mã hồ sơ:</b> ${escapeHTML(r.caseId||'')}</p><p><b>Nhân vật:</b> ${escapeHTML(r.name)}</p><p><b>Lỗi trong câu chuyện:</b> ${escapeHTML(r.fault)}</p><p><b>Cảnh giới:</b> ${escapeHTML(r.hell)}</p><p><b>Điểm nghiệp:</b> ${v.score}/100</p><p><b>Danh hiệu:</b> ${escapeHTML(titleFor(v.score))}</p><p><b>Trạng thái:</b> ${escapeHTML(r.status||'Đã ghi sổ')}</p><p><b>Ghi lúc:</b> ${escapeHTML(r.date||'')}</p><hr><p style="text-align:center">「 SỔ GHI CHÉP MINH GIỚI 」</p></body></html>`);
+      w.document.close();w.focus();w.print();
+    }
+    $('records').addEventListener('click',e=>{
+      const btn=e.target.closest('[data-print-record]');if(btn)printRecord(Number(btn.dataset.printRecord));
+    });
+    $('applyLedger').addEventListener('click',applyLedger);
+    $('resetLedger').addEventListener('click',()=>{
+      ['caseLookup','dateLookup','statusLookup','realmLookup'].forEach(id=>$(id).value='');applyLedger();
+    });
+    $('openCourt').addEventListener('click',()=>{$('courtModal').classList.remove('hidden');$('courtContent').textContent=records.length?'Sẵn sàng trình hồ sơ mới nhất lên Điện Diêm Vương.':'Chưa có hồ sơ để trình lên phiên tòa.';});
+    $('closeCourt').addEventListener('click',()=>$('courtModal').classList.add('hidden'));
+    $('courtModal').addEventListener('click',e=>{if(e.target===$('courtModal'))$('courtModal').classList.add('hidden');});
+    $('advanceCourt').addEventListener('click',()=>{
+      const r=records[0];if(!r){$('courtContent').textContent='Chưa có hồ sơ trong Sổ Sinh Tử.';return;}
+      const v=makeVerdict(r);
+      $('courtContent').innerHTML=`<div style="text-align:center;color:var(--gold);font:20px Georgia">📜 HỒ SƠ ĐƯỢC TRIỆU LÊN ĐIỆN</div><p><b>Mã án:</b> ${escapeHTML(r.caseId||'')}</p><p><b>Nhân vật:</b> ${escapeHTML(r.name)}</p><p><b>Nội dung:</b> ${escapeHTML(r.fault)}</p><p><b>Cảnh giới:</b> ${escapeHTML(r.hell)}</p><p><b>Điểm nghiệp mô phỏng:</b> ${v.score}/100</p><p><b>Danh hiệu:</b> ${escapeHTML(titleFor(v.score))}</p><small class="ultra-muted">Đây là phiên tòa kể chuyện trong website.</small>`;
+    });
+    $('courtThunder').addEventListener('click',()=>{thunder();const r=records[0];if(r){r.status='Đã phán quyết';save();render();$('courtContent').insertAdjacentHTML('beforeend','<p style="color:var(--gold);font-weight:900">⚡ PHIÊN TÒA ĐÃ TUYÊN ÁN TRONG CÂU CHUYỆN ⚡</p>');}});
+    $('thunderBtn').addEventListener('click',thunder);
+    $('bellBtn').addEventListener('click',()=>{
+      bellEnabled=!bellEnabled;$('bellBtn').textContent='🔔 Chuông triệu hồi: '+(bellEnabled?'Bật':'Tắt');
+      if(bellEnabled)playBell();
+    });
+    $('startRebirth').addEventListener('click',()=>{
+      if(rebirthInterval){clearInterval(rebirthInterval);rebirthInterval=null;$('startRebirth').textContent='⏳ Đồng hồ luân hồi';$('rebirthTimer').textContent='Đồng hồ đã tạm dừng.';return;}
+      rebirthStarted=Date.now();$('startRebirth').textContent='⏸ Tạm dừng đồng hồ';
+      rebirthInterval=setInterval(()=>{
+        const sec=Math.floor((Date.now()-rebirthStarted)/1000),h=String(Math.floor(sec/3600)).padStart(2,'0'),m=String(Math.floor(sec%3600/60)).padStart(2,'0'),s=String(sec%60).padStart(2,'0');
+        $('rebirthTimer').textContent=`⏳ Hành trình luân hồi: ${h}:${m}:${s}`;
+      },1000);
+    });
+    $('restoreLocalBackup').addEventListener('click',()=>{
+      try{
+        const snap=JSON.parse(localStorage.getItem(LOCAL_BACKUP_KEY)||'null');
+        if(!snap||!Array.isArray(snap.records))throw new Error('Chưa có bản sao dự phòng.');
+        if(confirm(`Khôi phục ${snap.records.length} hồ sơ từ bản sao ${new Date(snap.savedAt).toLocaleString('vi-VN')}?`)){
+          records=snap.records;originalSave();render();applyLedger();alert('Đã khôi phục bản sao dự phòng.');
+        }
+      }catch(e){alert('Không thể khôi phục: '+e.message);}
+    });
+    $('downloadLocalBackup').addEventListener('click',()=>{
+      const snap=localStorage.getItem(LOCAL_BACKUP_KEY);
+      if(!snap){alert('Chưa có bản sao dự phòng.');return;}
+      const blob=new Blob([snap],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+      a.href=url;a.download='minh-gioi-tu-dong-sao-luu.json';a.click();URL.revokeObjectURL(url);
+    });
+    // Khởi tạo bản sao, bộ lọc, biểu đồ và huy hiệu; tự động sao lưu mỗi khi save() chạy.
+    updateRealmFilter();makeBackup();updateTimeline();applyLedger();
+    setInterval(()=>{makeBackup();},5*60*1000);
+
+    render();
+    for(let i=0;i<34;i++){
+      const p=document.createElement('i');p.style.left=Math.random()*100+'%';
+      p.style.animationDuration=(8+Math.random()*12)+'s';p.style.animationDelay=(-Math.random()*18)+'s';
+      p.style.opacity=(.2+Math.random()*.65);$('embers').appendChild(p);
+    }
+  </script>
+<script>
+
+/* Cập nhật số dư Ngân Khố Âm Phủ thành 250 — chỉ chạy một lần */
+(function(){
+  const marker='minh-gioi-treasury-initialized-250-v1';
+  const key='minh-gioi-kingdom-v1';
+  try{
+    if(localStorage.getItem(marker)!=='1'){
+      const data=JSON.parse(localStorage.getItem(key)||'{}');
+      data.coins=250;
+      localStorage.setItem(key,JSON.stringify(data));
+      localStorage.setItem(marker,'1');
+    }
+  }catch(e){console.warn('Không thể cập nhật số dư Ngân Khố:',e);}
+})();
+
+/* Vương Triều Minh Giới — dữ liệu trò chơi tách biệt, không ghi đè hồ sơ cũ */
+(function(){
+  const KEY='minh-gioi-kingdom-v1';
+  const $id=id=>document.getElementById(id);
+  const defaults=()=>({coins:250,xp:0,role:'Quỷ Sai',prestige:0,throne:1,soldiers:0,soldierPower:0,wins:0,best:0,earned:250,cultivation:1,inventory:[],beasts:{'Thanh Long':0,'Bạch Hổ':0,'Chu Tước':0,'Huyền Vũ':0},spells:[],weapons:[],buildings:['Điện Diêm La'],decrees:[],logs:['Vương triều Minh Giới được khai mở.'],lastFestival:'',lastWheel:'',quests:{},weather:'ember',music:false});
+  let state=defaults(),audio=null,musicTimer=null,musicOsc=null;
+  try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&typeof saved==='object')state={...defaults(),...saved,beasts:{...defaults().beasts,...(saved.beasts||{})}};}catch(e){}
+  const today=()=>new Date().toISOString().slice(0,10);
+  const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function toast(msg){const el=document.createElement('div');el.className='realm-toast';el.textContent=msg;document.body.appendChild(el);setTimeout(()=>el.remove(),2600);}
+  function log(msg){state.logs.unshift(new Date().toLocaleString('vi-VN')+' — '+msg);state.logs=state.logs.slice(0,30);}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){toast('Không thể lưu tiến trình: bộ nhớ trình duyệt có thể đã đầy.');}}
+  function reward(coins=0,xp=0,why='Nhận thưởng'){state.coins=Math.max(0,state.coins+coins);state.earned+=Math.max(0,coins);state.xp+=xp;log(`${why}: ${coins>=0?'+':''}${coins} âm tệ, +${xp} linh lực`);save();render();}
+  function spend(cost){if(state.coins<cost){toast('Ngân khố không đủ âm tệ.');return false;}state.coins-=cost;return true;}
+  const roles=[['Quỷ Sai',0],['Âm Binh',100],['Tuần Du Sứ',300],['Phán Quan',700],['Đại Phán Quan',1400],['Diêm La Điện Chủ',2600],['Minh Giới Đế Quân',5000]];
+  function roleFor(){let r=roles[0][0];roles.forEach(([name,need])=>{if(state.prestige>=need)r=name;});return r;}
+  function render(){
+    const put=(id,v)=>{const e=$id(id);if(e)e.textContent=v;};
+    put('realmCoins',state.coins);put('realmXP',state.xp);put('realmRole',roleFor());put('realmBuildingsCount',state.buildings.length);
+    put('throneLevel',state.throne);put('realmPrestige',state.prestige);put('soldierCount',state.soldiers);put('soldierPower',state.soldierPower);
+    put('tournamentWins',state.wins);put('tournamentBest',state.best);put('treasuryCoins',state.coins);put('treasuryEarned',state.earned);
+    put('cultivationLevel',state.cultivation);put('cultivationXP',state.xp);
+    const prog=Math.min(100,state.xp%100);if($id('cultivationProgress'))$id('cultivationProgress').style.width=prog+'%';
+    if($id('roleProgress'))$id('roleProgress').innerHTML=`<div class="realm-entry"><span>Chức vụ hiện tại</span><b>${safe(roleFor())}</b></div><div class="realm-bar"><i style="width:${Math.min(100,state.prestige/50)}%"></i></div><small>Uy danh ${state.prestige} • Mốc kế tiếp: ${roles.find(x=>x[1]>state.prestige)?.[1]??'Tối đa'}</small>`;
+    if($id('decreeLog'))$id('decreeLog').innerHTML=state.decrees.slice(0,4).map(d=>`<div class="realm-entry"><span>📜 ${safe(d.title)}<small>${safe(d.body)}</small></span><small>${safe(d.date)}</small></div>`).join('')||'<small>Chưa có sắc lệnh.</small>';
+    if($id('beastList'))$id('beastList').innerHTML=Object.entries(state.beasts).map(([n,l])=>`<div class="realm-entry"><span>🐉 ${safe(n)}<small>Cấp trấn thủ: ${l}</small></span><button class="realm-action" data-beast="${safe(n)}">Triệu hồi · 60</button></div>`).join('');
+    if($id('treasureInventory'))$id('treasureInventory').innerHTML=state.inventory.slice(-8).reverse().map(x=>`<div class="realm-entry">💎 ${safe(x)}</div>`).join('')||'<small>Kho báu đang trống.</small>';
+    if($id('spellList'))$id('spellList').innerHTML=['Minh Quang Hộ Thể','U Minh Bộ','Hỏa Diệm Chưởng','Vong Xuyên Tĩnh Tâm'].map((n,i)=>`<div class="realm-entry"><span>📚 ${n}<small>${state.spells.includes(n)?'Đã lĩnh hội':'Bí thuật chưa mở'}</small></span><button class="realm-action" data-spell="${n}" ${state.spells.includes(n)?'disabled':''}>${state.spells.includes(n)?'Đã học':'Học · '+(80+i*25)}</button></div>`).join('');
+    if($id('weaponList'))$id('weaponList').innerHTML=state.weapons.map(w=>`<div class="realm-entry">🗡️ ${safe(w)}</div>`).join('')||'<small>Chưa có thần binh.</small>';
+    if($id('festivalStatus'))$id('festivalStatus').textContent=state.lastFestival===today()?'Bạn đã nhận lễ vật hôm nay. Hẹn gặp lại vào ngày mai.':'Lễ hội hôm nay đang mở, hãy nhận lễ vật.';
+    if($id('buildingList'))$id('buildingList').innerHTML=['Điện Phán Quan','Hỏa Ngục','Hàn Băng Ngục','Kho Báu Minh Giới','Thư Viện Bí Thuật','Đấu Trường Phán Quan'].map((n,i)=>`<div class="realm-entry"><span>🏯 ${n}<small>${state.buildings.includes(n)?'Đã xây dựng':'Chưa khai mở'}</small></span><button class="realm-action" data-building="${n}" ${state.buildings.includes(n)?'disabled':''}>${state.buildings.includes(n)?'Đã mở':'Mở · '+(120+i*40)}</button></div>`).join('');
+    if($id('journeyLog'))$id('journeyLog').innerHTML=state.logs.slice(0,7).map(x=>`<div class="realm-entry">📔 ${safe(x)}</div>`).join('');
+    if($id('economyLog'))$id('economyLog').innerHTML=state.logs.filter(x=>x.includes('âm tệ')).slice(0,4).map(x=>`<div class="realm-entry">${safe(x)}</div>`).join('')||'<small>Chưa có giao dịch.</small>';
+    if($id('dailyQuestList'))renderQuests();
+    if($id('wheelResult')&&state.lastWheel===today())$id('spinWheel').disabled=true;
+    if($id('festivalGift'))$id('festivalGift').disabled=state.lastFestival===today();
+    if($id('realmWeather'))$id('realmWeather').value=state.weather;
+    if($id('toggleRealmMusic'))$id('toggleRealmMusic').textContent=state.music?'Ⅱ Tắt nhạc nền':'▶ Bật nhạc nền';
+  }
+  function renderQuests(){
+    const quests=[['cultivate','Tu luyện 1 lần',1],['recruit','Chiêu mộ 1 quỷ binh',1],['visit','Dịch chuyển 1 lần',1]];
+    $id('dailyQuestList').innerHTML=quests.map(([k,label,target])=>{const done=state.quests[today()]?.[k]||0;return `<div class="realm-entry"><span>🧩 ${label}<small>${Math.min(done,target)}/${target} • Thưởng 20 âm tệ + 10 linh lực</small></span><button class="realm-action" data-claim="${k}" ${done>=target?'disabled':''}>${done>=target?'Hoàn thành':'Nhận thưởng'}</button></div>`;}).join('');
+  }
+  function progressQuest(k){state.quests[today()]??={};state.quests[today()][k]=Math.min(1,(state.quests[today()][k]||0)+1);save();}
+  function bind(id,fn){const el=$id(id);if(el)el.addEventListener('click',fn);}
+  bind('upgradeThrone',()=>{if(!spend(100))return;state.throne++;state.prestige+=50;log('Nâng cấp Ngai Vàng Diêm Vương');save();render();toast('Ngai vàng đã được nâng cấp!');});
+  bind('recruitSoldier',()=>{if(!spend(50))return;state.soldiers++;state.soldierPower+=10;state.prestige+=5;progressQuest('recruit');log('Chiêu mộ một quỷ binh');save();render();});
+  bind('trainSoldier',()=>{if(!state.soldiers){toast('Hãy chiêu mộ quỷ binh trước.');return;}if(!spend(30))return;state.soldierPower+=15;state.xp+=10;log('Huấn luyện đội Quỷ Binh');save();render();});
+  bind('issueDecree',()=>{const title=$id('decreeTitle').value.trim(),body=$id('decreeBody').value.trim();if(!title||!body){toast('Hãy nhập tên và nội dung sắc lệnh.');return;}state.decrees.unshift({title,body,date:new Date().toLocaleDateString('vi-VN')});state.decrees=state.decrees.slice(0,20);state.prestige+=15;log('Ban hành sắc lệnh: '+title);$id('decreeTitle').value='';$id('decreeBody').value='';save();render();toast('Long ấn đã đóng!');});
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-beast]');if(b){if(!spend(60))return;const n=b.dataset.beast;state.beasts[n]++;state.prestige+=10;log('Triệu hồi thần thú '+n);save();render();toast(n+' đã quy phục Minh Giới.');}
+    const s=e.target.closest('[data-spell]');if(s){const cost=80+['Minh Quang Hộ Thể','U Minh Bộ','Hỏa Diệm Chưởng','Vong Xuyên Tĩnh Tâm'].indexOf(s.dataset.spell)*25;if(!spend(cost))return;state.spells.push(s.dataset.spell);state.xp+=30;log('Lĩnh hội bí thuật '+s.dataset.spell);save();render();}
+    const build=e.target.closest('[data-building]');if(build){const i=['Điện Phán Quan','Hỏa Ngục','Hàn Băng Ngục','Kho Báu Minh Giới','Thư Viện Bí Thuật','Đấu Trường Phán Quan'].indexOf(build.dataset.building),cost=120+i*40;if(!spend(cost))return;state.buildings.push(build.dataset.building);state.prestige+=35;log('Xây dựng '+build.dataset.building);save();render();}
+    const claim=e.target.closest('[data-claim]');if(claim){const k=claim.dataset.claim;if((state.quests[today()]?.[k]||0)<1){toast('Hãy hoàn thành hoạt động tương ứng trước.');return;}state.quests[today()][k]=2;reward(20,10,'Thưởng nhiệm vụ hằng ngày');}
+  });
+  bind('teleportNow',()=>{const place=$id('realmTeleport').value;$id('teleportMessage').textContent='✨ Cổng đã mở: '+place;progressQuest('visit');log('Dịch chuyển đến '+place);save();});
+  bind('joinTournament',()=>{const score=Math.floor(Math.random()*90)+10+state.soldierPower;state.wins++;state.best=Math.max(state.best,score);state.prestige+=score;reward(40+Math.floor(score/3),20,'Thưởng Đại Hội Phán Quan');toast('Kết quả thử thách: '+score+' điểm!');});
+  bind('openTreasure',()=>{if(!spend(75))return;const items=['Ngọc U Minh','Ấn Diêm Vương','Mảnh Long Lân','Đèn Vong Hồn','Kim Tinh Thạch','Linh Châu Vạn Năm'];const item=items[Math.floor(Math.random()*items.length)];state.inventory.push(item);state.prestige+=8;log('Mở kho báu nhận '+item);save();render();toast('Bạn nhận được: '+item);});
+  bind('collectIncome',()=>reward(25,0,'Thu ngân khố'));
+  bind('cultivate',()=>{state.xp+=25+(state.spells.length*5);while(state.xp>=state.cultivation*100){state.xp-=state.cultivation*100;state.cultivation++;state.prestige+=20;}progressQuest('cultivate');log('Hoàn thành một lần tu luyện');save();render();toast('Linh lực tăng trưởng!');});
+  bind('forgeWeapon',()=>{if(!spend(90))return;const items=['Phán Quan Bút','Xích Diệm Kiếm','Hàn Băng Đao','U Minh Thương','Luân Hồi Ấn'];const item=items[Math.floor(Math.random()*items.length)];state.weapons.push(item);state.soldierPower+=20;log('Rèn thần binh '+item);save();render();toast('Rèn thành công '+item);});
+  bind('festivalGift',()=>{if(state.lastFestival===today())return;state.lastFestival=today();reward(100,35,'Lễ vật Trung Nguyên');});
+  bind('changeWeather',()=>{state.weather=$id('realmWeather').value;const themes={ember:['#1b0908','#5b1a0f'],storm:['#080d18','#202b48'],frost:['#07131c','#173b4a'],eclipse:['#10091d','#35204a']};document.documentElement.style.setProperty('--realm-sky-a',themes[state.weather][0]);document.documentElement.style.setProperty('--realm-sky-b',themes[state.weather][1]);const hero=document.querySelector('.ultra-hero');if(hero){hero.style.background=`radial-gradient(circle at 50% 120%,${themes[state.weather][1]},transparent 65%),linear-gradient(135deg,${themes[state.weather][0]},#090606)`;}log('Đổi thiên tượng '+state.weather);save();toast('Thiên tượng Minh Giới đã đổi.');});
+  bind('talkNPC',()=>{const lines={keeper:['Cổng Quỷ Môn hôm nay mở lối cho người hữu duyên.','Hãy giữ chắc lệnh bài khi đi qua cửa âm dương.'],scribe:['Sổ Sinh Tử đã ghi lại những trang chuyện mới.','Mực son đã sẵn, chỉ chờ sắc lệnh của điện chủ.'],ferryman:['Sóng Vong Xuyên đưa ký ức trôi về xa.','Qua cầu Nại Hà, hành trình mới sẽ bắt đầu.'],beast:['Tứ linh đang trấn thủ bốn phương Minh Giới.','Muốn gọi thần thú, hãy chuẩn bị bảo vật.']};const k=$id('npcSelect').value,a=lines[k];$id('npcDialogue').textContent='“'+a[Math.floor(Math.random()*a.length)]+'”';});
+  bind('spinWheel',()=>{if(state.lastWheel===today())return;state.lastWheel=today();const coins=[30,50,80,120,180][Math.floor(Math.random()*5)];state.xp+=20;reward(coins,20,'Vòng quay may mắn');$id('wheelResult').textContent='🎉 Vận may hôm nay: +'+coins+' âm tệ và +20 linh lực.';});
+  function toggleMusic(){
+    if(state.music){state.music=false;if(musicTimer)clearInterval(musicTimer);if(musicOsc)try{musicOsc.stop();}catch(e){}musicOsc=null;save();render();return;}
+    try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC){toast('Trình duyệt không hỗ trợ âm thanh.');return;}audio=audio||new AC();audio.resume();state.music=true;let step=0;const notes=[110,146.83,164.81,130.81];musicTimer=setInterval(()=>{if(!state.music)return;const osc=audio.createOscillator(),gain=audio.createGain();osc.type='sine';osc.frequency.value=notes[step++%notes.length];gain.gain.value=(Number($id('realmVolume').value)||0)/1000;osc.connect(gain);gain.connect(audio.destination);osc.start();osc.stop(audio.currentTime+1.2);musicOsc=osc;},1400);save();render();}catch(e){toast('Không thể phát âm thanh trên thiết bị này.');}
+  }
+  bind('toggleRealmMusic',toggleMusic);
+  bind('exportRealmSave',()=>{const blob=new Blob([JSON.stringify({app:'MinhGioiKingdom',version:1,state},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='minh-gioi-vuong-trieu-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+  bind('importRealmSave',()=>$id('realmSaveFile').click());
+  if($id('realmSaveFile'))$id('realmSaveFile').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!obj.state||obj.app!=='MinhGioiKingdom')throw new Error('Tệp sao lưu không hợp lệ.');if(confirm('Phục hồi tiến trình vương triều? Dữ liệu vương triều hiện tại sẽ được thay thế.')){state={...defaults(),...obj.state};save();render();toast('Đã phục hồi tiến trình vương triều.');}}catch(err){alert('Không thể phục hồi: '+err.message);}e.target.value='';});
+  render();
+})();
+
+</script>
+
+<script>
+/* Cập nhật ngân khố theo yêu cầu — chỉ áp dụng một lần để không ghi đè thay đổi sau này */
+(function(){
+  const marker='minh-gioi-treasury-initialized-999999999999';
+  const key='minh-gioi-kingdom-v1';
+  try{
+    if(localStorage.getItem(marker)==='1') return;
+    const data=JSON.parse(localStorage.getItem(key)||'{}');
+    data.coins=999999999999;
+    data.earned=Math.max(Number(data.earned)||0,999999999999);
+    localStorage.setItem(key,JSON.stringify(data));
+    localStorage.setItem(marker,'1');
+    const balance=document.getElementById('realmCoins');
+    const treasury=document.getElementById('treasuryCoins');
+    const earned=document.getElementById('treasuryEarned');
+    if(balance) balance.textContent='999999999999';
+    if(treasury) treasury.textContent='999999999999';
+    if(earned) earned.textContent=String(data.earned);
+  }catch(e){console.warn('Không thể cập nhật ngân khố Minh Giới:',e);}
+})();
+</script>
+
+<script>
+/* Ngân Hàng Âm Phủ — dùng chung số dư âm tệ, dữ liệu ngân hàng lưu riêng */
+(function(){
+  const KING='minh-gioi-kingdom-v1', BANK='minh-gioi-bank-v1';
+  const $=id=>document.getElementById(id);
+  const fmt=n=>Math.floor(Number(n)||0).toLocaleString('vi-VN');
+  const readKing=()=>{try{return JSON.parse(localStorage.getItem(KING)||'{}')}catch(e){return {}}};
+  const writeKing=s=>localStorage.setItem(KING,JSON.stringify(s));
+  const defaults={savings:0,ledger:[],lastInterest:''};
+  let bank;
+  try{bank={...defaults,...JSON.parse(localStorage.getItem(BANK)||'{}')}}catch(e){bank={...defaults}}
+  const saveBank=()=>{bank.ledger=bank.ledger.slice(0,40);localStorage.setItem(BANK,JSON.stringify(bank));};
+  const say=msg=>{const el=$('bankStatus');if(el)el.textContent=msg;};
+  const amount=()=>{const n=Number($('bankAmount')?.value);return Number.isSafeInteger(n)&&n>0?n:0;};
+  function transact(label,delta,savingsDelta){
+    const s=readKing();s.coins=Math.max(0,Number(s.coins)||0)+delta;
+    if(s.coins<0){say('Số dư ngân khố không đủ để thực hiện giao dịch.');return false;}
+    bank.savings=Math.max(0,bank.savings+savingsDelta);
+    bank.ledger.unshift(new Date().toLocaleString('vi-VN')+' · '+label+' · '+fmt(Math.abs(delta||savingsDelta))+' âm tệ');
+    writeKing(s);saveBank();render();say('Giao dịch thành công: '+label+'.');return true;
+  }
+  function render(){
+    if($('bankSavings'))$('bankSavings').textContent=fmt(bank.savings);
+    if($('bankLedger'))$('bankLedger').innerHTML=bank.ledger.slice(0,8).map(x=>'<div class="realm-entry">🏦 '+String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</div>').join('')||'<small>Chưa có giao dịch ngân hàng.</small>';
+    if($('treasuryCoins'))$('treasuryCoins').textContent=fmt(readKing().coins);
+    if($('realmCoins'))$('realmCoins').textContent=fmt(readKing().coins);
+  }
+  $('bankDeposit')?.addEventListener('click',()=>{
+    const n=amount();if(!n)return say('Nhập số âm tệ hợp lệ.');
+    const s=readKing();if((Number(s.coins)||0)<n)return say('Ngân khố không đủ tiền để gửi.');
+    transact('Gửi tiết kiệm',-n,n);
+  });
+  $('bankWithdraw')?.addEventListener('click',()=>{
+    const n=amount();if(!n)return say('Nhập số âm tệ hợp lệ.');
+    if(bank.savings<n)return say('Số dư tiết kiệm không đủ để rút.');
+    transact('Rút tiền gửi',n,-n);
+  });
+  $('bankClaimInterest')?.addEventListener('click',()=>{
+    const today=new Date().toISOString().slice(0,10);
+    if(bank.lastInterest===today)return say('Bạn đã nhận lãi hôm nay. Hãy quay lại vào ngày mai.');
+    if(bank.savings<=0)return say('Hãy gửi tiết kiệm trước khi nhận lãi.');
+    const interest=Math.max(1,Math.floor(bank.savings*.01));
+    bank.savings+=interest;bank.lastInterest=today;
+    bank.ledger.unshift(new Date().toLocaleString('vi-VN')+' · Lãi tiết kiệm 1% · +'+fmt(interest)+' âm tệ');
+    const s=readKing();s.earned=(Number(s.earned)||0)+interest;writeKing(s);saveBank();render();
+    say('Đã cộng '+fmt(interest)+' âm tệ tiền lãi vào tài khoản tiết kiệm.');
+  });
+  render();
+})();
+</script>
+
+
+<style>
+#expansionFeatures{margin-top:18px}
+#expansionFeatures .realm-panel{border-color:rgba(210,164,83,.3)}
+#expansionFeatures .realm-action{margin:5px 5px 5px 0}
+#expansionFeatures .realm-sub{margin-top:9px;line-height:1.55;color:#dfc99e}
+#expansionFeatures .realm-field{width:100%;box-sizing:border-box;margin:7px 0}
+#expansionFeatures .realm-action:disabled{opacity:.48;cursor:not-allowed}
+</style>
+
+
+<script>
+/* 10 tính năng mở rộng Vương Triều Minh Giới — lưu riêng, đồng bộ tiền/linh lực với Ngân Khố */
+(function(){
+  'use strict';
+  const KEY='minh-gioi-expansion-v1', KING='minh-gioi-kingdom-v1';
+  const $=id=>document.getElementById(id);
+  const baseDefaults={coins:250,xp:0,prestige:0,soldierPower:0,cultivation:1,weapons:[],inventory:[],logs:[]};
+  let base={...baseDefaults}, ex={hall:1,chests:0,rare:0,bossWins:0,tribulations:0,guildName:'',guildMembers:0,guildLevel:0,guildContrib:0,weaponLevels:{},realmWins:0,realmHonor:0,marketDay:'',marketBought:[],achievements:[],logs:[]};
+  try{base={...baseDefaults,...JSON.parse(localStorage.getItem(KING)||'{}')};}catch(e){}
+  try{ex={...ex,...JSON.parse(localStorage.getItem(KEY)||'{}')};}catch(e){}
+  const day=()=>new Date().toISOString().slice(0,10);
+  const fmt=n=>Math.max(0,Math.floor(Number(n)||0)).toLocaleString('vi-VN');
+  const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function say(id,msg){if($(id))$(id).textContent=msg;}
+  function save(){try{localStorage.setItem(KING,JSON.stringify(base));localStorage.setItem(KEY,JSON.stringify(ex));}catch(e){say('expAdminLog','Không thể lưu: bộ nhớ trình duyệt có thể đã đầy.');}}
+  function sync(){['realmCoins','treasuryCoins'].forEach(id=>{if($(id))$(id).textContent=fmt(base.coins)});if($('realmXP'))$('realmXP').textContent=fmt(base.xp);if($('treasuryEarned'))$('treasuryEarned').textContent=fmt(base.earned||0);}
+  function spend(n){if(base.coins<n){alert('Ngân Khố không đủ âm tệ.');return false;}base.coins-=n;return true;}
+  function reward(c=0,x=0){base.coins=Math.max(0,base.coins+c);base.earned=(base.earned||0)+Math.max(0,c);base.xp=Math.max(0,base.xp+x);base.prestige=(base.prestige||0)+Math.max(0,Math.floor(x/5));}
+  function log(msg){ex.logs.unshift(new Date().toLocaleString('vi-VN')+' · '+msg);ex.logs=ex.logs.slice(0,25);say('expAdminLog',msg);}
+  function bind(id,fn){if($(id))$(id).addEventListener('click',fn);}
+  function render(){
+    const put=(id,v)=>{if($(id))$(id).textContent=v;};
+    put('expHallLevel',ex.hall);put('expHallRank',ex.hall>=10?'Thiên Tử':ex.hall>=5?'Đế Tôn':'Điện chủ');
+    put('expChestCount',ex.chests);put('expChestRare',ex.rare);put('expBossWins',ex.bossWins);
+    put('expBossPower',fmt((base.soldierPower||0)+(base.cultivation||1)*25+(base.xp||0)));
+    put('expTribulation',ex.tribulations);
+    const stages=['Phàm cảnh','Luyện Khí','Trúc Cơ','Kim Đan','Nguyên Anh','Hóa Thần','Độ Kiếp','Chân Tiên','Thiên Tôn'];
+    put('expRealmStage',stages[Math.min(stages.length-1,Math.floor((base.cultivation||1)/2)+ex.tribulations)]);
+    put('expGuildMembers',ex.guildMembers);put('expGuildLevel',ex.guildLevel);put('expRealmWins',ex.realmWins);put('expRealmHonor',ex.realmHonor);
+    say('expHallLog','Uy danh triều đình: '+fmt(base.prestige||0));
+    say('expGuildLog',ex.guildName?'Bang hội: '+ex.guildName+' · Đóng góp: '+fmt(ex.guildContrib):'Chưa thành lập bang hội.');
+    const weapons=Array.isArray(base.weapons)?base.weapons:[];
+    if($('expWeaponSelect')){const sel=$('expWeaponSelect'),old=sel.value;sel.innerHTML='<option value="">Chọn thần binh</option>'+weapons.map(w=>'<option value="'+safe(w)+'">'+safe(w)+'</option>').join('');if(weapons.includes(old))sel.value=old;weaponInfo();}
+    const items=market();
+    if($('expMarketItems'))$('expMarketItems').innerHTML=items.map((it,i)=>'<div class="realm-entry"><span>🛒 '+safe(it.name)+'<small>'+fmt(it.cost)+' âm tệ · '+safe(it.desc)+'</small></span><button class="realm-action" data-exp-buy="'+i+'" '+(ex.marketBought.includes(it.name)?'disabled':'')+'>'+(ex.marketBought.includes(it.name)?'Đã mua':'Mua hàng')+'</button></div>').join('');
+    renderAchievements();sync();
+  }
+  function weaponInfo(){const w=$('expWeaponSelect')?.value||'',lv=ex.weaponLevels[w]||0;say('expWeaponLevel',lv);say('expWeaponBonus',lv*25);}
+  function market(){const stock=[{name:'Linh Châu U Minh',cost:90,desc:'+ vật phẩm sưu tầm'},{name:'Ấn Lệnh Tam Giới',cost:160,desc:'Bảo vật hiếm'},{name:'Huyết Ngọc Hộ Thân',cost:220,desc:'Bảo vật quý' }];if(ex.marketDay!==day()){ex.marketDay=day();ex.marketBought=[];}return stock;}
+  function renderAchievements(){
+    const defs=[['first_boss','Kẻ Diệt Boss','Hạ boss đầu tiên',ex.bossWins>=1],['five_chests','Người Giữ Kho','Mở 5 rương báu',ex.chests>=5],['tribulation','Vượt Thiên Kiếp','Độ kiếp thành công',ex.tribulations>=1],['guild','Bang Chủ','Thành lập bang hội',!!ex.guildName],['three_realms','Sứ Giả Tam Giới','Hoàn thành 3 nhiệm vụ',ex.realmWins>=3],['hall','Điện Chủ Vĩnh Hằng','Nâng đại điện lên cấp 5',ex.hall>=5]];
+    if($('expAchievements'))$('expAchievements').innerHTML=defs.map(([id,n,d,ok])=>'<div class="realm-entry"><span>'+(ok?'🏆':'🔒')+' '+n+'<small>'+d+'</small></span><button class="realm-action" data-exp-ach="'+id+'" '+(!ok||ex.achievements.includes(id)?'disabled':'')+'>'+(ex.achievements.includes(id)?'Đã nhận':ok?'Nhận thưởng':'Chưa mở')+'</button></div>').join('');
+  }
+  bind('expHallUpgrade',()=>{const cost=180*ex.hall;if(!spend(cost))return;ex.hall++;base.prestige=(base.prestige||0)+80;log('Đại Điện Thiên Tử tăng lên cấp '+ex.hall);save();render();});
+  document.addEventListener('click',e=>{
+    const chest=e.target.closest('[data-exp-chest]');if(chest){const tier=chest.dataset.expChest,opts={common:{cost:60,items:['Hồn Đăng Cổ','Mảnh U Minh','Ngọc Vong Xuyên'],rare:0},rare:{cost:150,items:['Long Lân Vàng','Thiên Ấn','Huyết Ngọc'],rare:1},mythic:{cost:300,items:['Thần Ấn Tam Giới','Long Châu Vạn Năm','Bảo Giám Thiên Đình'],rare:1}}[tier];if(!opts||!spend(opts.cost))return;const item=opts.items[Math.floor(Math.random()*opts.items.length)];base.inventory=base.inventory||[];base.inventory.push(item);ex.chests++;ex.rare+=opts.rare;reward(0,15);say('expChestLog','Mở rương nhận được: '+item);log('Mở '+tier+' chest: '+item);save();render();}
+    const buy=e.target.closest('[data-exp-buy]');if(buy){const it=market()[Number(buy.dataset.expBuy)];if(!it||ex.marketBought.includes(it.name)||!spend(it.cost))return;base.inventory=base.inventory||[];base.inventory.push(it.name);ex.marketBought.push(it.name);log('Mua tại Chợ Đen: '+it.name);save();render();say('expMarketLog','Đã mua '+it.name+'.');}
+    const ach=e.target.closest('[data-exp-ach]');if(ach){const id=ach.dataset.expAch;if(ex.achievements.includes(id))return;const valid=renderAchievementValid(id);if(!valid)return;ex.achievements.push(id);reward(100,50);log('Nhận thành tựu '+id);save();render();}
+  });
+  function renderAchievementValid(id){return ({first_boss:ex.bossWins>=1,five_chests:ex.chests>=5,tribulation:ex.tribulations>=1,guild:!!ex.guildName,three_realms:ex.realmWins>=3,hall:ex.hall>=5})[id]===true;}
+  bind('expBossFight',()=>{const power=(base.soldierPower||0)+(base.cultivation||1)*25+(base.xp||0),boss=100+Math.floor(Math.random()*180);if(power<boss){reward(0,20);say('expBossLog','Boss '+boss+' lực chiến; bạn đạt '+power+'. Thất bại nhưng nhận 20 linh lực rèn luyện.');}else{const prize=100+Math.floor(Math.random()*151);ex.bossWins++;reward(prize,60);say('expBossLog','Chiến thắng boss '+boss+' lực chiến! Nhận '+fmt(prize)+' âm tệ và 60 linh lực.');}log('Khiêu chiến Boss Đại Náo Địa Ngục');save();render();});
+  bind('expTribulate',()=>{if(!spend(100))return;const chance=Math.min(.9,.35+(base.cultivation||1)*.04+ex.tribulations*.025);if(Math.random()<chance){ex.tribulations++;base.cultivation=(base.cultivation||1)+1;reward(0,80);say('expTribulationLog','Thiên kiếp thành công! Tu vi tăng lên cấp '+base.cultivation+'.');}else{reward(0,15);say('expTribulationLog','Thiên kiếp chưa vượt qua. Bạn nhận 15 linh lực để tiếp tục tu luyện.');}log('Thử thách Độ Kiếp');save();render();});
+  bind('expGuildCreate',()=>{if(ex.guildName){say('expGuildLog','Bạn đã có bang hội: '+ex.guildName);return;}const n=$('expGuildName').value.trim();if(!n){alert('Hãy nhập tên bang hội.');return;}if(!spend(120))return;ex.guildName=n;ex.guildMembers=1;ex.guildLevel=1;log('Thành lập bang hội '+n);save();render();});
+  bind('expGuildRecruit',()=>{if(!ex.guildName){alert('Hãy thành lập bang hội trước.');return;}if(!spend(40))return;ex.guildMembers++;log('Chiêu mộ thành viên bang hội');save();render();});
+  bind('expGuildDonate',()=>{if(!ex.guildName){alert('Hãy thành lập bang hội trước.');return;}if(!spend(80))return;ex.guildContrib+=80;if(ex.guildContrib>=ex.guildLevel*240){ex.guildContrib-=ex.guildLevel*240;ex.guildLevel++;}log('Đóng góp xây dựng bang hội');save();render();});
+  if($('expWeaponSelect'))$('expWeaponSelect').addEventListener('change',weaponInfo);
+  bind('expWeaponUpgrade',()=>{const w=$('expWeaponSelect').value;if(!w){alert('Hãy rèn hoặc sở hữu thần binh trước.');return;}const lv=ex.weaponLevels[w]||0,cost=100*(lv+1);if(!spend(cost))return;ex.weaponLevels[w]=lv+1;base.soldierPower=(base.soldierPower||0)+25;log('Cường hóa '+w+' lên cấp '+(lv+1));save();render();say('expWeaponLog',w+' đã đạt cấp '+(lv+1)+'. Quân lực +25.');});
+  bind('expRealmGo',()=>{const realm=$('expRealmMission').value;if(!spend(50))return;const gain=70+Math.floor(Math.random()*51);ex.realmWins++;ex.realmHonor+=gain;reward(90,gain);say('expRealmLog','Hoàn thành nhiệm vụ tại '+realm+'! Nhận 90 âm tệ và '+gain+' linh lực.');log('Chiến công tại '+realm);save();render();});
+  bind('expAdminApply',()=>{const c=$('expAdminCoins').value,x=$('expAdminXP').value;if(c===''&&x===''){say('expAdminLog','Nhập ít nhất một giá trị cần điều chỉnh.');return;}if(c!==''&&Number.isFinite(Number(c))&&Number(c)>=0)base.coins=Math.floor(Number(c));if(x!==''&&Number.isFinite(Number(x))&&Number(x)>=0)base.xp=Math.floor(Number(x));save();render();say('expAdminLog','Đã cập nhật dữ liệu cục bộ trên thiết bị này.');});
+  bind('expAdminExport',()=>{const blob=new Blob([JSON.stringify({app:'MinhGioiExpansion',version:1,base,expansion:ex},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='minh-gioi-mo-rong-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+  render();
+})();
+</script>
+
+</body>
+</html>
