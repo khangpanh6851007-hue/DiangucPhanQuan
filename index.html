@@ -202,6 +202,10 @@
 .realm-modal>div{max-width:520px;width:100%;background:#160a09;border:1px solid #d4a65e;border-radius:16px;padding:20px;color:#e8d5b5}
 @media(max-width:650px){.realm-grid{grid-template-columns:1fr}.realm-kingdom{padding:14px}.realm-panel{padding:13px}}
 
+
+#bentreDirectoryPanel .realm-entry{align-items:flex-start}
+#bentreDirectoryPanel .realm-entry small{white-space:normal;line-height:1.5}
+#bentreDirectoryPanel details p{margin:9px 0;color:#dfc99e}
 </style>
 
 <style>
@@ -692,6 +696,45 @@
       <button class="realm-action" id="expAdminApply">Áp dụng thay đổi</button><button class="realm-action" id="expAdminExport">Xuất dữ liệu mở rộng</button><div id="expAdminLog" class="realm-sub">Chế độ quản trị cục bộ.</div>
     </article>
   </div>
+
+    <article class="realm-panel" id="bentreDirectoryPanel" style="grid-column:1/-1">
+      <h3>31. 🗺️ Danh Bạ Địa Giới Bến Tre</h3>
+      <p>Tra cứu 48 xã, phường thuộc địa bàn tỉnh Bến Tre cũ sau sắp xếp năm 2025, kèm các đơn vị cấp xã cũ được hợp nhất. Địa chỉ hành chính hiện nay thuộc tỉnh Vĩnh Long.</p>
+      <input class="realm-field" id="bentreDirectorySearch" type="search" placeholder="Tìm xã/phường mới hoặc tên xã, phường, thị trấn cũ..." autocomplete="off">
+      <div class="realm-statline"><div class="realm-stat"><b>48</b><span>Đơn vị mới</span></div><div class="realm-stat"><b>43</b><span>Xã</span></div><div class="realm-stat"><b>5</b><span>Phường</span></div></div>
+      <div id="bentreDirectoryCount" class="realm-sub" aria-live="polite">Đang hiển thị 48 đơn vị.</div>
+      <div id="bentreDirectoryList" class="realm-list"></div>
+      <details class="realm-sub" style="margin-top:12px"><summary style="cursor:pointer;color:#e7c17d">Thông tin về ấp và khu phố</summary>
+        <p>Ấp/khu phố là đơn vị dưới cấp xã. Danh mục ấp/khu phố không được liệt kê trong Nghị quyết 1687/NQ-UBTVQH15 về sắp xếp xã, phường; tên và địa bàn các ấp/khu phố cũ về cơ bản tiếp tục trực thuộc xã/phường mới. Hiện chưa có bộ danh mục ấp/khu phố đã được đối chiếu đầy đủ, đồng bộ cho cả 48 đơn vị trong nguồn dữ liệu đang dùng, nên trang không tự điền hoặc bịa tên ấp.</p>
+        <p>Muốn bổ sung đủ từng ấp, cần danh mục chính thức do UBND các xã/phường mới hoặc cơ sở dữ liệu địa giới/cư trú cung cấp. Các số liệu về ấp chưa được xác minh sẽ không được coi là danh sách hoàn chỉnh.</p>
+      </details>
+      <div class="realm-sub">Phạm vi: địa bàn 9 đơn vị cấp huyện cũ của Bến Tre; không bao gồm các xã/phường thuộc phần Trà Vinh và Vĩnh Long cũ.</div>
+    </article>
+
+<article class="realm-panel" id="bentreDisconnectPanel" style="grid-column:1/-1">
+<h3>32. 🔌 Ngắt Kết Nối Khu Vực Bến Tre — Mô Phỏng</h3>
+<p>Chọn phạm vi địa giới Bến Tre cũ để mô phỏng trạng thái mất tín hiệu trong trò chơi. Các công tắc chỉ tác động đến bảng mô phỏng trên trang này, không can thiệp mạng, thiết bị, cuộc gọi, camera, micro hay thông tin liên lạc ngoài đời.</p>
+<div class="realm-statline"><div class="realm-stat"><b>48</b><span>Đơn vị cấp xã mới</span></div><div class="realm-stat"><b>43</b><span>Xã</span></div><div class="realm-stat"><b>5</b><span>Phường</span></div><div class="realm-stat"><b>975</b><span>Ấp/khu phố theo mốc thống kê 2019</span></div></div>
+<div class="realm-sub">Lưu ý dữ liệu: 975 là số liệu lịch sử được báo cáo sau đợt sáp nhập năm 2019 (908 ấp, 67 khu phố), không phải số hiện hành năm 2026. Tổng số ấp/khu phố hiện hành trên toàn địa bàn Bến Tre cũ chưa được xác minh đồng bộ.</div>
+<label class="bank-label" for="bentreDisconnectScope">Phạm vi mô phỏng</label><select class="realm-field" id="bentreDisconnectScope"><option value="all">Toàn bộ địa bàn Bến Tre cũ (48 xã/phường mới)</option><option value="communes">Chỉ 43 xã</option><option value="wards">Chỉ 5 phường</option><option value="selected">Chọn từng xã/phường bên dưới</option></select>
+<div class="realm-sub" style="margin-top:12px">Chọn riêng từng xã/phường để ghi nhận trạng thái mô phỏng. Danh sách này không tác động đến kết nối thực tế.</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0">
+<input class="realm-field" id="bentreUnitSearch" type="search" placeholder="Tìm xã/phường..." style="flex:1;min-width:180px">
+<button class="realm-action" type="button" id="bentreSelectVisible">Chọn kết quả</button>
+<button class="realm-action" type="button" id="bentreClearVisible">Bỏ chọn kết quả</button>
+</div>
+<div id="bentreUnitSelection" class="realm-list" style="max-height:340px;overflow:auto"></div>
+<div class="realm-sub" id="bentreUnitSelectionCount" aria-live="polite">Đã chọn 48/48 xã, phường.</div>
+<div class="realm-sub" id="bentreUnitLog" aria-live="polite">Chưa ghi nhận lần mô phỏng nào.</div>
+
+<div class="realm-statline" style="margin-top:10px"><div class="realm-stat"><b id="bentreDisconnectStatus">Đang kết nối</b><span>Trạng thái mô phỏng</span></div><div class="realm-stat"><b id="bentreDisconnectScopeCount">48</b><span>Đơn vị trong phạm vi</span></div></div>
+<label class="realm-sub" style="display:flex;gap:10px;align-items:center;margin:10px 0"><input id="bentreNoHear" type="checkbox"> 🔇 Không nghe — tắt âm thanh trong khu vực mô phỏng</label>
+<label class="realm-sub" style="display:flex;gap:10px;align-items:center;margin:10px 0"><input id="bentreNoSee" type="checkbox"> 🌑 Không thấy — ẩn danh sách địa giới trong bảng mô phỏng</label>
+<label class="realm-sub" style="display:flex;gap:10px;align-items:center;margin:10px 0"><input id="bentreNoInfo" type="checkbox"> 📵 Không nhận thông tin — dừng thông báo giả lập</label>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="realm-action" id="bentreDisconnectApply">Áp dụng mô phỏng ngắt kết nối</button><button class="realm-action" id="bentreDisconnectPermanent">🔒 Ngắt kết nối vĩnh viễn (khóa mô phỏng)</button><button class="realm-action" id="bentreDisconnectReset">Khôi phục mô phỏng</button></div>
+<div id="bentreDisconnectMessage" class="realm-sub" aria-live="polite">Mô phỏng chưa kích hoạt. Không có kết nối thật nào bị thay đổi.</div><div id="bentreSimulatedArea" class="summon-paper" style="margin-top:12px">📡 Khu vực Bến Tre đang ở trạng thái kết nối bình thường trong trò chơi.</div>
+</article>
+
 
   <div class="realm-tools" style="text-align:center;margin-top:14px"><button class="realm-action" id="exportRealmSave">⇩ Sao lưu tiến trình vương triều</button><button class="realm-action" id="importRealmSave">⇧ Phục hồi tiến trình vương triều</button><input id="realmSaveFile" type="file" accept="application/json" hidden></div>
 </section>
@@ -1342,5 +1385,141 @@
 })();
 </script>
 
+<script>
+/* Danh mục địa giới Bến Tre cũ theo Nghị quyết 1687/NQ-UBTVQH15 năm 2025 */
+(function(){
+ const data=[
+ ['Xã Phú Túc','Thị trấn Châu Thành; xã Tân Thạch; xã Tường Đa; xã Phú Túc'],
+ ['Xã Giao Long','Xã An Phước (Châu Thành); xã Quới Sơn; xã Giao Long'],
+ ['Xã Tiên Thủy','Thị trấn Tiên Thủy; xã Thành Triệu; xã Quới Thành'],
+ ['Xã Tân Phú','Xã Tân Phú (Châu Thành); xã Tiên Long; xã Phú Đức'],
+ ['Xã Phú Phụng','Xã Sơn Định; xã Vĩnh Bình; xã Phú Phụng'],
+ ['Xã Chợ Lách','Xã Long Thới (Chợ Lách); xã Hòa Nghĩa; thị trấn Chợ Lách'],
+ ['Xã Vĩnh Thành','Xã Phú Sơn; xã Tân Thiềng; xã Vĩnh Thành'],
+ ['Xã Hưng Khánh Trung','Xã Vĩnh Hòa (Chợ Lách); xã Hưng Khánh Trung A; xã Hưng Khánh Trung B'],
+ ['Xã Phước Mỹ Trung','Thị trấn Phước Mỹ Trung; xã Phú Mỹ; xã Thạnh Ngãi; xã Tân Phú Tây'],
+ ['Xã Tân Thành Bình','Xã Tân Bình (Mỏ Cày Bắc); xã Thành An; xã Hòa Lộc; xã Tân Thành Bình'],
+ ['Xã Nhuận Phú Tân','Xã Khánh Thạnh Tân; xã Tân Thanh Tây; xã Nhuận Phú Tân'],
+ ['Xã Đồng Khởi','Xã Định Thủy; xã Phước Hiệp; xã Bình Khánh'],
+ ['Xã Mỏ Cày','Thị trấn Mỏ Cày; xã An Thạnh (Mỏ Cày Nam); xã Tân Hội; xã Đa Phước Hội'],
+ ['Xã Thành Thới','Xã An Thới; xã Thành Thới A; xã Thành Thới B'],
+ ['Xã An Định','Xã Tân Trung; xã Minh Đức; xã An Định'],
+ ['Xã Hương Mỹ','Xã Ngãi Đăng; xã Cẩm Sơn; xã Hương Mỹ'],
+ ['Xã Đại Điền','Xã Phú Khánh; xã Tân Phong; xã Thới Lai; xã Đại Điền'],
+ ['Xã Quới Điền','Xã Hòa Lợi (Thạnh Phú); xã Mỹ An; xã Quới Điền'],
+ ['Xã Thạnh Phú','Xã Thạnh Phú; xã An Thạnh (Thạnh Phú); xã Bình Thạnh; xã Mỹ An'],
+ ['Xã An Qui','Xã An Thuận; xã An Nhơn; xã An Qui'],
+ ['Xã Thạnh Hải','Xã An Điền; xã Thạnh Hải'],
+ ['Xã Thạnh Phong','Xã Giao Thạnh; xã Thạnh Phong'],
+ ['Xã Tân Thủy','Thị trấn Tiệm Tôm; xã An Hòa Tây; xã Tân Thủy'],
+ ['Xã Bảo Thạnh','Xã Bảo Thuận; xã Bảo Thạnh'],
+ ['Xã Ba Tri','Thị trấn Ba Tri; xã Vĩnh Hòa (Ba Tri); xã An Đức; xã Vĩnh An; xã An Bình Tây'],
+ ['Xã Tân Xuân','Xã Phú Lễ; xã Phước Ngãi; xã Tân Xuân'],
+ ['Xã Mỹ Chánh Hòa','Xã Mỹ Hòa; xã Mỹ Chánh (Ba Tri); xã Mỹ Nhơn'],
+ ['Xã An Ngãi Trung','Xã Mỹ Thạnh (Ba Tri); xã An Phú Trung; xã An Ngãi Trung'],
+ ['Xã An Hiệp','Xã Tân Hưng; xã An Ngãi Tây; xã An Hiệp'],
+ ['Xã Hưng Nhượng','Xã Tân Thanh; xã Hưng Lễ; xã Hưng Nhượng'],
+ ['Xã Giồng Trôm','Thị trấn Giồng Trôm; xã Bình Hòa; xã Bình Thành'],
+ ['Xã Tân Hào','Xã Tân Lợi Thạnh; xã Thạnh Phú Đông; xã Tân Hào'],
+ ['Xã Phước Long','Xã Long Mỹ (Giồng Trôm); xã Hưng Phong; xã Phước Long'],
+ ['Xã Lương Phú','Xã Mỹ Thạnh (Giồng Trôm); xã Thuận Điền; xã Lương Phú'],
+ ['Xã Châu Hòa','Xã Châu Bình; xã Lương Quới; xã Châu Hòa'],
+ ['Xã Lương Hòa','Xã Lương Hòa (Giồng Trôm); xã Phong Nẫm'],
+ ['Xã Thới Thuận','Xã Thừa Đức; xã Thới Thuận'],
+ ['Xã Thạnh Phước','Xã Đại Hòa Lộc; xã Thạnh Phước'],
+ ['Xã Bình Đại','Thị trấn Bình Đại; xã Bình Thới; xã Bình Thắng'],
+ ['Xã Thạnh Trị','Xã Định Trung; xã Phú Long; xã Thới Trị'],
+ ['Xã Lộc Thuận','Xã Vang Quới Đông; xã Vang Quới Tây; xã Lộc Thuận'],
+ ['Xã Châu Hưng','Xã Long Hòa (Bình Đại); xã Thới Lai; xã Châu Hưng'],
+ ['Xã Phú Thuận','Xã Long Định; xã Tam Hiệp; xã Phú Thuận'],
+ ['Phường An Hội','Phường An Hội; xã Mỹ Thạnh An; xã Phú Nhuận; xã Sơn Phú'],
+ ['Phường Phú Khương','Phường 8; phường Phú Khương; xã Phú Hưng; xã Nhơn Thạnh'],
+ ['Phường Bến Tre','Phường 7; xã Bình Phú (TP Bến Tre); xã Thanh Tân'],
+ ['Phường Sơn Đông','Phường 6; xã Sơn Đông; xã Tam Phước'],
+ ['Phường Phú Tân','Phường Phú Tân; xã Hữu Định; xã Phước Thạnh']
+ ];
+ window.bentreUnits=data.map(([name,old])=>({name,old}));
+ const root=document.getElementById('bentreDirectoryPanel');if(!root)return;
+ const input=document.getElementById('bentreDirectorySearch'),list=document.getElementById('bentreDirectoryList'),count=document.getElementById('bentreDirectoryCount');
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function render(){const q=(input.value||'').trim().toLocaleLowerCase('vi');const rows=data.filter(([n,old])=>(n+' '+old).toLocaleLowerCase('vi').includes(q));list.innerHTML=rows.map(([n,old],i)=>'<div class="realm-entry"><span><b>'+esc(n)+'</b><small>Đơn vị cũ hợp thành: '+esc(old)+'<br>Địa chỉ cấp tỉnh hiện nay: Vĩnh Long</small></span><span class="realm-sub">'+(data.indexOf(rows[i])+1)+'/48</span></div>').join('')||'<div class="realm-sub">Không tìm thấy đơn vị phù hợp.</div>';count.textContent='Đang hiển thị '+rows.length+'/48 đơn vị.';}
+ input.addEventListener('input',render);render();
+})();
+</script>
+<script>
+/* Mô phỏng phạm vi theo từng xã/phường Bến Tre: chỉ tác động giao diện trò chơi */
+(function(){
+ const KEY='minh-gioi-bentre-disconnect-sim-v3', $=id=>document.getElementById(id);
+ const units=window.bentreUnits||[];
+ const allNames=units.map(x=>x.name);
+ const defaults={scope:'all',selected:allNames.slice(),noHear:false,noSee:false,noInfo:false,active:false,permanent:false,unitLog:[]};
+ let state={...defaults};
+ try{state={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};if(!Array.isArray(state.selected))state.selected=allNames.slice();}catch(e){}
+ const isWard=n=>n.startsWith('Phường ');
+ const inScope=()=>state.scope==='communes'?state.selected.filter(n=>!isWard(n)):state.scope==='wards'?state.selected.filter(isWard):state.scope==='selected'?state.selected:allNames;
+ const count=()=>inScope().length;
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){$('bentreDisconnectMessage').textContent='Không lưu được trạng thái trên thiết bị này.'}}
+ function renderUnits(){
+  const q=($('bentreUnitSearch').value||'').trim().toLocaleLowerCase('vi');
+  const rows=units.filter(u=>(u.name+' '+u.old).toLocaleLowerCase('vi').includes(q));
+  $('bentreUnitSelection').innerHTML=rows.map(u=>`<label class="realm-entry" style="display:flex;align-items:flex-start;gap:10px;cursor:pointer"><input type="checkbox" data-bentre-unit="${esc(u.name)}" ${state.selected.includes(u.name)?'checked':''} ${state.permanent?'disabled':''} style="margin-top:4px"><span><b>${esc(u.name)}</b><small>${esc(u.old)}</small></span><span class="realm-sub" style="margin-left:auto">${isWard(u.name)?'Phường':'Xã'}</span></label>`).join('')||'<div class="realm-sub">Không tìm thấy xã/phường.</div>';
+  $('bentreUnitSelectionCount').textContent='Đã chọn '+state.selected.length+'/48 xã, phường. Phạm vi đang áp dụng: '+count()+' đơn vị.';
+  const latest=state.unitLog&&state.unitLog[0];
+  $('bentreUnitLog').innerHTML=latest?'<b>Lần ghi nhận gần nhất:</b> '+esc(latest.date)+'<br><b>Đã ghi cho '+latest.units.length+' đơn vị:</b> '+latest.units.map(esc).join(', '):'Chưa ghi nhận lần mô phỏng nào.';
+ }
+ function render(){
+  $('bentreDisconnectScope').value=state.scope;
+  $('bentreNoHear').checked=state.noHear;$('bentreNoSee').checked=state.noSee;$('bentreNoInfo').checked=state.noInfo;
+  $('bentreDisconnectScopeCount').textContent=count();
+  $('bentreDisconnectStatus').textContent=state.permanent?'Đã khóa vĩnh viễn':state.active?'Đã ngắt (mô phỏng)':'Đang kết nối';
+  const musicButton=$('toggleRealmMusic');if(musicButton){if(state.noHear&&musicButton.textContent.includes('Tắt nhạc nền'))musicButton.click();musicButton.disabled=state.noHear;}
+  const directoryList=$('bentreDirectoryList');if(directoryList)directoryList.hidden=state.noSee;
+  ['bentreDisconnectScope','bentreNoHear','bentreNoSee','bentreNoInfo','bentreDisconnectApply','bentreUnitSearch','bentreSelectVisible','bentreClearVisible'].forEach(id=>$(id).disabled=state.permanent);
+  const notes=[];if(state.noHear)notes.push('Âm thanh mô phỏng đã tắt');if(state.noSee)notes.push('Nội dung mô phỏng đã được ẩn');if(state.noInfo)notes.push('Thông báo mô phỏng đã dừng');
+  const names=inScope();
+  $('bentreSimulatedArea').textContent=state.active?(state.noSee?'🌑 Nội dung khu vực đã được ẩn trong trò chơi.':'📡 '+names.length+' xã/phường được chọn đang ngắt kết nối giả lập: '+names.join(', ')):'📡 Khu vực Bến Tre đang kết nối bình thường trong trò chơi.';
+  $('bentreDisconnectMessage').textContent=(state.permanent?'Đã khóa mô phỏng vĩnh viễn trên trình duyệt này. ':state.active?'Đã áp dụng mô phỏng cho '+names.length+' xã/phường. ':'Mô phỏng chưa kích hoạt. ')+(notes.join(' · ')||'Không có hiệu ứng nào được bật.')+' Không tác động liên lạc ngoài đời.';
+  renderUnits();
+ }
+ $('bentreDisconnectScope').addEventListener('change',e=>{state.scope=e.target.value;save();render()});
+ $('bentreUnitSearch').addEventListener('input',renderUnits);
+ $('bentreUnitSelection').addEventListener('change',e=>{
+  const box=e.target.closest('[data-bentre-unit]');if(!box||state.permanent)return;
+  const name=box.dataset.bentreUnit;
+  state.selected=box.checked?[...new Set([...state.selected,name])]:state.selected.filter(x=>x!==name);
+  state.scope='selected';save();render();
+ });
+ function changeVisible(add){
+  if(state.permanent)return;
+  const q=($('bentreUnitSearch').value||'').trim().toLocaleLowerCase('vi');
+  const names=units.filter(u=>(u.name+' '+u.old).toLocaleLowerCase('vi').includes(q)).map(u=>u.name);
+  state.selected=add?[...new Set([...state.selected,...names])]:state.selected.filter(n=>!names.includes(n));
+  state.scope='selected';save();render();
+ }
+ $('bentreSelectVisible').addEventListener('click',()=>changeVisible(true));
+ $('bentreClearVisible').addEventListener('click',()=>changeVisible(false));
+ [['bentreNoHear','noHear'],['bentreNoSee','noSee'],['bentreNoInfo','noInfo']].forEach(([id,key])=>$(id).addEventListener('change',e=>{if(state.permanent)return;state[key]=e.target.checked;save();render()}));
+ $('bentreDisconnectApply').addEventListener('click',()=>{
+  if(state.permanent)return;
+  const names=inScope();
+  if(!names.length){alert('Hãy chọn ít nhất một xã/phường trong phạm vi mô phỏng.');return;}
+  state.active=true;
+  state.unitLog.unshift({date:new Date().toLocaleString('vi-VN'),units:names.slice(),mode:{noHear:state.noHear,noSee:state.noSee,noInfo:state.noInfo}});
+  state.unitLog=state.unitLog.slice(0,30);
+  save();render();
+ });
+ $('bentreDisconnectPermanent').addEventListener('click',()=>{
+  if(!state.permanent&&confirm('Khóa vĩnh viễn trạng thái MÔ PHỎNG trên trình duyệt này? Có thể khôi phục bằng nút Khôi phục mô phỏng. Không có kết nối thật nào bị ngắt.')){
+   state.active=true;state.permanent=true;save();render();
+  }
+ });
+ $('bentreDisconnectReset').addEventListener('click',()=>{
+  if(confirm('Khôi phục trạng thái mô phỏng Bến Tre về mặc định?')){
+   state={...defaults,selected:allNames.slice(),unitLog:[]};save();render();
+  }
+ });
+ render();
+})();</script>
 </body>
 </html>
