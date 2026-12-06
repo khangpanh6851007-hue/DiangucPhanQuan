@@ -1,52 +1,32 @@
-# ĐỊA NGỤC PHÁN QUAN — MINH GIỚI ULTRA HD
+# Địa Ngục Phán Quan — Sổ Luân Hồi
 
-Website tương tác chủ đề huyền huyễn Minh Giới, xây dựng bằng HTML, CSS và JavaScript thuần. Giao diện dark fantasy đỏ – đen – vàng; có thể chạy trực tiếp trên trình duyệt hoặc triển khai bằng GitHub Pages.
+Ứng dụng web tĩnh bằng HTML, CSS và JavaScript, giao diện tiếng Việt.
 
-## Tính năng
+## Chạy thử
 
-- Hồ sơ phán quan, lưu trữ cục bộ và xuất TXT
-- Tự động phân xử, bảng xếp hạng nghiệp và 18 tầng địa ngục
-- Giấy triệu hồi, in bản án và tra cứu mã hồ sơ
-- Sổ Sinh Tử, Phiên Tòa Địa Phủ và Tứ Đại Phán Quan
-- Bản đồ Minh Giới, bản đồ phối cảnh 3D và thống kê
-- Vương Triều Minh Giới với hệ thống chức vụ, tu luyện, nhiệm vụ và lãnh địa
-- Ngân Khố Âm Phủ và Ngân Hàng Âm Phủ
-- Đại Điện Thiên Tử, Kho Báu Thần Bí và Boss Đại Náo Địa Ngục
-- Độ Kiếp Thăng Cấp, Bang Hội Minh Giới và Cường Hóa Thần Binh
-- Chợ Đen Âm Phủ, Chiến Tranh Tam Giới và Thành Tựu Huyền Thoại
-- Trung Tâm Quản Trị Tối Cao cục bộ và sao lưu dữ liệu JSON
+Mở file `index.html` bằng trình duyệt. Không cần cài đặt máy chủ hay thư viện bên ngoài.
 
-## Chạy website
+## Triển khai lên GitHub Pages
 
-1. Tải hoặc clone repository về máy.
-2. Mở `index.html` bằng trình duyệt hiện đại.
+1. Đưa `index.html` và `README.md` vào thư mục gốc của repository.
+2. Tạo thư mục `.github/workflows/`.
+3. Đặt file `deploy.yml` vào `.github/workflows/deploy.yml`.
+4. Đẩy mã nguồn lên nhánh `main`.
+5. Trong repository, mở **Settings → Pages** và chọn **GitHub Actions** làm nguồn triển khai.
+6. Mỗi lần cập nhật nhánh `main`, workflow sẽ triển khai website lên GitHub Pages.
 
-Không cần cài đặt package hay chạy máy chủ ứng dụng cho bản tĩnh.
+## Cấu trúc tối thiểu
 
-## Triển khai bằng GitHub Pages
+```text
+.
+├── index.html
+├── README.md
+└── .github/
+    └── workflows/
+        └── deploy.yml
+```
 
-Workflow `deploy.yml` trong repository sẽ tự động triển khai nội dung repository lên GitHub Pages khi push lên nhánh `main` hoặc khi chạy thủ công.
+## Ghi chú
 
-1. Đưa `index.html`, `README.md` và workflow vào repository.
-2. Đặt workflow tại `.github/workflows/deploy.yml`.
-3. Trên GitHub, mở **Settings → Pages** và chọn **GitHub Actions** làm nguồn triển khai.
-4. Push commit lên nhánh `main`; theo dõi tiến trình trong tab **Actions**.
-
-## Dữ liệu và quyền riêng tư
-
-- Hồ sơ và tiến trình trò chơi được lưu trong `localStorage` của trình duyệt trên thiết bị hiện tại.
-- Dữ liệu không tự đồng bộ giữa các trình duyệt hoặc thiết bị.
-- Hãy dùng chức năng sao lưu/xuất dữ liệu trong website trước khi xóa dữ liệu trình duyệt hoặc đổi thiết bị.
-- Khu vực quản trị là công cụ cục bộ phía trình duyệt, không phải hệ thống xác thực hoặc quản trị máy chủ nhiều người dùng.
-
-## Công nghệ
-
-- HTML5
-- CSS
-- JavaScript thuần
-- Browser `localStorage`
-- GitHub Pages và GitHub Actions
-
-## Giấy phép
-
-Chưa khai báo giấy phép. Nếu muốn cho phép người khác sử dụng, sửa đổi hoặc phân phối mã nguồn, hãy bổ sung tệp giấy phép phù hợp.
+- Đây là website tĩnh; GitHub Pages có thể lưu trữ trực tiếp.
+- Dữ liệu do ứng dụng lưu trên trình duyệt hiện tại sẽ phụ thuộc vào trình duyệt và thiết bị đang sử dụng.

@@ -369,7 +369,7 @@
       </div>
       <div class="feature-panel">
         <h2>🏆 Bảng xếp hạng nghiệp</h2>
-        <p class="hint">Xếp hạng điểm nghiệp trong các hồ sơ hư cấu đã ghi.</p>
+        <p class="hint">Xếp hạng điểm nghiệp trong các hồ sơ đã ghi.</p>
         <div id="leaderboard"><div class="empty">Chưa có dữ liệu xếp hạng.</div></div>
       </div>
       <div class="feature-panel">
@@ -849,7 +849,7 @@
             <div class="record-top"><div class="person">${escapeHTML(r.name)}</div><button class="remove" data-remove="${r._index}" title="Xóa hồ sơ" aria-label="Xóa hồ sơ">×</button></div>
             <div class="hell">⛓ ${escapeHTML(r.hell)}</div>
             <div class="meta">🗂 Mã hồ sơ: ${escapeHTML(r.caseId || ('MG-'+String(r._index+1).padStart(5,'0')))}<br>📍 ${[r.hamlet,r.commune,r.province].filter(Boolean).map(escapeHTML).join(' · ') || 'Chưa khai báo địa chỉ'}<br>✦ Lỗi trong truyện: ${escapeHTML(r.fault)}<br>🏅 Danh hiệu: ${escapeHTML(titleFor(v.score))}<br><span style="opacity:.7">Ghi lúc: ${escapeHTML(r.date)}</span></div>
-            <div style="margin-top:10px;display:flex;gap:7px;flex-wrap:wrap"><span class="tag">HỒ SƠ HƯ CẤU</span><span class="pill fire-score">🔥 ${v.score} điểm nghiệp</span><span class="pill">Tầng ${v.tier}/18</span></div>
+            <div style="margin-top:10px;display:flex;gap:7px;flex-wrap:wrap"><span class="pill fire-score">🔥 ${v.score} điểm nghiệp</span><span class="pill">Tầng ${v.tier}/18</span></div>
             <button class="detail-btn" data-detail="${r._index}">📜 Xem chi tiết bản án</button><button class="detail-btn" data-print-record="${r._index}">🧾 In bản án PDF</button>
             <div class="record-details" id="detail-${r._index}" hidden><b>Bản án trong câu chuyện</b><br>• Cảnh giới: ${escapeHTML(r.hell)}<br>• Tầng tham chiếu: ${v.tier}/18 — ${escapeHTML(levels18[v.tier-1][1])}<br>• Điểm nghiệp: ${v.score}/100<br>• Thời hạn hư cấu: ${v.duration}<br>• Lý do: ${escapeHTML(v.reason)}</div>
           </article>`;
@@ -927,7 +927,7 @@
     });
     $('exportBtn').addEventListener('click',()=>{
       if(!records.length){alert('Chưa có hồ sơ để xuất.');return;}
-      const content=['DANH SÁCH HỒ SƠ HƯ CẤU — ĐỊA NGỤC PHÁN QUAN','='.repeat(48),'',
+      const content=['DANH SÁCH HỒ SƠ — ĐỊA NGỤC PHÁN QUAN','='.repeat(48),'',
         ...records.map((r,i)=>`${i+1}. ${r.name}\n   Địa chỉ: ${[r.hamlet,r.commune,r.province].filter(Boolean).join(', ') || 'Chưa khai báo'}\n   Lỗi hư cấu: ${r.fault}\n   Cảnh giới: ${r.hell}\n   Ngày ghi: ${r.date}\n`)].join('\n');
       const blob=new Blob(['\ufeff'+content],{type:'text/plain;charset=utf-8'});
       const url=URL.createObjectURL(blob);const a=document.createElement('a');
