@@ -43,6 +43,19 @@
     .notice{margin:22px auto 0;max-width:760px;padding:11px 15px;border:1px solid rgba(244,197,107,.2);
       border-radius:12px;color:#e8cda9;background:rgba(10,5,5,.55);font-size:12px;line-height:1.6}
     .layout{display:grid;grid-template-columns: .92fr 1.08fr;gap:20px;align-items:start}
+    .main-key-menu{margin:0 auto 22px;max-width:760px;padding:15px 18px;border:1px solid rgba(244,197,107,.34);border-radius:16px;background:linear-gradient(120deg,rgba(57,18,13,.82),rgba(13,8,8,.9));box-shadow:0 12px 32px #0006}
+    .main-key-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--gold);font-size:11px;font-weight:900;letter-spacing:.12em}
+    .main-key-count{padding:5px 9px;border:1px solid var(--line);border-radius:20px;font-size:10px;letter-spacing:.06em}
+    .main-key-item{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 14px;border:1px solid rgba(244,197,107,.2);border-radius:11px;background:#0c0807}
+    .main-key-item small{display:block;color:var(--muted);font-size:10px;letter-spacing:.1em;margin-bottom:4px}
+    .main-key-item strong{font:bold 20px Georgia,serif;color:#ffe0a0;letter-spacing:.04em;overflow-wrap:anywhere}
+    .main-key-actions{display:flex;gap:8px;flex:0 0 auto}
+    .main-key-copy,.main-key-delete{border:1px solid #a87942;border-radius:9px;padding:9px 12px;font-weight:900;cursor:pointer}
+    .main-key-copy{background:linear-gradient(110deg,#f8d58b,#c98b3d);color:#1a0906}
+    .main-key-delete{border-color:#9d4545;background:linear-gradient(110deg,#5a171b,#2a0d10);color:#ffe0df}
+    .main-key-note{margin:9px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+    @media(max-width:420px){.main-key-item{align-items:flex-start;flex-direction:column}.main-key-actions{width:100%}.main-key-actions button{flex:1}}
+
     .panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;
       box-shadow:0 18px 60px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.04);backdrop-filter:blur(12px)}
     .panel h2{font-family:Georgia,serif;color:var(--gold);font-size:23px;margin:0 0 6px}
@@ -206,6 +219,12 @@
 #bentreDirectoryPanel .realm-entry{align-items:flex-start}
 #bentreDirectoryPanel .realm-entry small{white-space:normal;line-height:1.5}
 #bentreDirectoryPanel details p{margin:9px 0;color:#dfc99e}
+
+#bentreBoomStage.boom-active { outline:2px solid rgba(232,174,65,.8); box-shadow:0 0 18px rgba(232,174,65,.28); }
+#bentreBoomStage.boom-burst { animation: bentreBoomFlash .55s ease-out; }
+#bentreBoomStage .boom-confetti { position:absolute; left:50%; top:50%; font-size:20px; pointer-events:none; animation: bentreConfetti .9s ease-out forwards; }
+@keyframes bentreBoomFlash { 0%{background:rgba(255,220,120,.55);transform:scale(.99)} 100%{background:transparent;transform:scale(1)} }
+@keyframes bentreConfetti { 0%{opacity:1;transform:translate(-50%,-50%) scale(.5) rotate(0)} 100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.4) rotate(240deg)} }
 </style>
 
 <style>
@@ -214,10 +233,64 @@
 .bank-vault h4{margin:8px 0 12px;color:#f1cc78}.bank-label{display:block;margin:12px 0 6px;color:#d8c7a0;font-size:.9rem}
 .bank-vault .realm-field{width:100%;box-sizing:border-box;margin-bottom:10px}.bank-actions{display:flex;flex-wrap:wrap;gap:8px}.bank-actions .realm-action{flex:1 1 140px}
 #bankStatus{margin:10px 0;color:#e7cb91}.bank-vault .realm-entry{border-bottom:1px solid rgba(235,190,85,.12);padding:7px 2px}
+
+/* Menu chính riêng hiển thị trước khi vào website */
+body.site-locked{overflow:hidden}
+#khangpanh68Gate{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;padding:20px;overflow-y:auto;background:radial-gradient(ellipse at 50% 12%,rgba(135,31,18,.42),transparent 48%),linear-gradient(145deg,#080505,#1b0908 55%,#050404)}
+#khangpanh68Gate:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:42px 42px}
+#khangpanh68Gate .gate-card{position:relative;width:min(460px,100%);padding:30px 25px;border:1px solid rgba(244,197,107,.45);border-radius:22px;text-align:center;background:linear-gradient(145deg,rgba(37,13,11,.98),rgba(10,7,7,.98));box-shadow:0 25px 90px #000c,inset 0 0 35px rgba(205,66,34,.09)}
+#khangpanh68Gate .gate-mark{font-size:46px;margin-bottom:10px}
+#khangpanh68Gate h2{font: bold 30px Georgia,serif;color:#f4c56b;margin:12px 0}
+#khangpanh68Gate .gate-count{display:inline-block;padding:7px 13px;border:1px solid rgba(244,197,107,.45);border-radius:30px;color:#f4c56b;font-size:11px;font-weight:900;letter-spacing:.12em}
+#khangpanh68Gate .gate-caption{color:#c6aaa0;font-size:11px;letter-spacing:.08em;line-height:1.6;margin:15px 0}
+#khangpanh68Gate .gate-key-box{padding:15px;border:1px solid rgba(244,197,107,.25);border-radius:14px;background:#0b0707;margin:17px 0;text-align:left}
+#khangpanh68Gate .gate-key-box span:first-child{display:block;color:#c6aaa0;font-size:10px;letter-spacing:.13em;font-weight:800}
+#khangpanh68Gate .gate-key-box strong{display:block;color:#ffe0a0;font: bold 25px Georgia,serif;letter-spacing:.04em;margin:8px 0 12px;text-align:center;overflow-wrap:anywhere}
+#khangpanh68Gate .gate-copy{width:100%;border:1px solid #a87942;border-radius:9px;padding:10px;background:linear-gradient(110deg,#f8d58b,#c98b3d);color:#1a0906;font-weight:900;cursor:pointer}
+#khangpanh68Gate .gate-copy-status{display:block;min-height:15px;text-align:center;color:#a8d7a0;font-size:11px;margin-top:6px}
+#khangpanh68Gate form{text-align:left}
+#khangpanh68Gate label{color:#e9cdb4}
+#khangpanh68Gate input{background:#100a09}
+#khangpanh68Gate .btn{margin-top:14px}
+#khangpanh68Gate .gate-error{min-height:18px;color:#ff8d80;font-size:12px;text-align:center}
+#khangpanh68Gate .gate-footnote{font-size:10px;line-height:1.6;color:#90796e;margin:10px 0 0}
+#khangpanh68Security{margin:16px 0;padding:13px;border:1px solid rgba(244,197,107,.24);border-radius:14px;background:rgba(5,8,8,.58);text-align:left}
+#khangpanh68Security h3{margin:0 0 9px;color:#f4c56b;font-size:13px;letter-spacing:.08em}
+#khangpanh68Security .security-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid rgba(244,197,107,.1);font-size:11px;color:#d9c7b7}
+#khangpanh68Security .security-row:last-of-type{border-bottom:0}
+#khangpanh68Security .security-state{color:#a8d7a0;font-weight:800;text-align:right}
+#khangpanh68Scan{width:100%;margin-top:10px;border:1px solid rgba(244,197,107,.5);border-radius:9px;padding:10px;background:rgba(116,55,25,.28);color:#ffe0a0;font-weight:800;cursor:pointer}
+#khangpanh68Scan:disabled{opacity:.7;cursor:wait}
+#khangpanh68ScanResult{min-height:15px;margin:8px 0 0;color:#c6aaa0;font-size:10px;line-height:1.5}
+@media(max-width:420px){#khangpanh68Gate .gate-card{padding:24px 18px}#khangpanh68Gate h2{font-size:26px}}
 </style>
 
 </head>
-<body>
+<body class="site-locked">
+  <section id="khangpanh68Gate" role="dialog" aria-modal="true" aria-labelledby="khangpanh68Title">
+    <div class="gate-card">
+      <div class="gate-mark">🛡️</div>
+      <div class="eyebrow">CỔNG BẢO VỆ TRUY CẬP</div>
+      <h2 id="khangpanh68Title">MENU CHÍNH</h2>
+      <div class="gate-count">01 KEY DUY NHẤT</div>
+      <p class="gate-caption">ỨNG DỤNG KHANGPANH68 • TRUNG TÂM BẢO VỆ TRUY CẬP</p>
+      <section id="khangpanh68Security" aria-label="Bảng kiểm tra bảo vệ">
+        <h3>🛡️ PHẦN MỀM CHỐNG HACK</h3>
+        <div class="security-row"><span>Kết nối an toàn</span><span class="security-state" id="khangpanh68SecureState">Chưa kiểm tra</span></div>
+        <div class="security-row"><span>Ô nhập key được che</span><span class="security-state" id="khangpanh68MaskState">Đang bật</span></div>
+        <div class="security-row"><span>Lưu phiên truy cập</span><span class="security-state" id="khangpanh68SessionState">Chưa kiểm tra</span></div>
+        <button id="khangpanh68Scan" type="button">🔍 KIỂM TRA BẢO VỆ</button>
+        <p id="khangpanh68ScanResult" aria-live="polite">Kiểm tra một số cài đặt bảo vệ cơ bản trên trình duyệt này.</p>
+      </section>
+      <form id="khangpanh68Form">
+        <label for="khangpanh68Input">NHẬP KEY ĐỂ VÀO WEBSITE</label>
+        <input id="khangpanh68Input" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="***********" required>
+        <button class="btn" type="submit">🔓 VÀO WEBSITE</button>
+        <p class="gate-error" id="khangpanh68Error" aria-live="polite"></p>
+      </form>
+      <p class="gate-footnote">Key duy nhất • Khóa giao diện trên trình duyệt, không thay thế bảo mật máy chủ.</p>
+    </div>
+  </section>
   <div class="embers" id="embers"></div>
   <main class="wrap">
     <header>
@@ -717,7 +790,14 @@
 <div class="realm-statline"><div class="realm-stat"><b>48</b><span>Đơn vị cấp xã mới</span></div><div class="realm-stat"><b>43</b><span>Xã</span></div><div class="realm-stat"><b>5</b><span>Phường</span></div><div class="realm-stat"><b>975</b><span>Ấp/khu phố theo mốc thống kê 2019</span></div></div>
 <div class="realm-sub">Lưu ý dữ liệu: 975 là số liệu lịch sử được báo cáo sau đợt sáp nhập năm 2019 (908 ấp, 67 khu phố), không phải số hiện hành năm 2026. Tổng số ấp/khu phố hiện hành trên toàn địa bàn Bến Tre cũ chưa được xác minh đồng bộ.</div>
 <label class="bank-label" for="bentreDisconnectScope">Phạm vi mô phỏng</label><select class="realm-field" id="bentreDisconnectScope"><option value="all">Toàn bộ địa bàn Bến Tre cũ (48 xã/phường mới)</option><option value="communes">Chỉ 43 xã</option><option value="wards">Chỉ 5 phường</option><option value="selected">Chọn từng xã/phường bên dưới</option></select>
-<div class="realm-sub" style="margin-top:12px">Chọn riêng từng xã/phường để ghi nhận trạng thái mô phỏng. Danh sách này không tác động đến kết nối thực tế.</div>
+<div class="realm-sub" style="margin-top:12px">Nhập thông tin nhân vật/người được chọn và địa chỉ để ghi vào biên bản mô phỏng. Đây chỉ là dữ liệu do bạn nhập, không xác minh danh tính hay trạng thái kết nối thực tế.</div>
+<div class="realm-grid" style="margin-top:8px">
+  <div><label class="bank-label" for="bentreTargetName">Tên người muốn mô phỏng *</label><input class="realm-field" id="bentreTargetName" maxlength="100" placeholder="Nhập họ và tên" autocomplete="off"></div>
+  <div><label class="bank-label" for="bentreTargetHamlet">Ấp / khu phố</label><input class="realm-field" id="bentreTargetHamlet" maxlength="120" placeholder="Nhập tên ấp hoặc khu phố"></div>
+  <div><label class="bank-label" for="bentreTargetCommune">Xã / phường</label><input class="realm-field" id="bentreTargetCommune" maxlength="120" placeholder="Nhập xã hoặc phường"></div>
+  <div><label class="bank-label" for="bentreTargetProvince">Tỉnh / thành phố</label><input class="realm-field" id="bentreTargetProvince" maxlength="120" placeholder="Ví dụ: Vĩnh Long"></div>
+</div>
+<div class="realm-sub">Tên ấp/khu phố và địa chỉ cần do người dùng tự nhập; danh mục hiện có chưa xác minh đầy đủ tên ấp cho toàn bộ địa bàn.</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0">
 <input class="realm-field" id="bentreUnitSearch" type="search" placeholder="Tìm xã/phường..." style="flex:1;min-width:180px">
 <button class="realm-action" type="button" id="bentreSelectVisible">Chọn kết quả</button>
@@ -726,13 +806,133 @@
 <div id="bentreUnitSelection" class="realm-list" style="max-height:340px;overflow:auto"></div>
 <div class="realm-sub" id="bentreUnitSelectionCount" aria-live="polite">Đã chọn 48/48 xã, phường.</div>
 <div class="realm-sub" id="bentreUnitLog" aria-live="polite">Chưa ghi nhận lần mô phỏng nào.</div>
+<div class="realm-panel" id="bentreSubjectJournalPanel" style="margin-top:14px">
+  <h3>📔 Nhật Ký Người Được Chọn Trong Mô Phỏng</h3>
+  <p>Danh sách tên và địa chỉ do người dùng nhập trong các lần mô phỏng. Nhật ký chỉ lưu trên trình duyệt này.</p>
+  <div class="realm-statline">
+    <div class="realm-stat"><b id="bentreJournalCount">0</b><span>Lượt ghi nhận</span></div>
+    <div class="realm-stat"><b id="bentreJournalPeople">0</b><span>Tên khác nhau</span></div>
+  </div>
+  <input class="realm-field" id="bentreJournalSearch" type="search" placeholder="Tìm theo tên, ấp, xã, tỉnh, phạm vi hoặc thời gian..." aria-label="Tìm trong nhật ký">
+  <label class="bank-label" for="bentreJournalDateFilter">Lọc theo ngày ghi nhận</label><input class="realm-field" id="bentreJournalDateFilter" type="date" aria-label="Lọc nhật ký theo ngày">
+  <div class="realm-tools" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0">
+    <button class="realm-action" type="button" id="bentreJournalExport">⇩ Xuất nhật ký TXT</button>
+    <button class="realm-action" type="button" id="bentreJournalClear">Xóa nhật ký tên</button>
+  </div>
+  <div id="bentreSubjectJournal" class="realm-list" style="max-height:420px;overflow:auto" aria-live="polite"><div class="realm-sub">Chưa có tên nào được ghi nhận.</div></div>
+  <div class="realm-sub">Nhật ký là dữ liệu mô phỏng do người dùng tự nhập; không xác nhận ai thực sự bị mất kết nối.</div>
+</div>
 
 <div class="realm-statline" style="margin-top:10px"><div class="realm-stat"><b id="bentreDisconnectStatus">Đang kết nối</b><span>Trạng thái mô phỏng</span></div><div class="realm-stat"><b id="bentreDisconnectScopeCount">48</b><span>Đơn vị trong phạm vi</span></div></div>
 <label class="realm-sub" style="display:flex;gap:10px;align-items:center;margin:10px 0"><input id="bentreNoHear" type="checkbox"> 🔇 Không nghe — tắt âm thanh trong khu vực mô phỏng</label>
 <label class="realm-sub" style="display:flex;gap:10px;align-items:center;margin:10px 0"><input id="bentreNoSee" type="checkbox"> 🌑 Không thấy — ẩn danh sách địa giới trong bảng mô phỏng</label>
 <label class="realm-sub" style="display:flex;gap:10px;align-items:center;margin:10px 0"><input id="bentreNoInfo" type="checkbox"> 📵 Không nhận thông tin — dừng thông báo giả lập</label>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="realm-action" id="bentreDisconnectApply">Áp dụng mô phỏng ngắt kết nối</button><button class="realm-action" id="bentreDisconnectPermanent">🔒 Ngắt kết nối vĩnh viễn (khóa mô phỏng)</button><button class="realm-action" id="bentreDisconnectReset">Khôi phục mô phỏng</button></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="realm-action" type="button" id="bentreSaveIndexHtml">💾 Lưu vào index.html</button><button class="realm-action" type="button" id="bentreDisconnectApply">Áp dụng mô phỏng ngắt kết nối</button><button class="realm-action" type="button" type="button" id="bentreDisconnectPermanent">🔒 Ngắt kết nối vĩnh viễn (khóa mô phỏng)</button><button class="realm-action" type="button" type="button" id="bentreDisconnectReset">Khôi phục mô phỏng</button></div>
 <div id="bentreDisconnectMessage" class="realm-sub" aria-live="polite">Mô phỏng chưa kích hoạt. Không có kết nối thật nào bị thay đổi.</div><div id="bentreSimulatedArea" class="summon-paper" style="margin-top:12px">📡 Khu vực Bến Tre đang ở trạng thái kết nối bình thường trong trò chơi.</div>
+
+<div class="realm-panel" style="margin-top:14px">
+ <h3>📊 Bảng Thống Kê Mô Phỏng</h3>
+ <div class="realm-statline">
+  <div class="realm-stat"><b id="bentreStatRuns">0</b><span>Lượt mô phỏng</span></div>
+  <div class="realm-stat"><b id="bentreStatUnits">0</b><span>Lượt đơn vị được chọn</span></div>
+  <div class="realm-stat"><b id="bentreStatPeople">0</b><span>Tên khác nhau</span></div>
+  <div class="realm-stat"><b id="bentreStatAudit">0</b><span>Sự kiện nhật ký</span></div>
+ </div>
+</div>
+<div class="realm-panel" style="margin-top:14px">
+ <h3>🗺️ Sơ Đồ Khu Vực Mô Phỏng</h3>
+ <p>Sơ đồ dạng ô để xem các xã/phường đang nằm trong phạm vi lựa chọn; đây không phải bản đồ địa lý hoặc ranh giới hành chính chính xác.</p>
+ <div id="bentreSimulationMap" class="realm-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:7px"></div>
+ <div class="realm-sub">● Được chọn &nbsp; ○ Chưa chọn — chỉ biểu thị lựa chọn trong trò chơi.</div>
+</div>
+<div class="realm-panel" style="margin-top:14px">
+ <h3>🧰 Công Cụ Dữ Liệu & Giao Diện</h3>
+ <div style="display:flex;gap:8px;flex-wrap:wrap">
+  <button class="realm-action" type="button" id="bentreExportJSON">⇩ Xuất JSON</button>
+  <button class="realm-action" type="button" id="bentreExportCSV">⇩ Xuất CSV</button>
+  <button class="realm-action" type="button" id="bentreBackup">🛡️ Sao lưu mô phỏng</button>
+  <button class="realm-action" type="button" id="bentreRestore">↥ Khôi phục bản sao lưu</button>
+  <input id="bentreBackupFile" type="file" accept="application/json,.json" hidden>
+  <button class="realm-action" type="button" id="bentreToggleTheme">🌙 Đổi giao diện</button>
+  <button class="realm-action" type="button" id="bentreFullscreen">⛶ Toàn màn hình</button>
+ </div>
+ <div class="realm-sub">Bản sao lưu chỉ chứa dữ liệu mô phỏng được lưu trên thiết bị này. Hãy giữ file ở nơi an toàn.</div>
+</div>
+<div class="realm-panel" style="margin-top:14px">
+ <h3>🧾 Lịch Sử Chỉnh Sửa & Hoạt Động</h3>
+ <div id="bentreAuditLog" class="realm-list" style="max-height:260px;overflow:auto"><div class="realm-sub">Chưa có hoạt động nào.</div></div>
+</div>
+<div id="bentreToast" class="realm-sub" role="status" aria-live="polite" style="display:none;margin-top:10px;padding:10px;border:1px solid #b58b4b;border-radius:10px"></div>
+
+<div class="realm-panel" id="bentreAdvancedFeatures" style="margin-top:14px">
+ <h3>🧩 Trung Tâm Nâng Cao — Hồ Sơ, Phiên & Công Cụ</h3>
+ <p>Các tiện ích dưới đây quản lý dữ liệu giả lập cục bộ. Phân quyền chỉ là chế độ giao diện trên thiết bị, không phải bảo mật tài khoản.</p>
+ <div class="realm-grid">
+  <div><label class="bank-label" for="bentreRole">15. Chế độ giao diện</label><select class="realm-field" id="bentreRole"><option value="admin">Quản trị mô phỏng</option><option value="viewer">Chỉ xem</option></select></div>
+  <div><label class="bank-label" for="bentreSessionSelect">22. Phiên mô phỏng</label><select class="realm-field" id="bentreSessionSelect"></select></div>
+  <div><label class="bank-label" for="bentreNewSessionName">Tên phiên mới</label><input class="realm-field" id="bentreNewSessionName" maxlength="60" placeholder="Ví dụ: Phiên thử nghiệm 2"></div>
+  <div style="display:flex;align-items:end"><button class="realm-action" type="button" id="bentreCreateSession">＋ Tạo phiên</button></div>
+ </div>
+ <div class="realm-tools" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0">
+  <button class="realm-action" type="button" id="bentreCompareSessions">14. So sánh phiên</button>
+  <button class="realm-action" type="button" id="bentrePrintReport">20. In báo cáo</button>
+  <button class="realm-action" type="button" id="bentreProgressRefresh">21. Cập nhật tiến trình</button>
+ </div>
+ <div id="bentreSessionCompare" class="realm-sub" aria-live="polite"></div>
+ <div class="realm-sub" style="margin-top:10px"><b>21. Tiến trình phiên hiện tại</b><div style="height:12px;background:#302b25;border-radius:20px;overflow:hidden;margin-top:7px"><div id="bentreProgressBar" style="height:100%;width:0%;background:linear-gradient(90deg,#9b733b,#f0d18d);transition:width .25s"></div></div><span id="bentreProgressText">0/48 đơn vị đã chọn</span></div>
+ <div class="realm-panel" style="margin-top:12px">
+  <h3>11 & 16. 👤 Hồ Sơ Mô Phỏng và Ghi Chú</h3>
+  <label class="bank-label" for="bentreProfileSelect">Chọn hồ sơ</label><select class="realm-field" id="bentreProfileSelect"></select>
+  <label class="bank-label" for="bentreProfileNote">Ghi chú riêng</label><textarea class="realm-field" id="bentreProfileNote" rows="3" maxlength="1000" placeholder="Ghi chú cho hồ sơ đang chọn..."></textarea>
+  <div class="realm-tools" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="realm-action" type="button" id="bentreSaveProfileNote">Lưu ghi chú</button><button class="realm-action" type="button" id="bentreShowProfileQR">19. Tạo mã tham chiếu hồ sơ</button></div>
+  <div id="bentreProfileCard" class="realm-sub" aria-live="polite"></div><div id="bentreProfileQR" class="realm-sub" aria-live="polite"></div>
+ </div>
+ <div class="realm-panel" style="margin-top:12px">
+  <h3>12. 🕒 Dòng Thời Gian & 13. Lịch Chạy Mô Phỏng</h3>
+  <div id="bentreTimeline" class="realm-list" style="max-height:220px;overflow:auto"></div>
+  <div class="realm-grid" style="margin-top:10px">
+   <div><label class="bank-label" for="bentreScheduleAt">Thời điểm chạy thử</label><input class="realm-field" type="datetime-local" id="bentreScheduleAt"></div>
+   <div><label class="bank-label" for="bentreScheduleDuration">Thời lượng (phút)</label><input class="realm-field" type="number" id="bentreScheduleDuration" min="1" max="1440" value="5"></div>
+  </div>
+  <button class="realm-action" type="button" id="bentreScheduleSave">Lưu lịch chạy</button><div id="bentreScheduleStatus" class="realm-sub">Chưa có lịch chạy. Lịch chỉ chạy khi trang đang mở.</div>
+ </div>
+ <div class="realm-panel" style="margin-top:12px">
+  <h3>17 & 18. ♻️ Kiểm Tra Trùng và Thùng Rác</h3>
+  <button class="realm-action" type="button" id="bentreCheckDuplicates">Kiểm tra hồ sơ trùng</button>
+  <div id="bentreDuplicateReport" class="realm-sub"></div>
+  <div class="realm-tools" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="realm-action" type="button" id="bentreMoveLatestToTrash">Đưa hồ sơ mới nhất vào thùng rác</button><button class="realm-action" type="button" id="bentreRestoreTrash">Khôi phục mục gần nhất</button><button class="realm-action" type="button" id="bentreEmptyTrash">Dọn thùng rác</button></div>
+  <div id="bentreTrashList" class="realm-list"></div>
+ </div>
+ <div class="realm-panel" style="margin-top:12px">
+  <h3>23–25. 🧰 Kiểm Tra, Âm Thanh và Phím Tắt</h3>
+  <div class="realm-tools" style="display:flex;gap:8px;flex-wrap:wrap"><button class="realm-action" type="button" id="bentreValidateData">23. Kiểm tra dữ liệu</button><label class="realm-sub" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="bentreSoundEnabled"> 24. Âm báo thao tác</label></div>
+  <div id="bentreValidationReport" class="realm-sub"></div>
+  <p class="realm-sub">25. Phím tắt: Ctrl + S = lưu trạng thái; Ctrl + E = xuất JSON; Ctrl + F = tìm xã/phường. Trên điện thoại, có thể dùng các nút tương ứng.</p>
+ </div>
+</div>
+
+<div class="realm-panel" id="bentreBoomSimulationPanel" style="margin-top:14px;grid-column:1/-1">
+ <h3>💥 Quăng Boom — Mô Phỏng Hiệu Ứng Trong Trò Chơi</h3>
+ <p>Đây là hoạt cảnh “boom” dạng pháo giấy/ánh sáng vui nhộn trên màn hình. Không có vụ nổ thật, không gây sát thương, không tác động đến người, thiết bị hay địa điểm ngoài đời.</p>
+ <div class="realm-grid">
+  <div><label class="bank-label" for="bentreBoomName">Tên nhân vật *</label><input class="realm-field" id="bentreBoomName" maxlength="100" autocomplete="off" placeholder="Nhập tên nhân vật"></div>
+  <div><label class="bank-label" for="bentreBoomHamlet">Ấp / khu phố *</label><input class="realm-field" id="bentreBoomHamlet" maxlength="120" autocomplete="off" placeholder="Nhập ấp hoặc khu phố"></div>
+  <div><label class="bank-label" for="bentreBoomCommune">Xã / phường *</label><input class="realm-field" id="bentreBoomCommune" maxlength="120" autocomplete="off" placeholder="Nhập xã hoặc phường"></div>
+  <div><label class="bank-label" for="bentreBoomProvince">Tỉnh / thành phố *</label><input class="realm-field" id="bentreBoomProvince" maxlength="120" autocomplete="off" placeholder="Ví dụ: Vĩnh Long"></div>
+ </div>
+ <div class="realm-tools" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+  <button class="realm-action" type="button" id="bentreBoomThrow">🎉 Quăng boom</button>
+  <button class="realm-action" type="button" id="bentreBoomRecover">💚 Hồi phục</button>
+ </div>
+ <div id="bentreBoomStage" class="summon-paper" aria-live="polite" style="position:relative;min-height:72px;overflow:hidden;margin-top:10px;text-align:center">
+  <span id="bentreBoomEffect">✨ Sẵn sàng tạo hiệu ứng pháo giấy trong trò chơi.</span>
+ </div>
+ <div class="realm-sub" id="bentreBoomStatus" role="status" aria-live="polite">Trạng thái: Bình thường.</div>
+ <div class="realm-statline" style="margin-top:10px"><div class="realm-stat"><b id="bentreBoomCount">0</b><span>Hoạt cảnh đã chạy</span></div></div>
+ <div id="bentreBoomLog" class="realm-list" style="max-height:260px;overflow:auto" aria-live="polite"><div class="realm-sub">Chưa có hoạt cảnh nào.</div></div>
+ <div class="realm-sub">Tên và địa chỉ là thông tin do bạn tự nhập, lưu cục bộ trên trình duyệt. Không xác minh danh tính, không theo dõi vị trí và không biểu thị ai bị tấn công.</div>
+</div>
+
 </article>
 
 
@@ -1452,21 +1652,68 @@
  const KEY='minh-gioi-bentre-disconnect-sim-v3', $=id=>document.getElementById(id);
  const units=window.bentreUnits||[];
  const allNames=units.map(x=>x.name);
- const defaults={scope:'all',selected:allNames.slice(),noHear:false,noSee:false,noInfo:false,active:false,permanent:false,unitLog:[]};
+ const defaults={scope:'all',selected:allNames.slice(),noHear:false,noSee:false,noInfo:false,active:false,permanent:false,unitLog:[],subjectLogs:[],auditLog:[],sessions:[],currentSessionId:'default',trash:[],profileNotes:{},role:'admin',soundEnabled:false,scheduledRun:null,timeline:[]};
  let state={...defaults};
- try{state={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};if(!Array.isArray(state.selected))state.selected=allNames.slice();}catch(e){}
+ try{const saved=localStorage.getItem(KEY);const embedded=window.__BENTRE_SIM_SAVE__||{};state={...defaults,...JSON.parse(saved||JSON.stringify(embedded))};if(!Array.isArray(state.selected))state.selected=allNames.slice();}catch(e){}
+ if(!Array.isArray(state.unitLog))state.unitLog=[];if(!Array.isArray(state.subjectLogs))state.subjectLogs=[];if(!Array.isArray(state.auditLog))state.auditLog=[];
+ if(!Array.isArray(state.sessions))state.sessions=[];if(!Array.isArray(state.trash))state.trash=[];if(!state.profileNotes||typeof state.profileNotes!=='object')state.profileNotes={};if(!Array.isArray(state.timeline))state.timeline=[];if(!state.defaultSessionSnapshot)state.defaultSessionSnapshot=null;
+ state.permanent=false;
  const isWard=n=>n.startsWith('Phường ');
  const inScope=()=>state.scope==='communes'?state.selected.filter(n=>!isWard(n)):state.scope==='wards'?state.selected.filter(isWard):state.scope==='selected'?state.selected:allNames;
  const count=()=>inScope().length;
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){$('bentreDisconnectMessage').textContent='Không lưu được trạng thái trên thiết bị này.'}}
+ function notify(message){const box=$('bentreToast');if(!box)return;box.textContent=message;box.style.display='block';}
+ function audit(action,detail){state.auditLog=state.auditLog||[];state.auditLog.unshift({action,detail,date:new Date().toLocaleString('vi-VN')});state.auditLog=state.auditLog.slice(0,100);}
+ function downloadFile(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);}
+ function timeline(action,detail){state.timeline=state.timeline||[];state.timeline.unshift({action,detail,date:new Date().toLocaleString('vi-VN')});state.timeline=state.timeline.slice(0,100);}
+ function profileKey(item){return item.id||('BT-'+String(item.date||'').replace(/\D/g,'').slice(-12)+'-'+String(item.name||'').toLowerCase().replace(/\s+/g,'-').slice(0,20));}
+ function snapshotCurrent(){return {scope:state.scope,selected:(state.selected||[]).slice(),unitLog:(state.unitLog||[]).slice(),subjectLogs:(state.subjectLogs||[]).slice(),auditLog:(state.auditLog||[]).slice(),active:!!state.active,timeline:(state.timeline||[]).slice(),trash:(state.trash||[]).slice(),profileNotes:{...(state.profileNotes||{})}};}
+ function storeCurrentSession(){const snap=snapshotCurrent();if((state.currentSessionId||'default')==='default')state.defaultSessionSnapshot=snap;else{const item=(state.sessions||[]).find(x=>x.id===state.currentSessionId);if(item)item.snapshot=snap;}}
+ function loadSessionSnapshot(snap){if(!snap)return;state.scope=snap.scope||'all';state.selected=Array.isArray(snap.selected)?snap.selected.slice():allNames.slice();state.unitLog=Array.isArray(snap.unitLog)?snap.unitLog.slice():[];state.subjectLogs=Array.isArray(snap.subjectLogs)?snap.subjectLogs.slice():[];state.auditLog=Array.isArray(snap.auditLog)?snap.auditLog.slice():[];state.active=!!snap.active;state.timeline=Array.isArray(snap.timeline)?snap.timeline.slice():[];state.trash=Array.isArray(snap.trash)?snap.trash.slice():[];state.profileNotes=snap.profileNotes||{};}
+ function renderAdvanced(){
+  const profiles=state.subjectLogs||[];
+  const ps=$('bentreProfileSelect'),ss=$('bentreSessionSelect');
+  if(ps){const old=ps.value;ps.innerHTML=profiles.map((x,i)=>'<option value="'+esc(profileKey(x))+'">'+esc(x.name||'Không tên')+' — '+esc(x.date||'')+'</option>').join('')||'<option value="">Chưa có hồ sơ</option>';if(profiles.some(x=>profileKey(x)===old))ps.value=old;renderProfile();}
+  if(ss){const sessions=state.sessions||[];ss.innerHTML='<option value="default">Phiên mặc định</option>'+sessions.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');ss.value=state.currentSessionId||'default';}
+  const progress=Math.round(count()/Math.max(1,allNames.length)*100);$('bentreProgressBar').style.width=progress+'%';$('bentreProgressText').textContent=count()+'/'+allNames.length+' đơn vị trong phạm vi hiện tại ('+progress+'%).';
+  $('bentreTimeline').innerHTML=(state.timeline||[]).map((x,i)=>'<div class="realm-entry"><b>'+(i+1)+'. '+esc(x.action)+'</b><small>'+esc(x.detail||'')+'<br>'+esc(x.date||'')+'</small></div>').join('')||'<div class="realm-sub">Chưa có sự kiện trong dòng thời gian.</div>';
+  $('bentreTrashList').innerHTML=(state.trash||[]).map((x,i)=>'<div class="realm-entry"><b>'+esc(x.item.name||'Hồ sơ')+'</b><small>Đã chuyển vào thùng rác: '+esc(x.deletedAt||'')+'</small><button class="realm-action" type="button" data-trash-restore="'+i+'">Khôi phục mục này</button></div>').join('')||'<div class="realm-sub">Thùng rác đang trống.</div>';
+  $('bentreRole').value=state.role||'admin';$('bentreSoundEnabled').checked=!!state.soundEnabled;
+  const readOnly=state.role==='viewer';['bentreDisconnectScope','bentreNoHear','bentreNoSee','bentreNoInfo','bentreDisconnectApply','bentreDisconnectPermanent','bentreDisconnectReset','bentreSelectVisible','bentreClearVisible','bentreTargetName','bentreTargetHamlet','bentreTargetCommune','bentreTargetProvince','bentreCreateSession','bentreSaveProfileNote','bentreScheduleSave','bentreMoveLatestToTrash','bentreRestoreTrash','bentreEmptyTrash','bentreToggleTheme'].forEach(id=>{const el=$(id);if(el)el.disabled=readOnly;});
+  $('bentreScheduleStatus').textContent=state.scheduledRun?'Đã lên lịch: '+new Date(state.scheduledRun.at).toLocaleString('vi-VN')+' · '+state.scheduledRun.duration+' phút. Trang cần mở để tự chạy.':'Chưa có lịch chạy.';
+ }
+ function renderProfile(){const id=$('bentreProfileSelect').value;const item=(state.subjectLogs||[]).find(x=>profileKey(x)===id);$('bentreProfileNote').value=item?(state.profileNotes[id]||''):'';$('bentreProfileCard').textContent=item?'Mã hồ sơ: '+profileKey(item)+' · '+item.name+' · '+[item.hamlet,item.commune,item.province].filter(Boolean).join(', ')+' · '+(item.date||''):'Chưa có hồ sơ để hiển thị.';$('bentreProfileQR').textContent='';}
+ function beep(){if(!state.soundEnabled)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=660;g.gain.value=.035;o.start();o.stop(c.currentTime+.09);o.onended=()=>c.close();}catch(e){}}
+ function checkSchedule(){const job=state.scheduledRun;if(!job)return;const now=Date.now();if(!job.startedAt&&now>=new Date(job.at).getTime()){job.startedAt=new Date(now).toISOString();state.active=true;state.unitLog.unshift({date:new Date().toLocaleString('vi-VN'),units:inScope().slice(),mode:{noHear:state.noHear,noSee:state.noSee,noInfo:state.noInfo},scheduled:true});state.unitLog=state.unitLog.slice(0,30);timeline('Bắt đầu phiên theo lịch','Chạy mô phỏng đã hẹn giờ.');audit('Chạy mô phỏng theo lịch','Phiên tự động trong giao diện khi trang đang mở.');save();render();notify('Lịch mô phỏng đã bắt đầu.');beep();}if(job.startedAt&&now>=new Date(job.startedAt).getTime()+job.duration*60000){state.active=false;timeline('Kết thúc phiên theo lịch','Đã kết thúc theo thời lượng cài đặt.');audit('Kết thúc mô phỏng theo lịch','Tự kết thúc theo thời lượng.');state.scheduledRun=null;save();render();notify('Phiên mô phỏng theo lịch đã kết thúc.');beep();}}
+ function renderExtras(){
+  const logs=state.subjectLogs||[], people=new Set(logs.map(x=>(x.name||'').trim().toLocaleLowerCase('vi')).filter(Boolean));
+  $('bentreStatRuns').textContent=String((state.unitLog||[]).length);
+  $('bentreStatUnits').textContent=String((state.unitLog||[]).reduce((n,x)=>n+(x.units||[]).length,0));
+  $('bentreStatPeople').textContent=String(people.size);$('bentreStatAudit').textContent=String((state.auditLog||[]).length);
+  const chosen=new Set(inScope());
+  $('bentreSimulationMap').innerHTML=units.map((u,i)=>'<div class="realm-entry" style="padding:8px;font-size:.9em"><b>'+(chosen.has(u.name)?'●':'○')+' '+esc(u.name)+'</b><small>'+(isWard(u.name)?'Phường':'Xã')+' · '+(chosen.has(u.name)?'Được chọn':'Chưa chọn')+'</small></div>').join('');
+  $('bentreAuditLog').innerHTML=(state.auditLog||[]).map((x,i)=>'<div class="realm-entry"><b>'+(i+1)+'. '+esc(x.action)+'</b><small>'+esc(x.detail||'')+'<br>'+esc(x.date||'')+'</small></div>').join('')||'<div class="realm-sub">Chưa có hoạt động nào.</div>';renderAdvanced();
+ }
  function renderUnits(){
   const q=($('bentreUnitSearch').value||'').trim().toLocaleLowerCase('vi');
   const rows=units.filter(u=>(u.name+' '+u.old).toLocaleLowerCase('vi').includes(q));
-  $('bentreUnitSelection').innerHTML=rows.map(u=>`<label class="realm-entry" style="display:flex;align-items:flex-start;gap:10px;cursor:pointer"><input type="checkbox" data-bentre-unit="${esc(u.name)}" ${state.selected.includes(u.name)?'checked':''} ${state.permanent?'disabled':''} style="margin-top:4px"><span><b>${esc(u.name)}</b><small>${esc(u.old)}</small></span><span class="realm-sub" style="margin-left:auto">${isWard(u.name)?'Phường':'Xã'}</span></label>`).join('')||'<div class="realm-sub">Không tìm thấy xã/phường.</div>';
+  $('bentreUnitSelection').innerHTML=rows.map(u=>`<label class="realm-entry" style="display:flex;align-items:flex-start;gap:10px;cursor:pointer"><input type="checkbox" data-bentre-unit="${esc(u.name)}" ${state.selected.includes(u.name)?'checked':''} ${(state.permanent||state.role==='viewer')?'disabled':''} style="margin-top:4px"><span><b>${esc(u.name)}</b><small>${esc(u.old)}</small></span><span class="realm-sub" style="margin-left:auto">${isWard(u.name)?'Phường':'Xã'}</span></label>`).join('')||'<div class="realm-sub">Không tìm thấy xã/phường.</div>';
   $('bentreUnitSelectionCount').textContent='Đã chọn '+state.selected.length+'/48 xã, phường. Phạm vi đang áp dụng: '+count()+' đơn vị.';
   const latest=state.unitLog&&state.unitLog[0];
-  $('bentreUnitLog').innerHTML=latest?'<b>Lần ghi nhận gần nhất:</b> '+esc(latest.date)+'<br><b>Đã ghi cho '+latest.units.length+' đơn vị:</b> '+latest.units.map(esc).join(', '):'Chưa ghi nhận lần mô phỏng nào.';
+  const unitText=latest?'<b>Lần ghi nhận phạm vi gần nhất:</b> '+esc(latest.date)+'<br><b>Đã ghi cho '+latest.units.length+' đơn vị:</b> '+latest.units.map(esc).join(', '):'Chưa ghi nhận lần mô phỏng phạm vi nào.';
+  $('bentreUnitLog').innerHTML=unitText;
+  renderSubjectJournal();
+ }
+ function renderSubjectJournal(){
+  const logs=state.subjectLogs||[];
+  const q=(($('bentreJournalSearch')&&$('bentreJournalSearch').value)||'').trim().toLocaleLowerCase('vi');
+  const dateFilter=($('bentreJournalDateFilter')&&$('bentreJournalDateFilter').value)||'';
+  const matches=logs.filter(item=>[item.name,item.hamlet,item.commune,item.province,(item.units||[]).join(' '),item.date].join(' ').toLocaleLowerCase('vi').includes(q)&&(!dateFilter||item.isoDate===dateFilter));
+  const unique=new Set(logs.map(item=>(item.name||'').trim().toLocaleLowerCase('vi')).filter(Boolean));
+  $('bentreJournalCount').textContent=String(logs.length);
+  $('bentreJournalPeople').textContent=String(unique.size);
+  $('bentreSubjectJournal').innerHTML=matches.map(item=>'<div class=\"realm-entry\"><span><b>'+ (logs.indexOf(item)+1)+'. '+esc(item.name)+'</b><small>Địa chỉ: '+esc([item.hamlet,item.commune,item.province].filter(Boolean).join(', ')||'Chưa nhập')+'<br>Phạm vi: '+esc((item.units||[]).join(', ')||'Chưa chọn')+'<br>Thời gian: '+esc(item.date||'Không rõ')+'</small></span><span class=\"status-chip\">Mô phỏng</span></div>').join('')||(logs.length?'<div class=\"realm-sub\">Không tìm thấy kết quả phù hợp.</div>':'<div class=\"realm-sub\">Chưa có tên nào được ghi nhận.</div>');
  }
  function render(){
   $('bentreDisconnectScope').value=state.scope;
@@ -1475,12 +1722,14 @@
   $('bentreDisconnectStatus').textContent=state.permanent?'Đã khóa vĩnh viễn':state.active?'Đã ngắt (mô phỏng)':'Đang kết nối';
   const musicButton=$('toggleRealmMusic');if(musicButton){if(state.noHear&&musicButton.textContent.includes('Tắt nhạc nền'))musicButton.click();musicButton.disabled=state.noHear;}
   const directoryList=$('bentreDirectoryList');if(directoryList)directoryList.hidden=state.noSee;
-  ['bentreDisconnectScope','bentreNoHear','bentreNoSee','bentreNoInfo','bentreDisconnectApply','bentreUnitSearch','bentreSelectVisible','bentreClearVisible'].forEach(id=>$(id).disabled=state.permanent);
+  ['bentreDisconnectScope','bentreNoHear','bentreNoSee','bentreNoInfo','bentreDisconnectApply','bentreUnitSearch','bentreSelectVisible','bentreClearVisible','bentreTargetName','bentreTargetHamlet','bentreTargetCommune','bentreTargetProvince'].forEach(id=>$(id).disabled=false);
   const notes=[];if(state.noHear)notes.push('Âm thanh mô phỏng đã tắt');if(state.noSee)notes.push('Nội dung mô phỏng đã được ẩn');if(state.noInfo)notes.push('Thông báo mô phỏng đã dừng');
   const names=inScope();
-  $('bentreSimulatedArea').textContent=state.active?(state.noSee?'🌑 Nội dung khu vực đã được ẩn trong trò chơi.':'📡 '+names.length+' xã/phường được chọn đang ngắt kết nối giả lập: '+names.join(', ')):'📡 Khu vực Bến Tre đang kết nối bình thường trong trò chơi.';
+  const latestSubject=(state.subjectLogs||[])[0];
+  const targetText=latestSubject?' • Người được chọn: '+latestSubject.name+' • Địa chỉ: '+[latestSubject.hamlet,latestSubject.commune,latestSubject.province].filter(Boolean).join(', '):'';
+  $('bentreSimulatedArea').textContent=state.active?(state.noSee?'🌑 Nội dung khu vực đã được ẩn trong trò chơi.':'📡 '+names.length+' xã/phường được chọn đang ngắt kết nối giả lập: '+names.join(', '))+targetText:'📡 Khu vực Bến Tre đang kết nối bình thường trong trò chơi.';
   $('bentreDisconnectMessage').textContent=(state.permanent?'Đã khóa mô phỏng vĩnh viễn trên trình duyệt này. ':state.active?'Đã áp dụng mô phỏng cho '+names.length+' xã/phường. ':'Mô phỏng chưa kích hoạt. ')+(notes.join(' · ')||'Không có hiệu ứng nào được bật.')+' Không tác động liên lạc ngoài đời.';
-  renderUnits();
+  renderUnits();renderExtras();
  }
  $('bentreDisconnectScope').addEventListener('change',e=>{state.scope=e.target.value;save();render()});
  $('bentreUnitSearch').addEventListener('input',renderUnits);
@@ -1488,38 +1737,178 @@
   const box=e.target.closest('[data-bentre-unit]');if(!box||state.permanent)return;
   const name=box.dataset.bentreUnit;
   state.selected=box.checked?[...new Set([...state.selected,name])]:state.selected.filter(x=>x!==name);
-  state.scope='selected';save();render();
+  state.scope='selected';audit('Thay đổi lựa chọn địa giới',name+' · '+(box.checked?'đã chọn':'đã bỏ chọn'));save();render();
  });
  function changeVisible(add){
-  if(state.permanent)return;
   const q=($('bentreUnitSearch').value||'').trim().toLocaleLowerCase('vi');
   const names=units.filter(u=>(u.name+' '+u.old).toLocaleLowerCase('vi').includes(q)).map(u=>u.name);
   state.selected=add?[...new Set([...state.selected,...names])]:state.selected.filter(n=>!names.includes(n));
-  state.scope='selected';save();render();
+  state.scope='selected';audit(add?'Chọn các kết quả đang hiển thị':'Bỏ chọn các kết quả đang hiển thị',names.length+' xã/phường');save();render();
  }
  $('bentreSelectVisible').addEventListener('click',()=>changeVisible(true));
  $('bentreClearVisible').addEventListener('click',()=>changeVisible(false));
- [['bentreNoHear','noHear'],['bentreNoSee','noSee'],['bentreNoInfo','noInfo']].forEach(([id,key])=>$(id).addEventListener('change',e=>{if(state.permanent)return;state[key]=e.target.checked;save();render()}));
+ [['bentreNoHear','noHear'],['bentreNoSee','noSee'],['bentreNoInfo','noInfo']].forEach(([id,key])=>$(id).addEventListener('change',e=>{state[key]=e.target.checked;audit('Thay đổi hiệu ứng mô phỏng',key+': '+(e.target.checked?'bật':'tắt'));save();render()}));
  $('bentreDisconnectApply').addEventListener('click',()=>{
-  if(state.permanent)return;
   const names=inScope();
+  const person=$('bentreTargetName').value.trim();
+  const hamlet=$('bentreTargetHamlet').value.trim();
+  const commune=$('bentreTargetCommune').value.trim();
+  const province=$('bentreTargetProvince').value.trim();
+  if(!person){alert('Hãy nhập tên người muốn ghi vào mô phỏng.');$('bentreTargetName').focus();return;}
   if(!names.length){alert('Hãy chọn ít nhất một xã/phường trong phạm vi mô phỏng.');return;}
+  if(!confirm('Xác nhận chạy mô phỏng cho '+names.length+' xã/phường với tên '+person+'? Chỉ cập nhật dữ liệu và giao diện trò chơi, không tác động kết nối thật.'))return;
+  const date=new Date().toLocaleString('vi-VN');
   state.active=true;
-  state.unitLog.unshift({date:new Date().toLocaleString('vi-VN'),units:names.slice(),mode:{noHear:state.noHear,noSee:state.noSee,noInfo:state.noInfo}});
+  state.unitLog.unshift({date,units:names.slice(),mode:{noHear:state.noHear,noSee:state.noSee,noInfo:state.noInfo}});
   state.unitLog=state.unitLog.slice(0,30);
-  save();render();
+  state.subjectLogs=state.subjectLogs||[];
+  state.subjectLogs.unshift({name:person,hamlet,commune,province,date,isoDate:new Date().toISOString().slice(0,10),units:names.slice()});
+  audit('Chạy mô phỏng','Tên: '+person+' · '+names.length+' xã/phường');timeline('Ghi nhận hồ sơ mô phỏng',person+' · '+names.length+' xã/phường');
+  state.subjectLogs=state.subjectLogs.slice(0,50);
+  save();render();notify('Đã ghi nhận lượt mô phỏng và cập nhật nhật ký.');
  });
  $('bentreDisconnectPermanent').addEventListener('click',()=>{
-  if(!state.permanent&&confirm('Khóa vĩnh viễn trạng thái MÔ PHỎNG trên trình duyệt này? Có thể khôi phục bằng nút Khôi phục mô phỏng. Không có kết nối thật nào bị ngắt.')){
-   state.active=true;state.permanent=true;save();render();
+  if(confirm('Đánh dấu trạng thái mô phỏng hiện tại là vĩnh viễn? Bạn vẫn có thể tiếp tục thao tác hoặc khôi phục bằng nút bên dưới. Không có kết nối thật nào bị ngắt.')){
+   state.active=true;state.permanent=true;audit('Đánh dấu trạng thái mô phỏng','Đã bật cờ khóa mô phỏng (có thể khôi phục).');save();render();notify('Đã ghi lịch sử thay đổi trạng thái mô phỏng.');
   }
  });
  $('bentreDisconnectReset').addEventListener('click',()=>{
   if(confirm('Khôi phục trạng thái mô phỏng Bến Tre về mặc định?')){
-   state={...defaults,selected:allNames.slice(),unitLog:[]};save();render();
+   state={...defaults,selected:allNames.slice(),unitLog:[],subjectLogs:[],auditLog:[]};
+   ['bentreTargetName','bentreTargetHamlet','bentreTargetCommune','bentreTargetProvince'].forEach(id=>$(id).value='');
+   audit('Khôi phục mô phỏng','Đã đặt lại dữ liệu mô phỏng và nhật ký.');save();render();notify('Đã khôi phục mô phỏng về mặc định.');
   }
+ });
+ $('bentreJournalSearch').addEventListener('input',renderSubjectJournal);
+ $('bentreJournalDateFilter').addEventListener('change',renderSubjectJournal);
+ $('bentreJournalExport').addEventListener('click',()=>{
+  const logs=state.subjectLogs||[];
+  if(!logs.length){alert('Nhật ký hiện chưa có dữ liệu để xuất.');return;}
+  const lines=['NHAT KY TEN NGUOI DUOC CHON - MO PHONG BEN TRE','='.repeat(56),'',...logs.map((item,i)=>[(i+1)+'. '+item.name,'   Dia chi: '+[item.hamlet,item.commune,item.province].filter(Boolean).join(', '),'   Pham vi: '+((item.units||[]).join(', ')||'Chua chon'),'   Thoi gian: '+(item.date||'Khong ro'),'   Trang thai: Mo phong (khong tac dong ket noi that)',''].join(''))];
+  downloadFile('nhat-ky-nguoi-mo-phong-ben-tre.txt','\ufeff'+lines.join('\n'),'text/plain;charset=utf-8');audit('Xuất nhật ký TXT',logs.length+' lượt ghi nhận');save();renderExtras();notify('Đã xuất nhật ký TXT.');
+ });
+ $('bentreJournalClear').addEventListener('click',()=>{
+  if(confirm('Xóa toàn bộ nhật ký tên người được chọn? Các hồ sơ sẽ được chuyển vào thùng rác để có thể khôi phục.')){state.trash=(state.trash||[]).concat((state.subjectLogs||[]).map(item=>({item,deletedAt:new Date().toLocaleString('vi-VN')})));state.subjectLogs=[];audit('Xóa nhật ký tên','Đã chuyển nhật ký vào thùng rác.');timeline('Chuyển hồ sơ vào thùng rác','Đã chuyển toàn bộ nhật ký tên.');save();render();notify('Đã xóa nhật ký tên trong dữ liệu mô phỏng.');}
+ });
+ $('bentreExportJSON').addEventListener('click',()=>{audit('Xuất dữ liệu JSON','Xuất toàn bộ trạng thái mô phỏng.');save();downloadFile('du-lieu-mo-phong-ben-tre.json',JSON.stringify(state,null,2),'application/json;charset=utf-8');renderExtras();notify('Đã xuất dữ liệu JSON.');});
+ $('bentreExportCSV').addEventListener('click',()=>{const rows=[['Ten','Ap_khu_pho','Xa_phuong','Tinh_thanh','Thoi_gian','Pham_vi']];(state.subjectLogs||[]).forEach(x=>rows.push([x.name,x.hamlet,x.commune,x.province,x.date,(x.units||[]).join('; ')]));const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');audit('Xuất dữ liệu CSV',(state.subjectLogs||[]).length+' lượt ghi nhận');save();downloadFile('nhat-ky-mo-phong-ben-tre.csv',csv,'text/csv;charset=utf-8');renderExtras();notify('Đã xuất nhật ký CSV.');});
+ $('bentreBackup').addEventListener('click',()=>{audit('Tạo bản sao lưu','Sao lưu trạng thái mô phỏng cục bộ.');save();downloadFile('sao-luu-mo-phong-ben-tre.json',JSON.stringify({format:'bentre-simulation-backup-v1',savedAt:new Date().toISOString(),state},null,2),'application/json;charset=utf-8');renderExtras();notify('Đã tạo bản sao lưu JSON.');});
+ $('bentreRestore').addEventListener('click',()=>$('bentreBackupFile').click());
+ $('bentreBackupFile').addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());const incoming=data.state||data;if(!incoming||!Array.isArray(incoming.selected)||!Array.isArray(incoming.subjectLogs))throw new Error('Tệp không đúng định dạng sao lưu mô phỏng.');if(!confirm('Khôi phục dữ liệu từ '+file.name+'? Dữ liệu mô phỏng hiện tại sẽ được thay thế.'))return;state={...defaults,...incoming,permanent:false};state.selected=state.selected.filter(n=>allNames.includes(n));audit('Khôi phục bản sao lưu','Nhập dữ liệu từ '+file.name);save();render();notify('Đã khôi phục dữ liệu mô phỏng từ bản sao lưu.');}catch(err){alert('Không thể khôi phục: '+err.message);}finally{e.target.value='';}});
+ $('bentreToggleTheme').addEventListener('click',()=>{const panel=$('bentreDisconnectPanel');const dark=panel.dataset.altTheme!=='1';panel.dataset.altTheme=dark?'1':'0';panel.style.filter=dark?'hue-rotate(22deg) brightness(1.08)':'';audit('Đổi giao diện','Đã đổi hiệu ứng màu của bảng mô phỏng.');save();renderExtras();notify('Đã đổi hiệu ứng giao diện bảng mô phỏng.');});
+ $('bentreFullscreen').addEventListener('click',async()=>{try{const panel=$('bentreDisconnectPanel');if(!document.fullscreenElement)await panel.requestFullscreen();else await document.exitFullscreen();notify('Đã cập nhật chế độ toàn màn hình.');}catch(e){notify('Trình duyệt không hỗ trợ chế độ toàn màn hình ở ngữ cảnh này.');}});
+ $('bentreProfileSelect').addEventListener('change',renderProfile);
+ $('bentreSaveProfileNote').addEventListener('click',()=>{const id=$('bentreProfileSelect').value;if(!id){notify('Chưa có hồ sơ để ghi chú.');return;}state.profileNotes[id]=$('bentreProfileNote').value.trim();audit('Lưu ghi chú hồ sơ',id);timeline('Cập nhật ghi chú hồ sơ',id);save();renderExtras();notify('Đã lưu ghi chú hồ sơ.');beep();});
+ $('bentreShowProfileQR').addEventListener('click',()=>{const id=$('bentreProfileSelect').value;const item=(state.subjectLogs||[]).find(x=>profileKey(x)===id);if(!item){notify('Chưa có hồ sơ để tạo mã.');return;}const payload='MINH-GIOI|'+profileKey(item)+'|'+(item.name||'')+'|'+(item.date||'');const encoded=Array.from(new TextEncoder().encode(payload)).map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();$('bentreProfileQR').textContent='Mã hồ sơ dạng văn bản (không phải mã QR quét camera): '+encoded;downloadFile('ma-ho-so-'+profileKey(item)+'.txt',payload,'text/plain;charset=utf-8');audit('Tạo mã hồ sơ',profileKey(item));save();renderExtras();});
+ $('bentreCreateSession').addEventListener('click',()=>{const name=$('bentreNewSessionName').value.trim();if(!name){alert('Hãy nhập tên phiên.');return;}const id='session-'+Date.now();state.sessions=state.sessions||[];state.sessions.push({id,name,createdAt:new Date().toLocaleString('vi-VN'),snapshot:snapshotCurrent()});state.currentSessionId=id;$('bentreNewSessionName').value='';audit('Tạo phiên mô phỏng',name);timeline('Tạo phiên mới',name);save();render();notify('Đã tạo phiên mô phỏng mới.');});
+ $('bentreSessionSelect').addEventListener('change',e=>{const id=e.target.value;const oldId=state.currentSessionId||'default';if(id===oldId)return;if(!confirm('Chuyển sang phiên '+(id==='default'?'mặc định':((state.sessions||[]).find(x=>x.id===id)||{}).name||'đã chọn')+'? Dữ liệu phiên hiện tại sẽ được lưu.')){e.target.value=oldId;return;}storeCurrentSession();state.currentSessionId=id;if(id==='default')loadSessionSnapshot(state.defaultSessionSnapshot);else{const session=(state.sessions||[]).find(x=>x.id===id);if(session)loadSessionSnapshot(session.snapshot);}audit('Chuyển phiên',id==='default'?'Phiên mặc định':((state.sessions||[]).find(x=>x.id===id)||{}).name||id);timeline('Chuyển phiên mô phỏng',id);save();render();});
+ $('bentreCompareSessions').addEventListener('click',()=>{const rows=[{name:'Phiên mặc định',runs:(state.unitLog||[]).length,people:(state.subjectLogs||[]).length,units:(state.unitLog||[]).reduce((n,x)=>n+(x.units||[]).length,0)},...(state.sessions||[]).map(x=>({name:x.name,runs:(x.snapshot?.unitLog||[]).length,people:(x.snapshot?.subjectLogs||[]).length,units:(x.snapshot?.unitLog||[]).reduce((n,y)=>n+(y.units||[]).length,0)}))];$('bentreSessionCompare').innerHTML=rows.map(x=>'<div class="realm-entry"><b>'+esc(x.name)+'</b><small>Lượt mô phỏng: '+x.runs+' · Hồ sơ: '+x.people+' · Lượt đơn vị: '+x.units+'</small></div>').join('');audit('So sánh phiên',rows.length+' phiên');save();renderExtras();});
+ $('bentrePrintReport').addEventListener('click',()=>{audit('In báo cáo','Mở hộp thoại in trình duyệt.');save();const w=window.open('','_blank');if(!w){alert('Trình duyệt đã chặn cửa sổ in. Hãy cho phép cửa sổ bật lên.');return;}const report='<html lang="vi"><meta charset="utf-8"><title>Báo cáo mô phỏng Bến Tre</title><body><h1>Báo cáo mô phỏng Bến Tre</h1><p>Chỉ là dữ liệu giả lập cục bộ, không xác nhận mất kết nối thực tế.</p><h2>Nhật ký hồ sơ</h2>'+($('bentreSubjectJournal').innerHTML)+'<h2>Lịch sử hoạt động</h2>'+($('bentreAuditLog').innerHTML)+'</body></html>';w.document.write(report);w.document.close();w.focus();w.print();});
+ $('bentreProgressRefresh').addEventListener('click',()=>{renderAdvanced();notify('Đã cập nhật thanh tiến trình.');});
+ $('bentreScheduleSave').addEventListener('click',()=>{const at=$('bentreScheduleAt').value,duration=Number($('bentreScheduleDuration').value);if(!at||!Number.isFinite(duration)||duration<1||duration>1440){alert('Hãy chọn thời điểm hợp lệ và thời lượng từ 1 đến 1440 phút.');return;}if(new Date(at).getTime()<=Date.now()){alert('Thời điểm chạy phải ở tương lai.');return;}state.scheduledRun={at:new Date(at).toISOString(),duration,startedAt:null};audit('Lên lịch mô phỏng',new Date(at).toLocaleString('vi-VN')+' · '+duration+' phút');timeline('Lên lịch phiên mô phỏng',new Date(at).toLocaleString('vi-VN'));save();renderExtras();notify('Đã lưu lịch. Trang cần mở để tự chạy.');});
+ $('bentreCheckDuplicates').addEventListener('click',()=>{const map={};(state.subjectLogs||[]).forEach(x=>{const k=(x.name||'').trim().toLocaleLowerCase('vi');if(k)(map[k]??=[]).push(x);});const dup=Object.entries(map).filter(([,v])=>v.length>1);$('bentreDuplicateReport').textContent=dup.length?'Phát hiện '+dup.length+' nhóm tên trùng: '+dup.map(([k,v])=>k+' ('+v.length+' lượt)').join('; '):'Không phát hiện tên trùng trong nhật ký hiện tại. Lưu ý: trùng tên không đồng nghĩa cùng một người.';audit('Kiểm tra hồ sơ trùng',dup.length+' nhóm');save();renderExtras();});
+ $('bentreMoveLatestToTrash').addEventListener('click',()=>{if(!(state.subjectLogs||[]).length){notify('Không có hồ sơ để chuyển.');return;}const item=state.subjectLogs.shift();state.trash=state.trash||[];state.trash.unshift({item,deletedAt:new Date().toLocaleString('vi-VN')});audit('Chuyển hồ sơ vào thùng rác',item.name);timeline('Chuyển hồ sơ vào thùng rác',item.name);save();render();notify('Đã chuyển hồ sơ mới nhất vào thùng rác.');});
+ $('bentreRestoreTrash').addEventListener('click',()=>{if(!(state.trash||[]).length){notify('Thùng rác đang trống.');return;}const entry=state.trash.shift();state.subjectLogs.unshift(entry.item);audit('Khôi phục hồ sơ',entry.item.name);timeline('Khôi phục hồ sơ từ thùng rác',entry.item.name);save();render();notify('Đã khôi phục hồ sơ.');});
+ $('bentreEmptyTrash').addEventListener('click',()=>{if(confirm('Xóa vĩnh viễn các hồ sơ trong thùng rác?')){state.trash=[];audit('Dọn thùng rác','Đã xóa các mục trong thùng rác.');save();renderExtras();notify('Đã dọn thùng rác.');}});
+ $('bentreTrashList').addEventListener('click',e=>{const b=e.target.closest('[data-trash-restore]');if(!b)return;const i=Number(b.dataset.trashRestore),entry=state.trash.splice(i,1)[0];if(entry){state.subjectLogs.unshift(entry.item);audit('Khôi phục hồ sơ',entry.item.name);save();render();notify('Đã khôi phục hồ sơ.');}});
+ $('bentreValidateData').addEventListener('click',()=>{const issues=[];(state.subjectLogs||[]).forEach((x,i)=>{if(!x.name||!x.name.trim())issues.push('Hồ sơ '+(i+1)+': thiếu tên');if(!Array.isArray(x.units))issues.push('Hồ sơ '+(i+1)+': phạm vi không hợp lệ');});if(!Array.isArray(state.selected))issues.push('Danh sách đơn vị chọn không hợp lệ');if(!Array.isArray(state.unitLog))issues.push('Nhật ký phạm vi không hợp lệ');$('bentreValidationReport').textContent=issues.length?'Có '+issues.length+' vấn đề: '+issues.join('; '):'Dữ liệu cơ bản hợp lệ. Đây không phải xác minh danh tính hoặc địa chỉ.';audit('Kiểm tra dữ liệu',issues.length+' vấn đề');save();renderExtras();});
+ $('bentreRole').addEventListener('change',e=>{state.role=e.target.value;audit('Đổi chế độ giao diện',state.role==='viewer'?'Chỉ xem':'Quản trị mô phỏng');save();notify('Đã đổi chế độ giao diện. Chế độ này không phải cơ chế bảo mật.');});
+ $('bentreSoundEnabled').addEventListener('change',e=>{state.soundEnabled=e.target.checked;save();if(state.soundEnabled)beep();notify(state.soundEnabled?'Đã bật âm báo.':'Đã tắt âm báo.');});
+ document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const k=e.key.toLowerCase();if(k==='s'){e.preventDefault();save();notify('Đã lưu trạng thái mô phỏng trên trình duyệt.');}else if(k==='e'){e.preventDefault();$('bentreExportJSON').click();}else if(k==='f'){e.preventDefault();$('bentreUnitSearch').focus();}});
+ setInterval(checkSchedule,15000);
+ $('bentreSaveIndexHtml').addEventListener('click',()=>{
+  try{
+   audit('Tạo index.html','Đóng gói dữ liệu mô phỏng hiện tại vào file HTML tải xuống.');save();renderExtras();
+   const snapshot=JSON.stringify(state).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
+   let page=document.documentElement.outerHTML;
+   const marker='<script>\n/* Mô phỏng phạm vi theo từng xã/phường Bến Tre';
+   const bootstrap='<script>window.__BENTRE_SIM_SAVE__='+snapshot+';<\/script>\n';
+   if(!page.includes(marker)){alert('Không thể tạo bản index.html: không tìm thấy vị trí lưu dữ liệu.');return;}
+   page=page.replace(marker,bootstrap+marker);
+   const blob=new Blob(['<!DOCTYPE html>\n'+page],{type:'text/html;charset=utf-8'});
+   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='index.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+   $('bentreDisconnectMessage').textContent='Đã tạo bản index.html kèm dữ liệu mô phỏng hiện tại để tải xuống. Không tác động kết nối ngoài đời.';
+  }catch(err){alert('Không thể lưu index.html: '+err.message);}
  });
  render();
 })();</script>
+
+<script>
+/* Quăng Boom là hiệu ứng pháo giấy hư cấu trong website. Trạng thái mô phỏng được giữ lại; chỉ có nút Hồi phục để đưa giao diện về bình thường. */
+(function(){
+ const $=id=>document.getElementById(id);
+ const panel=$('bentreBoomSimulationPanel');if(!panel)return;
+ const KEY='minh-gioi-bentre-paper-boom-v1';
+ const STATE_KEY='minh-gioi-bentre-paper-boom-state-v1';
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ let records=[],boomActive=false;
+ try{const raw=localStorage.getItem(KEY),parsed=raw?JSON.parse(raw):[];if(Array.isArray(parsed))records=parsed;}catch(e){records=[];}
+ try{boomActive=localStorage.getItem(STATE_KEY)==='active';}catch(e){boomActive=false;}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(records.slice(0,100)));}catch(e){alert('Không thể lưu nhật ký trên trình duyệt này.');}}
+ function saveState(){try{localStorage.setItem(STATE_KEY,boomActive?'active':'recovered');}catch(e){/* Trạng thái vẫn được giữ trong phiên hiện tại. */}}
+ function render(){
+  $('bentreBoomCount').textContent=String(records.length);
+  $('bentreBoomLog').innerHTML=records.map((r,i)=>'<div class="realm-entry"><b>'+(i+1)+'. '+esc(r.name)+'</b><small>Địa chỉ nhập: '+esc([r.hamlet,r.commune,r.province].join(', '))+'<br>Thời gian: '+esc(r.date)+'</small></div>').join('')||'<div class="realm-sub">Chưa có hoạt cảnh nào.</div>';
+  $('bentreBoomStatus').textContent=boomActive?'Trạng thái: BOOM GIẤY ĐANG DUY TRÌ (mô phỏng). Chỉ có thể dùng Hồi phục để khôi phục giao diện.':'Trạng thái: Bình thường.';
+  $('bentreBoomStage').classList.toggle('boom-active',boomActive);
+ }
+ function burst(){
+  const stage=$('bentreBoomStage'),effect=$('bentreBoomEffect');stage.classList.remove('boom-burst');void stage.offsetWidth;stage.classList.add('boom-burst');stage.querySelectorAll('.boom-confetti').forEach(n=>n.remove());
+  const symbols=['✨','🎉','⭐','🎊','✦','🌟'];
+  for(let i=0;i<14;i++){const piece=document.createElement('span');piece.className='boom-confetti';piece.textContent=symbols[i%symbols.length];const angle=(Math.PI*2*i)/14,dist=55+Math.random()*45;piece.style.setProperty('--dx',(Math.cos(angle)*dist)+'px');piece.style.setProperty('--dy',(Math.sin(angle)*dist)+'px');stage.appendChild(piece);}
+  effect.textContent='🎉 BOOM GIẤY ĐÃ KÍCH HOẠT! Trạng thái hiệu ứng trong trò chơi sẽ duy trì đến khi chọn Hồi phục.';
+  setTimeout(()=>stage.classList.remove('boom-burst'),650);
+ }
+ $('bentreBoomThrow').addEventListener('click',()=>{
+  const name=$('bentreBoomName').value.trim(),hamlet=$('bentreBoomHamlet').value.trim(),commune=$('bentreBoomCommune').value.trim(),province=$('bentreBoomProvince').value.trim();
+  if(!name||!hamlet||!commune||!province){alert('Vui lòng nhập đủ tên, ấp/khu phố, xã/phường và tỉnh/thành phố.');return;}
+  records.unshift({name,hamlet,commune,province,date:new Date().toLocaleString('vi-VN')});records=records.slice(0,100);save();boomActive=true;saveState();render();burst();
+ });
+ $('bentreBoomRecover').addEventListener('click',()=>{
+  if(!boomActive){alert('Trạng thái mô phỏng hiện đang bình thường.');return;}
+  boomActive=false;saveState();render();$('bentreBoomEffect').textContent='💚 Đã hồi phục trạng thái giao diện. Nhật ký hoạt cảnh vẫn được giữ nguyên.';
+  $('bentreBoomStage').querySelectorAll('.boom-confetti').forEach(n=>n.remove());
+ });
+ render();
+ if(boomActive)$('bentreBoomEffect').textContent='🎉 BOOM GIẤY ĐANG DUY TRÌ (mô phỏng). Chọn Hồi phục để khôi phục giao diện.';
+})();
+</script>
+
+<script>
+/* Cổng giao diện Khangpanh68: khóa nội dung cho đến khi nhập đúng key.
+   Đây là kiểm soát phía trình duyệt, không thay thế xác thực máy chủ. */
+(function(){
+  const ACCESS_KEY='Khangpanh68';
+  const gate=document.getElementById('khangpanh68Gate');
+  const form=document.getElementById('khangpanh68Form');
+  const input=document.getElementById('khangpanh68Input');
+  const error=document.getElementById('khangpanh68Error');
+  const scanButton=document.getElementById('khangpanh68Scan');
+  const scanResult=document.getElementById('khangpanh68ScanResult');
+  const secureState=document.getElementById('khangpanh68SecureState');
+  const maskState=document.getElementById('khangpanh68MaskState');
+  const sessionState=document.getElementById('khangpanh68SessionState');
+  if(!gate||!form||!input||!error)return;
+  if(scanButton){scanButton.addEventListener('click',function(){
+    const secure=window.isSecureContext===true;
+    let sessionOK=false;
+    try{const testKey='khangpanh68-security-test';sessionStorage.setItem(testKey,'ok');sessionOK=sessionStorage.getItem(testKey)==='ok';sessionStorage.removeItem(testKey);}catch(e){sessionOK=false;}
+    const masked=input.type==='password';
+    if(secureState){secureState.textContent=secure?'Đạt • Secure context':'Chưa đạt • Không phải HTTPS';secureState.style.color=secure?'#a8d7a0':'#ffb18a';}
+    if(maskState){maskState.textContent=masked?'Đang bật':'Chưa bật';maskState.style.color=masked?'#a8d7a0':'#ffb18a';}
+    if(sessionState){sessionState.textContent=sessionOK?'Hoạt động':'Không khả dụng';sessionState.style.color=sessionOK?'#a8d7a0':'#ffb18a';}
+    if(scanResult)scanResult.textContent='Đã kiểm tra 3 mục trên trình duyệt. Đây là kiểm tra cấu hình cơ bản, không thể phát hiện mọi mã độc, xâm nhập hoặc sửa đổi máy chủ.';
+  });}
+  try{if(sessionStorage.getItem('khangpanh68-unlocked')==='yes'){gate.remove();document.body.classList.remove('site-locked');return;}}catch(e){}
+  input.focus();
+  form.addEventListener('submit',function(event){
+    event.preventDefault();
+    if(input.value===ACCESS_KEY){
+      try{sessionStorage.setItem('khangpanh68-unlocked','yes');}catch(e){}
+      gate.remove();document.body.classList.remove('site-locked');
+    }else{error.textContent='Key không chính xác. Vui lòng thử lại.';input.value='';input.focus();}
+  });
+})();
+</script>
 </body>
 </html>

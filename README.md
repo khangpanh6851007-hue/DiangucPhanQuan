@@ -1,44 +1,41 @@
 # Địa Ngục Phán Quan — Sổ Luân Hồi
 
-Website tĩnh chạy trực tiếp trên trình duyệt, được xây dựng bằng HTML, CSS và JavaScript.
+Website HTML thuần, giao diện tiếng Việt, chạy trực tiếp trên trình duyệt.
 
-## Chạy trên máy
+## Chạy website
 
-1. Tải hoặc clone repository về máy.
-2. Đặt `index.html` ở thư mục gốc repository.
-3. Mở `index.html` bằng trình duyệt.
-
-Không cần cài Node.js, không cần lệnh build và không cần máy chủ backend.
+1. Tải `index.html` trong dự án.
+2. Mở `index.html` bằng trình duyệt hiện đại, hoặc triển khai lên GitHub Pages.
+3. Dữ liệu mô phỏng được lưu cục bộ trên trình duyệt; xóa dữ liệu trình duyệt có thể làm mất dữ liệu đã lưu.
 
 ## Triển khai GitHub Pages
 
-1. Tạo repository trên GitHub.
-2. Đưa `index.html`, `README.md` và thư mục `.github/workflows/` vào nhánh `main`.
-3. Mở **Settings → Pages**.
-4. Trong **Build and deployment**, chọn **GitHub Actions** làm nguồn triển khai.
-5. Push thay đổi lên nhánh `main` (hoặc chạy workflow thủ công trong tab **Actions**).
-6. Chờ workflow **Deploy to GitHub Pages** hoàn tất; URL website sẽ hiển thị trong phần **Settings → Pages**.
+Workflow GitHub Actions được cung cấp trong `deploy.yml`.
 
-Workflow nằm tại `.github/workflows/deploy.yml` và tự triển khai website khi có push lên `main` hoặc khi chạy thủ công.
+1. Đưa `index.html` vào thư mục gốc của repository.
+2. Tạo thư mục `.github/workflows/`.
+3. Đặt file `deploy.yml` vào `.github/workflows/deploy.yml`.
+4. Trên GitHub, mở **Settings → Pages** và chọn **GitHub Actions** làm nguồn triển khai.
+5. Đẩy commit lên nhánh `main` hoặc chạy workflow thủ công trong tab **Actions**.
 
-## Dữ liệu và quyền riêng tư
-
-- Website là website tĩnh; không có backend hoặc cơ sở dữ liệu máy chủ đi kèm.
-- Các dữ liệu trò chơi được lưu trong `localStorage` của trình duyệt đang sử dụng.
-- Xóa dữ liệu trang web hoặc đổi trình duyệt/thiết bị có thể làm mất hoặc không thấy dữ liệu đã lưu. Hãy dùng chức năng sao lưu trong website nếu cần giữ dữ liệu.
-- Các chức năng mô phỏng chỉ tác động đến giao diện và dữ liệu cục bộ của website; không điều khiển mạng, thiết bị hoặc liên lạc ngoài đời.
+Sau khi workflow chạy thành công, GitHub Pages sẽ hiển thị URL website trong phần triển khai của repository.
 
 ## Cấu trúc tối thiểu
 
 ```text
 repository/
 ├── index.html
-├── README.md
 └── .github/
     └── workflows/
         └── deploy.yml
 ```
 
-## Bản quyền
+## Ghi chú
 
-Thêm thông tin giấy phép và tác giả tại đây nếu dự án có giấy phép phân phối riêng.
+- Dự án là website tĩnh; workflow không cần bước cài đặt package hoặc build framework.
+- Các chức năng mang tên “mô phỏng” chỉ thay đổi giao diện và dữ liệu cục bộ của website. Chúng không ngắt kết nối mạng, điện thoại hay thiết bị ngoài đời.
+- Không đưa mật khẩu, token hoặc dữ liệu cá nhân nhạy cảm vào repository công khai.
+
+## Phiên bản tài liệu
+
+Tài liệu triển khai GitHub Pages — 2026.
